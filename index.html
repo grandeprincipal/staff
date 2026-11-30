@@ -95,6 +95,13 @@
   .contact .who2 { flex:1; min-width:0; font-size:15px; } .contact .who2 > span { display:block; font-size:12px; color:var(--muted); font-weight:700; }
   .maintag { display:inline-block; font-size:11px; font-weight:800; color:var(--gold-ink); background:var(--gold-soft); border-radius:999px; padding:1px 7px; margin-left:4px; }
   .note2 { margin-top:16px; font-size:13px; color:var(--muted); }
+  .contact.sub2 { border-top:0; padding-top:0; } .contact.sub2 .who2 > span { font-weight:600; }
+  .nophone { color:var(--muted); font-size:13px; }
+  .pnote { margin:0 0 10px; background:var(--gold-soft); border:1px solid #f1dc94; color:var(--gold-ink); border-radius:12px; padding:10px 12px; font-size:14px; white-space:pre-wrap; }
+  .pnote b { display:block; font-size:12px; margin-bottom:2px; }
+  .sibs { border-top:1px solid var(--line); }
+  .sib { display:flex; justify-content:space-between; align-items:baseline; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); font-size:15px; }
+  .sib span { color:var(--muted); font-size:13px; white-space:nowrap; }
   .empty { padding:18px 16px; color:var(--muted); font-size:15px; }
   .framed header, .framed main { display:none !important; } .framednote { padding:20px; font-size:16px; }
 </style>
@@ -284,6 +291,7 @@
   function telHref(ph) { return 'tel:' + String(ph || '').replace(/[^\d+]/g, ''); }
   /** Who to call for a pupil: the main contact, else the first parent with a phone. null when there is no phone (or the person may not see phones). */
   function callOf(p) {
+    if (p.main && p.main.phone) return { who: p.main.role, phone: p.main.phone };   // the parent records (Part 6)
     if (p.mainPhone) return { who: p.mainContact, phone: p.mainPhone };
     var keys = ['father', 'mother', 'guardian'], names = ['Father', 'Mother', 'Guardian'];
     for (var i = 0; i < keys.length; i++) { var c = p[keys[i]]; if (c && c.phone) return { who: names[i], phone: c.phone }; }
@@ -405,17 +413,36 @@
     }
     if (res.phones) {
       h += '<div class="ph3">Parents and guardian</div>';
-      var any = false;
-      ['Father', 'Mother', 'Guardian'].forEach(function (who) {
-        var c = p[who.toLowerCase()];
-        if (!c || (!c.name && !c.phone)) return;
-        any = true;
-        h += '<div class="contact"><div class="who2"><span>' + who + (p.mainContact === who ? ' <span class="maintag">Main contact</span>' : '') + '</span>' + esc(c.name || '—') +
-             (c.phone ? '<br>' + esc(c.phone) : '') + '</div>' + (c.phone ? '<a class="call" href="' + esc(telHref(c.phone)) + '" aria-label="Call ' + esc(who) + '">Call</a>' : '') + '</div>';
-      });
+      var any = false, notes = false;
+      var callBtn = function (ph, who) { return '<a class="call" href="' + esc(telHref(ph)) + '" aria-label="Call ' + esc(who) + '">Call</a>'; };
+      if (p.parents) {   // the parent records (Part 6): main and other phone; private notes for the class teacher
+        p.parents.forEach(function (c) {
+          if (!c.name && !c.phone && !c.other) return;
+          any = true;
+          var who = c.role + (c.rel ? ' (' + c.rel + ')' : '');
+          h += '<div class="contact"><div class="who2"><span>' + esc(who) + (c.main ? ' <span class="maintag">Main contact</span>' : '') + '</span>' + esc(c.name || '—') +
+               (c.phone ? '<br>' + esc(c.phone) : (c.other ? '' : '<br><span class="nophone">No phone</span>')) + '</div>' + (c.phone ? callBtn(c.phone, who) : '') + '</div>';
+          if (c.other) h += '<div class="contact sub2"><div class="who2"><span>Other number</span>' + esc(c.other) + '</div>' + callBtn(c.other, who + ', other number') + '</div>';
+          if (c.notes) { notes = true; h += '<div class="pnote"><b>Private note about ' + esc(c.name || c.role.toLowerCase()) + '</b>' + esc(c.notes) + '</div>'; }
+        });
+      } else {
+        ['Father', 'Mother', 'Guardian'].forEach(function (who) {
+          var c = p[who.toLowerCase()];
+          if (!c || (!c.name && !c.phone)) return;
+          any = true;
+          h += '<div class="contact"><div class="who2"><span>' + who + (p.mainContact === who ? ' <span class="maintag">Main contact</span>' : '') + '</span>' + esc(c.name || '—') +
+               (c.phone ? '<br>' + esc(c.phone) : '') + '</div>' + (c.phone ? callBtn(c.phone, who) : '') + '</div>';
+        });
+      }
       if (!any) h += '<p class="note2" style="margin-top:4px">No parent details recorded yet.</p>';
+      if (notes) h += '<p class="note2" style="margin-top:2px">Private notes are seen only by the class teacher and the office. Please keep them confidential.</p>';
     } else {
       h += '<p class="note2">Parent phones are not shown for your subject classes. Please ask the class teacher or the office.</p>';
+    }
+    if (p.siblings) {   // class teacher only: brothers and sisters in school (names and classes)
+      h += '<div class="ph3">Brothers and sisters in school</div>';
+      h += p.siblings.length ? '<div class="sibs">' + p.siblings.map(function (x) { return '<div class="sib"><b>' + esc(x.name) + '</b><span>' + esc(x.className) + '</span></div>'; }).join('') + '</div>'
+                             : '<p class="note2" style="margin-top:4px">None in school.</p>';
     }
     h += '<p class="note2">View only. If something is wrong or has changed, please tell the administrator.</p>';
     $('p-card').innerHTML = h;
