@@ -221,10 +221,17 @@
   .mk-ask { position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(31,26,36,.45); display:flex; align-items:center; justify-content:center; padding:16px; z-index:50; }
   .mk-askc { background:#fff; border-radius:18px; padding:20px; max-width:420px; width:100%; }
   .mk-askc h3 { margin:0 0 8px; font-size:19px; color:var(--purple); } .mk-askc p { margin:0 0 6px; font-size:15px; color:var(--ink); }
-  .mk-testband { background:#B3261E; color:#fff; text-align:center; font-weight:800; font-size:14px; padding:8px 12px; }
+  .mk-testband.prac { background:#F2C230 !important; color:#3A1658 !important; } .mk-testband { background:#B3261E; color:#fff; text-align:center; font-weight:800; font-size:14px; padding:8px 12px; }
   /* Version 56: the school's own pages, over the whole window */
   .ocode { letter-spacing:.35em; font-size:24px !important; text-align:center; font-variant-numeric:tabular-nums; }
   #office { position:fixed; left:0; top:0; right:0; bottom:0; z-index:30; background:#F6F4F9; } #office.hidden { display:none; } #office iframe { width:100%; height:100%; border:0; display:block; }
+  /* Version 64: the help button "?" (its words and pictures are loaded only when it is pressed) */
+  .gdq { position:fixed; right:14px; bottom:calc(16px + env(safe-area-inset-bottom,0px)); z-index:2147480000; width:50px; height:50px; border-radius:50%; border:3px solid #fff; background:#4B1F6F; color:#fff; font:700 25px/1 Inter,'Segoe UI',Roboto,Arial,sans-serif; box-shadow:0 3px 14px rgba(30,10,50,.35); cursor:pointer; padding:0; -webkit-appearance:none; appearance:none; }
+  .gdq:focus-visible { outline:3px solid #F2C230; outline-offset:2px; } .gdq.wait { opacity:.6; }
+  body.gd-box .gdq { bottom:auto; top:8px; right:8px; width:42px; height:42px; font-size:21px; } body.gd-open .gdq { display:none; }
+  @media print { .gdq { display:none !important; } body.gdprinting > *:not(#gdprint) { display:none !important; } }
+  #gdprint { display:none; } @media print { #gdprint { display:block; } }
+  body.lowbar .gdq { bottom:calc(104px + env(safe-area-inset-bottom,0px)); } body.inoffice .gdq { display:none; }
   #idlebox.mk-ask, #m-ask.mk-ask { z-index:60; } body.inoffice { overflow:hidden; }
 </style>
 <script>
@@ -247,6 +254,17 @@
 <main>
   <div id="moved" class="moved hidden" role="status"></div>
   <!-- 1. Log in -->
+  <!-- Version 64: only in the practice school: nobody needs a password there -->
+  <section id="v-prac" class="card hidden">
+    <h2>Practice school</h2>
+    <p class="sub">Every pupil here is made up. You can try everything: nothing here is real, and no SMS is sent.</p>
+    <p class="sub"><b>Who do you want to be?</b></p>
+    <button class="btn" type="button" data-prac="Teacher">A teacher</button>
+    <button class="btn" type="button" data-prac="Accountant" style="margin-top:10px">The accountant</button>
+    <button class="btn" type="button" data-prac="Administrator" style="margin-top:10px">The Administrator</button>
+    <a class="btn light" id="prac-parent" target="_top" rel="noopener" style="margin-top:10px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;text-decoration:none">A parent</a>
+    <div class="msg" id="prac-msg" role="alert"></div>
+  </section>
   <section id="v-login" class="card">
     <h2>Staff login</h2>
     <p class="sub">Use the username and password the administrator gave you.</p>
@@ -336,7 +354,7 @@
     </div>
     <div id="h-findbox" class="hidden">
       <div class="sech"><h3>Find a pupil</h3></div>
-      <input type="search" class="search" id="h-q" placeholder="Name or Student ID" autocomplete="off" spellcheck="false" aria-label="Find a pupil by name or Student ID">
+      <input type="search" class="search" id="h-q" placeholder="Name or Pupil ID" autocomplete="off" spellcheck="false" aria-label="Find a pupil by name or Pupil ID">
       <div id="h-found"></div>
     </div>
     <div id="h-mkmenu" class="hidden">
@@ -413,9 +431,56 @@
   function msg(id, text, kind) { var m = $(id); m.textContent = text || ''; m.className = 'msg' + (text ? ' ' + (kind || 'err') : ''); }
   function view(which) {
     ['login', 'code', 'pick', 'open', 'change', 'home', 'class', 'pupil', 'marks', 'mgrid', 'att', 'slips'].forEach(function (v) { $('v-' + v).classList.toggle('hidden', v !== which); });
+    document.body.classList.toggle('lowbar', which === 'mgrid' || which === 'att' || which === 'marks'); guideShow(!!(ME && ME.guide && TOKEN) && ['login', 'code', 'pick', 'open', 'change'].indexOf(which) < 0);   // Version 64
     window.scrollTo(0, 0);
   }
-  function saveKey(t) { try { if (t) sessionStorage.setItem('gmStaffKey', t); else sessionStorage.removeItem('gmStaffKey'); } catch (e) {} }
+  /* ---------- Version 64: the help button "?" ----------
+   * Only this small part stands in the page. The guide itself (GuidePage, GuideWords, GuidePics) comes from the system when somebody presses the button. */
+  var GDUI = null, GDWAIT = false;
+  function guideShow(on) {
+    var q = document.getElementById('gdq');
+    if (!on) { if (q) q.parentNode.removeChild(q); if (GDUI) GDUI.close(); return; }
+    if (q) return;
+    q = document.createElement('button'); q.type = 'button'; q.id = 'gdq'; q.className = 'gdq'; q.textContent = '?'; q.title = 'Help'; q.setAttribute('aria-label', 'Help'); q.onclick = guideOpen; document.body.appendChild(q);
+  }
+  function guideOpen() {
+    if (GDUI) { GDUI.open(); return; }
+    if (GDWAIT) return; GDWAIT = true; var q = document.getElementById('gdq'); if (q) q.className = 'gdq wait';
+    var done = function () { GDWAIT = false; if (q) q.className = 'gdq'; }, bad = function (t) { done(); guideNote(t || 'The help could not be opened. Look at your internet, then press the button again.'); };
+    guideCall('getGuide', [{}], function (r) {
+      done(); if (!r || !r.ok || !r.page) { bad(r && r.error); return; }
+      var css = document.createElement('style'), js = document.createElement('script'), a = r.page.indexOf('<style>') + 7, b = r.page.indexOf('<script>') + 8;
+      css.textContent = r.page.slice(a, r.page.indexOf('</' + 'style>')); js.textContent = r.page.slice(b, r.page.lastIndexOf('</' + 'script>')); document.head.appendChild(css); document.body.appendChild(js);
+      GDUI = window.GMGuide(guideEnv()); GDUI.open(r);
+    }, function () { bad(); });
+  }
+  function guideNote(t) { msg('h-msg', t); }
+  function guideCall(fn, args, ok, fail) { api({ getGuide: 'getTeacherGuide', getGuidePics: 'getTeacherGuidePics' }[fn], [TOKEN, JSON.stringify(args[0] || {})], ok, fail); }
+  function guideWhere() { var v = ['att', 'marks', 'mgrid', 'slips', 'class', 'pupil', 'home'].filter(function (x) { return !$('v-' + x).classList.contains('hidden'); })[0] || 'home'; return { path: 'The staff page' + ({ att: ' \u203a Take attendance', marks: ' \u203a Type marks', mgrid: ' \u203a Type marks', 'class': ' \u203a My classes', pupil: ' \u203a My classes' }[v] || ''), box: '' }; }
+  function guideEnv() { return { call: guideCall, where: guideWhere, go: function () {}, print: function (h) { var d = document.createElement('div'); d.id = 'gdprint'; d.innerHTML = h; document.body.appendChild(d); document.body.classList.add('gdprinting'); setTimeout(function () { window.print(); setTimeout(function () { document.body.classList.remove('gdprinting'); if (d.parentNode) d.parentNode.removeChild(d); }, 500); }, 60); } }; }
+  /* Message 63 (24 Dec 2026): the first page of the last minutes, kept only as long as the login key itself (this tab; away with "Log out", with the
+   * automatic log-out and when the tab is closed): who is logged in, the classes, the names for the register and which school day it was. So the page
+   * opened again shows at once and asks the system behind it. Marks and registers are never in it. */
+  var KEPT = 'gmStaffHome';
+  function homeKeep() {
+    if (!TOKEN || !ME || ME.mustChange) return;
+    try { sessionStorage.setItem(KEPT, JSON.stringify({ v: 1, me: ME, classes: CLASSES, day: AT.day || null, dayAt: AT.dayAt || 0, seen: LAST_ACTIVE })); } catch (e) { homeDrop(); }
+  }
+  function homeDrop() { try { sessionStorage.removeItem(KEPT); } catch (e) {} }
+  /** What was kept, only while the login can still be valid (not longer without use than this person's log-out time). */
+  function homeRead() {
+    try {
+      var k = JSON.parse(sessionStorage.getItem(KEPT) || 'null');
+      return k && k.v === 1 && k.me && k.me.username && !k.me.mustChange && k.me.idleMinutes > 0 && Date.now() >= k.seen && Date.now() - k.seen < k.me.idleMinutes * 60000 ? k : null;
+    } catch (e) { return null; }
+  }
+  /** The classes that came with a login (staffLogin, staffSession): "Take attendance" is there at once. */
+  function homeGot(res) {
+    if (!res || !res.home) return false;
+    CLASSES = res.home.classes; AT.day = res.home.att || null; AT.dayAt = Date.now();
+    return true;
+  }
+  function saveKey(t) { try { if (!t) sessionStorage.removeItem(KEPT); if (t) sessionStorage.setItem('gmStaffKey', t); else sessionStorage.removeItem('gmStaffKey'); } catch (e) {} }
   function readKey() { try { return sessionStorage.getItem('gmStaffKey'); } catch (e) { return null; } }
 
   /* This page lives on its own web address (no Google frame), so it works in normal Safari and Chrome on every phone.
@@ -477,7 +542,7 @@
 
   function loggedOut(text, kind) {
     if (OFFICE.frame) { if (officeOpenSaves()) officeHide(); else officeDrop(); }   // Version 56: something still not saved: the page waits behind the login for the same person
-    TOKEN = null; ME = null; LASTPW = ''; saveKey(null);
+    TOKEN = null; ME = null; LASTPW = ''; saveKey(null); CHECKING = false;
     CLASSES = null; LISTS = {}; CUR = { cls: '', pupil: '' };   // nothing about pupils stays on the phone
     msg('h-msg', '');   // (9 Dec 2026) a message from before (e.g. "Your new password is saved") does not stay for the next login
     if (typeof MK !== 'undefined') { MK.list = null; MK.cur = null; MK.view = ''; MK.nav = null; MK.store = null; MK.user = ''; MK.busy = ''; clearTimeout(MK.timer); ['m-list', 'm-grid', 'h-mk'].forEach(function (id) { $(id).innerHTML = ''; }); $('m-ask').classList.add('hidden'); }
@@ -492,13 +557,15 @@
     msg('l-msg', text || '', kind || 'info');
   }
 
+  var CHECKING = false;   // Message 63: shown from memory, the system is being asked
+  function userLine() { if (ME) $('h-user').textContent = 'Logged in as ' + ME.username + (CHECKING ? ' · checking…' : ''); }
   function showHome(me) {
     ME = me;
     if (me.office && !me.teacher) { officeOpen(); return; }   // Version 56: nothing of their own on this page
     $('h-office').classList.toggle('hidden', !me.office);
     $('h-slips').classList.toggle('hidden', !me.payOn);   // Version 57
     if (me.idleMinutes > 0) IDLE_MS = me.idleMinutes * 60000;   // Version 52
-    $('h-user').textContent = 'Logged in as ' + me.username;
+    userLine();
     $('h-hello').textContent = 'Welcome, ' + me.name;
     $('h-roles').innerHTML = me.roles.map(function (r) { return '<span class="chip' + (r === 'Accountant' ? ' acc' : '') + '">' + esc(r) + '</span>'; }).join('');
     view('home');
@@ -547,7 +614,7 @@
   function loadClasses(force) {
     if (CLASSES && !force) { drawClasses(); return; }
     $('h-classes').innerHTML = '<p class="sub">Loading your classes…</p>';
-    scall('staffClasses', [], function (res) { CLASSES = res.classes; if (res.me) ME = res.me; AT.day = res.att || null; AT.dayAt = Date.now(); drawClasses(); }, 'h-msg');
+    scall('staffClasses', [], function (res) { CLASSES = res.classes; if (res.me) ME = res.me; AT.day = res.att || null; AT.dayAt = Date.now(); homeKeep(); drawClasses(); }, 'h-msg');
   }
   function drawClasses() {
     var box = $('h-classes');
@@ -798,10 +865,25 @@
     }, 'l-msg');
   };
 
+  /* ---------- Version 64: the practice school (its own file with made-up pupils): one tap logs in, no password ---------- */
+  var PRACTICE = document.body.getAttribute('data-practice') || '';
+  if (PRACTICE) {
+    $('v-login').id = 'v-login0'; $('v-login0').className = 'card hidden'; $('v-prac').id = 'v-login'; $('v-login').className = 'card'; $('v-login').appendChild($('l-msg'));   // the page's own messages ("You were logged out") stay visible
+    $('testband').textContent = 'PRACTICE SCHOOL · made-up pupils · nothing here is real'; $('testband').className = 'mk-testband prac'; document.title = 'Practice school · Grande Montessori';
+    if (/^https:/.test(PRACTICE)) $('prac-parent').href = PRACTICE + '?page=parent'; else $('prac-parent').style.display = 'none';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-prac]'), function (b) {
+      b.onclick = function () {
+        msg('prac-msg', 'One moment…', 'info');
+        run('practiceEnter', [b.getAttribute('data-prac')], function (res) { if (!res.ok) { msg('prac-msg', res.error || 'It did not work. Please try again.'); return; } msg('prac-msg', ''); loggedIn(res, ''); }, 'prac-msg');
+      };
+    });
+  }
+
   function loggedIn(res, p) {
     TOKEN = res.token; saveKey(TOKEN); LAST_ACTIVE = Date.now(); LAST_CALL = Date.now();
     ME = res.me;
-    if (res.me.mustChange) { LASTPW = p || ''; showChange(true); } else { LASTPW = ''; enter(res.me); }
+    homeGot(res);   // Message 63: the classes came with the login
+    if (res.me.mustChange) { LASTPW = p || ''; showChange(true); } else { LASTPW = ''; homeKeep(); enter(res.me); }
   }
 
   /* ---------- Version 56: the SMS code of an Administrator ---------- */
@@ -897,6 +979,8 @@
     var bad = function (text) { clearTimeout(slow); if (my !== OFFICE.seq) return; msg('n-msg', text); $('n-again').classList.remove('hidden'); $('n-out').classList.remove('hidden'); };
     keepGet(function (kept) {
       if (my !== OFFICE.seq || tk !== TOKEN) return;
+      var pg = ME && ME.page;
+      if (kept && pg && pg.v === kept.v) { clearTimeout(slow); officeFrame(kept.html, pg, t0, true); return; }   // Message 63: the login said which page it is, and this device has it: open at once
       apiR('staffApp', [tk, kept ? kept.v : ''], function (res) {
         if (my !== OFFICE.seq || tk !== TOKEN) return;
         if (res.expired) { clearTimeout(slow); loggedOut(res.error || 'Please log in again.', 'info'); return; }
@@ -906,17 +990,23 @@
         if (!html) { bad('The pages could not be opened. Please try again.'); return; }
         if (!res.same) keepPut({ v: res.v, html: html });
         clearTimeout(slow);
-        OFFICE.calls = res.calls || []; OFFICE.may = res.may || null; OFFICE.user = ME ? ME.username : '';
+        officeFrame(html, res, t0, !!res.same);
+      }, function () { bad('Could not reach the system. Please check your internet and try again.'); });
+    });
+  }
+  /** The page into its frame. pg: {v, calls, may} */
+  function officeFrame(html, pg, t0, kept) {
+        OFFICE.calls = pg.calls || []; OFFICE.may = pg.may || null; OFFICE.user = ME ? ME.username : ''; OFFICE.v = pg.v || '';
         var f = document.createElement('iframe');
         f.title = 'Grande Montessori System'; f.setAttribute('allow', 'clipboard-write');
         f.srcdoc = html.replace(/<base [^>]*>/, '<base target="_blank"><script>(function(){var p=window.parent;if(p&&p!==window&&p.__gmOffice){window.__gmBy=p.__gmOffice;window.google=p.__gmOffice.google();}})();<\/script>');
         OFFICE.frame = f; $('office').innerHTML = ''; $('office').appendChild(f);
         f.onload = function () { officeWatch(f); };
         officeShow();
-        try { if (window.console && console.log) console.log('GMT office page ' + (res.same ? 'from this device' : 'loaded') + ' | ' + ((Date.now() - t0) / 1000).toFixed(2) + ' s'); } catch (e) {}
-      }, function () { bad('Could not reach the system. Please check your internet and try again.'); });
-    });
+        try { if (window.console && console.log) console.log('GMT office page ' + (kept ? 'from this device' : 'loaded') + ' | ' + ((Date.now() - t0) / 1000).toFixed(2) + ' s'); } catch (e) {}
   }
+  /** The system has a newer page than the one that opened from this device (a new version was installed): the new one, when nothing waits to be saved. */
+  function officeNew() { if (OFFICE.frame && ME && ME.page && OFFICE.v && ME.page.v !== OFFICE.v && !officeOpenSaves()) { officeDrop(); officeOpen(); } }
   /** Taps and typing inside the frame count as use, like on this page. */
   function officeWatch(f) {
     try { ['pointerdown', 'keydown', 'scroll', 'touchstart', 'input'].forEach(function (e) { f.contentWindow.addEventListener(e, function () { LAST_ACTIVE = Date.now(); if (IDLEW) idleWarn(0); }, { passive: true, capture: true }); }); } catch (e) {}
@@ -932,6 +1022,7 @@
       return { script: { run: make(null, null) } };
     },
     out: function () { $('h-out').onclick(); },
+    again: function () { setTimeout(function () { officeDrop(); officeOpen(); }, 0); },   // Message 63: the practice school was made new: the office page opens again by itself
     password: function () { officeHide(); msg('h-msg', ''); showChange(false); },
     teacher: function () { officeHide(); OFFICE.teach = true; showHome(ME); },
     me: function () { return ME ? { name: ME.name, username: ME.username, office: ME.office, teacher: !!ME.teacher } : null; }
@@ -1045,6 +1136,8 @@
     if (LAST_ACTIVE > LAST_CALL && now - LAST_CALL > 4 * 60000) stillHere();
   }
   setInterval(idleTick, 1000);
+  setInterval(function () { if (TOKEN && ME && !ME.mustChange) homeKeep(); }, 20000);   // Message 63: when this page was last used
+  window.addEventListener('pagehide', function () { if (TOKEN && ME && !ME.mustChange) homeKeep(); });
   // Coming back to the page (phone unlocked): check the login is still valid.
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState !== 'visible' || !TOKEN || BUSY) return;
@@ -2042,6 +2135,7 @@
     view('att');
     var k = (CLASSES || []).filter(function (x) { return x.id === cid; })[0];
     $('a-title').textContent = k ? k.name : 'Attendance';
+    if (AT.data[cid] && atOver(AT.data[cid].nowHm || atHm(AT.data[cid].gotAt), AT.data[cid].gotAt)) delete AT.data[cid];   // Message 63: read on another day: never shown as today's
     if (!AT.data[cid]) atMemory(cid);   // Version 62
     if (AT.data[cid]) atDraw(); else { $('a-sub').textContent = 'Attendance'; $('a-body').innerHTML = '<p class="sub">Loading the register…</p>'; }
     atLoad(cid);
@@ -2068,7 +2162,7 @@
   /** The register came: taps made meanwhile stay (they are in the draft). */
   function atGot(cid, res) {
     var was = AT.data[cid], M = was && was.memory ? was : null, w = AT.hold === cid;
-    AT.data[cid] = res; AT.err = '';
+    AT.data[cid] = res; AT.err = ''; res.gotAt = Date.now();
     if (M && res.reg) {   // Version 62: opened from memory: only what was tapped stays; "Mark all present" counts for the pupils nobody has marked
       var dk = cid + '|' + res.reg.date, keep = {}, n = 0;
       res.reg.pupils.forEach(function (p) { var k = M.tap[p.sid] || (M.all && !p.perm && !p.mark ? 'P' : ''); if (k && k !== (p.mark || '')) { keep[p.sid] = k; n++; } });
@@ -2082,14 +2176,16 @@
    *  The marks already there (another phone, the Administrator, a permission) come a moment later and are laid over it: atGot. */
   function atMemory(cid) {
     var k = (CLASSES || []).filter(function (x) { return x.id === cid; })[0], D = AT.day;
-    if (!k || !k.reg || !k.reg.length || !D) return;
-    if (!D.school) { AT.data[cid] = { memory: true, tap: {}, cls: { id: cid, name: k.name }, today: D.today, long: D.long, school: false, why: D.why }; return; }
+    if (!k || !k.reg || !k.reg.length || !D || atOver(D.hm, AT.dayAt)) return;   // Message 63: kept from another day: the system is asked first
+    if (!D.school) { AT.data[cid] = { memory: true, tap: {}, cls: { id: cid, name: k.name }, today: D.today, long: D.long, school: false, why: D.why, gotAt: Date.now() }; return; }
     var hm = atHmAdd(D.hm, Date.now() - (AT.dayAt || Date.now())), ph = hm < D.open ? 'before' : hm < D.close ? 'open' : 'after';
     AT.today = D.today;
-    AT.data[cid] = { memory: true, tap: {}, all: false, cls: { id: cid, name: k.name }, today: D.today, school: true, nowHm: hm, reasons: D.reasons,
+    AT.data[cid] = { memory: true, tap: {}, all: false, cls: { id: cid, name: k.name }, today: D.today, school: true, nowHm: hm, gotAt: Date.now(), reasons: D.reasons,
       reg: { date: D.today, long: D.long, phase: ph, open: D.open, close: D.close, marked: false, by: '', at: '', note: '', pupils: k.reg.map(function (p) { return { sid: p[0], first: p[1], last: p[2], name: p[3], mark: '', code: '', late: '', perm: null }; }) } };
     atSetMarks(cid);
   }
+  /** Has midnight passed since then? hm: the school's clock at that moment, at: this device's clock at that moment (so a wrong date on the phone does no harm). */
+  function atOver(hm, at) { var m = /^(\d\d):(\d\d)$/.exec(hm || ''); return !m || !at || Date.now() < at || Number(m[1]) * 60 + Number(m[2]) + (Date.now() - at) / 60000 >= 1440; }
   function atHmAdd(hm, ms) { var m = Number(hm.slice(0, 2)) * 60 + Number(hm.slice(3, 5)) + Math.floor(ms / 60000); m = Math.min(m, 1439); return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); }
   /** The marks shown: the system's register, then what this phone keeps and has not sent yet (in order), then the taps not saved yet. */
   function atSetMarks(cid) {
@@ -2303,12 +2399,26 @@
   $('m-gback').onclick = function () { mkBackToList(); };
 
   // Opened again in the same tab: continue if the login is still valid.
+  // Message 63: what this tab showed last is there at once (homeRead), and the login is checked behind it: over → the login page, as before.
   (function () {
-    var t = readKey();
-    if (!t) { $('l-user').focus(); return; }
+    var t = readKey(), kept = t ? homeRead() : null;
+    if (!t) { homeDrop(); $('l-user').focus(); return; }
+    if (kept) {
+      TOKEN = t; LAST_ACTIVE = Math.max(LAST_ACTIVE || 0, kept.seen); LAST_CALL = Date.now(); CLASSES = kept.classes || null; AT.day = kept.day; AT.dayAt = kept.dayAt; CHECKING = true;
+      enter(kept.me);
+      apiR('staffSession', [t, 'home'], function (res) {
+        if (t !== TOKEN) return;
+        CHECKING = false;
+        if (!res.ok) { if (res.expired) loggedOut('Your login has ended. Please log in again.', 'info'); else userLine(); return; }
+        if (res.me.mustChange) { loggedOut('Please log in again to choose your password.', 'info'); return; }
+        homeGot(res); ME = res.me; homeKeep(); officeNew(); userLine();
+        if (!$('v-home').classList.contains('hidden') && JSON.stringify([kept.me, kept.classes]) !== JSON.stringify([res.me, CLASSES])) showHome(res.me);   // the same: nothing is drawn again under a finger
+      }, function () { if (t === TOKEN) { CHECKING = false; userLine(); if (!OFFICE.on) msg('h-msg', 'Could not reach the system. This is what was here last. Please check your internet.'); } });
+      return;
+    }
     msg('l-msg', 'Checking your login…', 'info');
-    run('staffSession', [t], function (res) {
-      if (res.ok) { TOKEN = t; LAST_ACTIVE = Date.now(); msg('l-msg', ''); if (res.me.mustChange) { loggedOut('Please log in again to choose your password.', 'info'); } else enter(res.me); }
+    run('staffSession', [t, 'home'], function (res) {
+      if (res.ok) { TOKEN = t; LAST_ACTIVE = Date.now(); msg('l-msg', ''); if (res.me.mustChange) { loggedOut('Please log in again to choose your password.', 'info'); } else { ME = res.me; homeGot(res); homeKeep(); enter(res.me); } }
       else { saveKey(null); msg('l-msg', ''); $('l-user').focus(); }
     }, 'l-msg');
   })();
