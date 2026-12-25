@@ -710,9 +710,33 @@
     $('k-sub').textContent = ''; $('k-q').value = ''; msg('k-msg', '');
     view('class');
     if (push) hist({ v: 'class', k: id });
-    if (LISTS[id]) { drawList(); return; }
+    if (LISTS[id]) { drawList(); if (Date.now() - LISTS[id].gotAt > 20000) listFresh(id); return; }   // Version 65: at once as last seen; a pupil added or moved since comes a moment later
     $('k-list').innerHTML = '<p class="sub">Loading the class list…</p>';
-    scall('staffClassList', [id], function (res) { LISTS[id] = res; if (CUR.cls === id) drawList(); }, 'k-msg');
+    scall('staffClassList', [id], function (res) { listGot(id, res); if (CUR.cls === id) drawList(); }, 'k-msg');
+  }
+  /* Version 65 (his 25 Dec 2026): the class list is read again quietly when it is opened again, and once by itself when a search finds nobody. */
+  var LISTLOOK = { cls: '', q: '', st: '', timer: null };
+  function listGot(id, res) { res.gotAt = Date.now(); LISTS[id] = res; var k = classInfo(id); if (k) k.pupils = res.pupils.length; }
+  function listFresh(id, done) {
+    mkCall('staffClassList', [id], function (res) {
+      if (res.expired) { mkLoggedOut(); return; }
+      if (res.ok) listGot(id, res);
+      if (done) done(res.ok ? '' : 'x');
+      if (res.ok && CUR.cls === id && !CUR.pupil) drawList();
+    }, function () { if (done) done('x'); });
+  }
+  function lookList(id, q) {   // → the words to show while nobody is found
+    var no = 'Nobody matches “' + esc(q) + '”.', L = LISTLOOK;
+    if (q.length < 2) return no;
+    if (L.cls === id && L.st === 'done' && q.indexOf(L.q) === 0) return no;
+    if (!(L.cls === id && L.st === 'read')) {
+      clearTimeout(L.timer); L.cls = id; L.q = q; L.st = 'soon';
+      L.timer = setTimeout(function () {
+        L.st = 'read';
+        listFresh(id, function (bad) { if (L.cls !== id || L.st !== 'read') return; L.st = 'done'; if (bad && CUR.cls === id && !CUR.pupil) drawList(); });
+      }, 500);
+    } else L.q = q;
+    return 'Looking in the newest list…';
   }
   function drawList() {
     var L = LISTS[CUR.cls];
@@ -723,7 +747,8 @@
     var q = $('k-q').value.trim().toLowerCase();
     var list = L.pupils.filter(function (p) { return !q || p.name.toLowerCase().indexOf(q) >= 0; });
     if (!L.pupils.length) { $('k-list').innerHTML = '<div class="plist"><div class="empty">No pupils in this class yet.</div></div>'; return; }
-    if (!list.length) { $('k-list').innerHTML = '<div class="plist"><div class="empty">Nobody matches “' + esc(q) + '”.</div></div>'; return; }
+    if (!list.length) { $('k-list').innerHTML = '<div class="plist"><div class="empty">' + lookList(CUR.cls, q) + '</div></div>'; return; }
+    clearTimeout(LISTLOOK.timer); LISTLOOK.st = '';
     $('k-list').innerHTML = '<div class="plist">' + list.map(function (p) {
       var pc = L.phones ? callOf(p) : null;
       return '<div class="prow" role="button" tabindex="0" data-p="' + esc(p.id) + '">' + avatarHtml(p, false) +
