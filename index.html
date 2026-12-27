@@ -2369,7 +2369,7 @@
   function atMemory(cid) {
     var k = (CLASSES || []).filter(function (x) { return x.id === cid; })[0], D = AT.day;
     if (!k || !k.reg || !k.reg.length || !D || atOver(D.hm, AT.dayAt)) return;   // Message 63: kept from another day: the system is asked first
-    if (!D.school) { AT.data[cid] = { memory: true, tap: {}, cls: { id: cid, name: k.name }, today: D.today, long: D.long, school: false, why: D.why, gotAt: Date.now() }; return; }
+    if (!D.school || k.off) { AT.data[cid] = { memory: true, tap: {}, cls: { id: cid, name: k.name }, today: D.today, long: D.long, school: false, why: D.school ? k.off : D.why, gotAt: Date.now() }; return; }
     var hm = atHmAdd(D.hm, Date.now() - (AT.dayAt || Date.now())), ph = hm < D.open ? 'before' : hm < D.close ? 'open' : 'after';
     AT.today = D.today;
     AT.data[cid] = { memory: true, tap: {}, all: false, cls: { id: cid, name: k.name }, today: D.today, school: true, nowHm: hm, gotAt: Date.now(), reasons: D.reasons,
