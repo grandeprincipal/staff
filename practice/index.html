@@ -559,12 +559,12 @@
     if (MK && MK.store) mkSaySoon();   // Version 73
   }
   /** Version 76: the band at the top holds the page's own Back button, title and small line. They are moved there as they are (the same elements), and go home again with the next page.
-      A page that is drawn again (marks, timetable) brings new ones: the old ones go. */
+      A page that is drawn again (marks, timetable) brings new ones: the old ones go. A page that asks for its button by name after drawing finds the old one in the band first: so the new one takes over what it does. */
   var BAND = { on: '', L: [], see: [] };
   function band(which) { bandDo(which); BAND.see.forEach(function (o) { o.takeRecords(); }); }   // what was drawn before this moment is in the band now: it must not be taken as new again
   function bandDo(which) {
-    var b = document.body.classList, v = $('v-' + which), t = $('bd-t'), d1 = $('bd1'), log = ['login', 'code', 'pick', 'open', 'change', 'prac'].indexOf(which) >= 0, put = function (e, to, first) { BAND.L.push({ e: e, p: e.parentNode, n: e.nextSibling }); if (first) to.insertBefore(e, to.firstChild); else to.appendChild(e); };
-    while (BAND.L.length) { var x = BAND.L.pop(); if (x.p && document.body.contains(x.p) && !x.p.hasAttribute('data-dyn')) x.p.insertBefore(x.e, x.n && x.n.parentNode === x.p ? x.n : null); else if (x.e.parentNode) x.e.parentNode.removeChild(x.e); }
+    var b = document.body.classList, v = $('v-' + which), t = $('bd-t'), d1 = $('bd1'), log = ['login', 'code', 'pick', 'open', 'change', 'prac'].indexOf(which) >= 0, old = {}, put = function (e, to, first) { BAND.L.push({ e: e, p: e.parentNode, n: e.nextSibling }); if (e.id && old[e.id] && !e.onclick) e.onclick = old[e.id].onclick; if (first) to.insertBefore(e, to.firstChild); else to.appendChild(e); };
+    while (BAND.L.length) { var x = BAND.L.pop(); if (x.p && document.body.contains(x.p) && !x.p.hasAttribute('data-dyn')) x.p.insertBefore(x.e, x.n && x.n.parentNode === x.p ? x.n : null); else { if (x.e.id) old[x.e.id] = x.e; if (x.e.parentNode) x.e.parentNode.removeChild(x.e); } }
     t.textContent = which === 'card' ? 'Scan a card' : ''; BAND.on = which; b.toggle('bhome', which === 'home' || log); b.toggle('blog', log); $('bd2').classList.toggle('hidden', which !== 'home'); if (!v || log) return;
     if (which === 'home') { put($('h-top'), $('bd2')); return; }
     var k = v.querySelectorAll('.back'), ti = v.querySelector('.ttl'), su = ti && ti.nextElementSibling && /\b(sub|mk-sub)\b/.test(ti.nextElementSibling.className) ? ti.nextElementSibling : null; if (k.length) { put(k[k.length - 1], d1, true); } if (ti) put(ti, t); if (su) put(su, t);
