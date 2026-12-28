@@ -51,7 +51,7 @@
   /* <LOOK */
   * { box-sizing:border-box; }
   html, body { margin:0; }
-  body { font-family:var(--f); color:var(--ink); background:var(--bg); font-size:var(--t); font-weight:500; line-height:1.4; font-variant-numeric:tabular-nums; }
+  body { font-family:var(--f); color:var(--ink); background:var(--bg); font-size:var(--t); font-weight:500; line-height:1.4; font-variant-numeric:lining-nums tabular-nums; }
   input, button { font-family:inherit; }
   header { position:relative; background:var(--silk-phone) 0 0 / 100% calc(100% + 1px) no-repeat, var(--field); color:var(--on-field); }
   header .in { max-width:520px; min-height:104px; margin:0 auto; padding:14px 14px 36px; box-sizing:border-box; }
@@ -132,7 +132,7 @@
   .cd-b { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; } .cd-b button { min-height:50px; border-radius:var(--r-box); border:2px solid var(--line2); background:var(--card); font:inherit; font-size:var(--t); font-weight:800; color:var(--ink); cursor:pointer; } .cd-b button.one { grid-column:1 / -1; } .cd-b .on.p { background:var(--green); border-color:var(--green); color:var(--white); } .cd-b .on.l { background:var(--gold-ink); border-color:var(--gold-ink); color:var(--white); }
   .cd-say { min-height:24px; margin-top:8px !important; font-size:var(--t-s) !important; font-weight:700; } .cd-say.ok { color:var(--green); } .cd-say.bad { color:var(--red); }
   .btn.callp { background:var(--green); text-decoration:none; margin-top:16px; } .btn.light.callo { text-decoration:none; }
-  .scango { display:flex; align-items:center; justify-content:center; gap:11px; width:100%; min-height:56px; margin:0 0 4px; padding:8px 18px; border:0; border-radius:var(--r); background:var(--gold-btn); color:var(--on-gold); font:inherit; font-size:var(--t-m); font-weight:800; cursor:pointer; box-shadow:var(--sh-gold); } .scango.hidden { display:none; } .scango:active { transform:translateY(1px); } .scango .qri { width:28px; height:28px; flex:none; } .scango.small { min-height:50px; font-size:var(--t); } .scango.small .qri { width:24px; height:24px; } .scanhow { display:block; width:100%; border:0; background:none; font:inherit; font-size:var(--t-s); color:var(--purple); text-decoration:underline; text-align:left; padding:6px 2px; margin:0 0 4px; cursor:pointer; } .scanhow.hidden { display:none; }
+  .scango { display:flex; align-items:center; justify-content:center; gap:11px; width:100%; min-height:56px; margin:0 0 12px; padding:8px 18px; border:0; border-radius:var(--r); background:var(--gold-btn); color:var(--on-gold); font:inherit; font-size:var(--t-m); font-weight:800; cursor:pointer; box-shadow:var(--sh-gold); } .scango.hidden { display:none; } .scango:active { transform:translateY(1px); } .scango .qri { width:28px; height:28px; flex:none; } .scango.small { min-height:50px; font-size:var(--t); } .scango.small .qri { width:24px; height:24px; } .scanhow { display:block; width:100%; border:0; background:none; font:inherit; font-size:var(--t-s); color:var(--purple); text-decoration:underline; text-align:left; padding:6px 2px; margin:0 0 4px; cursor:pointer; } .scanhow.hidden { display:none; }
   .cd-run { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:44px; } .cd-runsay { font-size:var(--t); font-weight:700; } .cd-runsay.ok { color:var(--green); } .cd-runsay.bad { color:var(--red); }
   .cd-off { opacity:.45; pointer-events:none; } .cd-wait { font-size:var(--t-s); color:var(--muted); }
   .cd-scan input { width:100%; min-height:52px; padding:12px 14px; font-size:var(--t); border:1.5px dashed var(--purple2); border-radius:var(--r-box); background:var(--card); font-family:inherit; } .cd-scan p { margin:6px 2px 0; font-size:var(--t-xs); color:var(--muted); }
@@ -148,7 +148,7 @@
   .bigv { position:fixed; left:0; top:0; right:0; bottom:0; z-index:90; background:var(--ink); color:var(--white); display:flex; flex-direction:column; } .bigv .t { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px 12px; flex-shrink:0; } .bigv .t b { font-weight:800; font-size:var(--t-m); line-height:1.2; } .bigv .t button { min-height:44px; padding:0 20px; border:0; border-radius:var(--r); background:var(--card); color:var(--purple); font:inherit; font-weight:700; font-size:var(--t); cursor:pointer; }
   .bigv .v { flex:1 1 auto; min-height:0; overflow:auto; display:flex; -webkit-overflow-scrolling:touch; touch-action:pan-x pan-y; overscroll-behavior:contain; } .bigv .v > div { position:relative; overflow:hidden; background:var(--card); margin:auto; flex:none; } .bigv .v > div > div { position:absolute; left:0; top:0; transform-origin:0 0; } .bigv .f { flex-shrink:0; padding:12px 16px 20px; font-size:var(--t); font-weight:600; line-height:1.4; text-align:center; }
   /* Version 70: the teacher's timetable */
-  #t-body .card + .card { margin-top:14px; } .tm-c h3 { margin:0 0 6px; font-size:var(--t-m); font-weight:800; color:var(--purple); } .tm-r { display:flex; gap:12px; align-items:center; padding:8px 0; border-top:1px solid var(--line); } .tm-r:first-of-type { border-top:0; }
+  #t-body .card + .card, #t-body .card + .mk-open { margin-top:14px; } .tm-c h3 { margin:0 0 6px; font-size:var(--t-m); font-weight:800; color:var(--purple); } .tm-r { display:flex; gap:12px; align-items:center; padding:8px 0; border-top:1px solid var(--line); } .tm-r:first-of-type { border-top:0; }
   .tm-h { flex:0 0 calc(74px*var(--ts)); font-weight:800; font-size:var(--t); font-variant-numeric:tabular-nums; } .tm-h small { display:block; font-weight:600; font-size:var(--t-xs); color:var(--muted); } .tm-w { font-size:var(--t-s); color:var(--muted); min-width:0; } .tm-w b { display:block; font-size:var(--t); color:var(--ink); }
   .tm-d { margin:12px 0 0; padding:5px 10px; border-radius:var(--r-s); background:var(--p50); color:var(--purple); font-weight:800; font-size:var(--t); } .tm-d.on { background:var(--purple-btn); color:var(--white); } .tm-d + .tm-r { border-top:0; }
   .tm-all { display:flex; gap:8px; } .tm-all button { flex:1 1 0; min-height:46px; padding:4px 8px; border:1.5px solid var(--line2); border-radius:var(--r-box); background:var(--card); color:var(--purple); font:inherit; font-weight:800; font-size:var(--t); cursor:pointer; } .tm-all button.on { background:var(--purple-btn); border-color:var(--purple); color:var(--white); } .tm-g { --tg:min(var(--ts), 1.2); display:grid; grid-template-columns:calc(40px*var(--tg)) repeat(5, minmax(0, 1fr)); gap:5px; align-items:center; margin:8px 0 0; } .tm-g b { text-align:center; font-size:calc(13px*var(--tg)); color:var(--purple); } .tm-g span { font-weight:700; font-size:calc(13px*var(--tg)); color:var(--muted); }
@@ -206,6 +206,7 @@
   .mk-open .n { font-size:var(--t); font-weight:800; color:var(--purple); } .mk-open .m { font-size:var(--t-xs); color:var(--muted); margin-top:2px; }
   .mk-open .cnt { margin-left:auto; width:11px; height:11px; margin-right:4px; font-size:0; border-top:2.4px solid var(--purple2); border-right:2.4px solid var(--purple2); transform:rotate(45deg); flex:none; }
   .mk-info { font-size:var(--t-s); color:var(--muted); margin:0 2px 8px; }
+  .mk-res { margin:0 0 8px; }
   .mk-only { display:flex; align-items:center; font-weight:700; margin:0 2px 4px; min-height:44px; font-size:var(--t); color:var(--ink); }
   .mk-only input { width:22px; height:22px; margin:0 8px 0 0; }
   .mk-row { display:flex; align-items:center; width:100%; text-align:left; background:var(--card); border:1px solid var(--line); border-radius:var(--r-box); padding:9px 14px; margin-bottom:8px;
@@ -560,7 +561,7 @@
    * Home, Attendance, Marks, and (Version 70, while his switch is on) Timetable. A page of marks is saved first when one leaves it, by the same rule as its own Back button. */
   var TAB = { on: '', x: '' }, TABS = [['home', 'Home', '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'], ['att', 'Attendance', '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/>'], ['marks', 'Marks', '<path d="M6 3h9l4 4v14H6zM9 9h4M9 13h6M9 17h6"/>']], TTAB = ['time', 'Timetable', '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M9 9v12M15 9v12M3 15h18"/>'];
   function tabBar(which) {
-    var on = !!(TOKEN && ME && !ME.mustChange) && ['login', 'code', 'pick', 'open', 'change'].indexOf(which) < 0, b = $('tbar'), a = which === 'tab' ? TAB.x : which === 'att' ? 'att' : which === 'marks' || which === 'mgrid' ? 'marks' : 'home', L = TABS.concat(ME && (ME.tt || ME.ex) ? [TTAB] : []); if (a === 'free' || a === 'xm') a = 'time'; if (/^sup/.test(a)) a = 'home';
+    var on = !!(TOKEN && ME && !ME.mustChange) && ['login', 'code', 'pick', 'open', 'change'].indexOf(which) < 0, b = $('tbar'), a = which === 'tab' ? TAB.x : which === 'att' ? 'att' : which === 'marks' || which === 'mgrid' ? 'marks' : 'home', L = TABS.concat(ME && (ME.tt || ME.ex) ? [TTAB] : []); if (a === 'free' || a === 'xm') a = 'time'; if (/^sup/.test(a)) a = 'home'; if (a === 'res') a = 'marks';
     b.classList.toggle('hidden', !on); document.body.classList.toggle('tabs', on); if (!on || (TAB.on === a && b.querySelectorAll('button').length === L.length)) { if (!on) TAB.on = ''; return; }
     TAB.on = a; b.firstElementChild.classList.toggle('four', L.length > 3); b.firstElementChild.innerHTML = L.map(function (t) { return '<button type="button" data-tab="' + t[0] + '"' + (t[0] === a ? ' class="on" aria-current="page"' : '') + '><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + t[2] + '</svg></span>' + t[1] + '</button>'; }).join('');
     Array.prototype.forEach.call(b.querySelectorAll('[data-tab]'), function (x) { x.onclick = function () { tabGo(x.getAttribute('data-tab'), true); }; });
@@ -577,12 +578,12 @@
   }
   /** Attendance with more than one class, or a part that is not open. */
   function tabDraw() {
-    if (/^sup/.test(TAB.x)) { supDraw(); return; } var L = atMine(); if (TAB.x === 'xm' && !ME.ex) TAB.x = 'time'; if (examOn()) {   // Version 75: "Arrange supervision"
+    if (/^sup/.test(TAB.x)) { supDraw(); return; } if (TAB.x === 'res') { resDraw(); return; } var L = atMine(); if (TAB.x === 'xm' && !ME.ex) TAB.x = 'time'; if (examOn()) {   // Version 75: "Arrange supervision"
       examDraw(); examLoad(); if (ME.tt && !(TM.who === ME.username && TM.d)) timeLoad(); return; } if (timeOn()) { timeDraw(); timeLoad(); if (ME.ex && XT.who !== ME.username) examLoad(); return; } if (TAB.x === 'free') { freeDraw(); if (!TM.d) timeLoad(); return; }   // Version 70
     if (TAB.x === 'marks') { $('t-title').textContent = 'Marks'; $('t-body').innerHTML = '<div class="card"><p style="margin:0">' + (mkRole() ? 'Marks are not open yet. The school office opens them.' : 'Only teachers type marks here.') + '</p></div>'; return; }
     $('t-title').textContent = 'Attendance';
     $('t-body').innerHTML = ME.attOn !== true ? '<div class="card"><p style="margin:0">Attendance is not open yet. The school office opens it.</p></div>' : !L.length ? '<div class="card"><p style="margin:0">You are not the class teacher of a class. The class teacher marks the register.</p></div>' :
-      L.map(function (k) { return '<button class="mk-open" type="button" data-atc="' + esc(k.id) + '"><div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M8 3v4M16 3v4M8.500 13l2.500 2.500 4.500-4.500"/></svg></div><div><div class="n">Take attendance · ' + esc(k.name) + '</div><div class="m">' + mkPlural(k.pupils, 'pupil') + ' · open ' + esc(ME.attOpen || '08:00') + ' to ' + esc(ME.attClose || '09:00') + '</div></div><div class="cnt">›</div></button>'; }).join('');
+      L.map(function (k) { return '<button class="mk-open" type="button" data-atc="' + esc(k.id) + '"><div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M8 3v4M16 3v4M8.500 13l2.500 2.500 4.500-4.500"/></svg></div><div><div class="n">Take attendance · ' + esc(k.name) + '</div><div class="m">' + mkPlural(k.pupils, 'pupil') + ' · ' + atWhen(k.id) + '</div></div><div class="cnt">›</div></button>'; }).join('');
     Array.prototype.forEach.call($('t-body').querySelectorAll('[data-atc]'), function (b) { b.onclick = function () { atOpen(b.getAttribute('data-atc'), true); }; });
   }
   /* ---------- Version 70 (his order of 26 Dec 2026, 20:15, Part B): the teacher's own timetable, and "When can you come?" ----------
@@ -898,6 +899,26 @@ EXD.mine = function (cv, o) {
     if (SP.err) { $('t-body').innerHTML = '<div class="card"><p style="margin:0 0 12px">' + esc(SP.err) + '</p><button class="btn light" type="button" id="hs-try">Try again</button></div>'; $('hs-try').onclick = function () { SP.err = ''; supDraw(); }; return; } $('t-body').innerHTML = '<p class="sub">Opening…</p>'; if (!got) supLoad();
   }
   $('h-sup').onclick = function () { tabGo('sup', true); };
+  /* ---------- Version 78 (his order of 28 Dec 2026): the results of the own class and the own subjects, inside "Marks" ----------
+   * It only reads. The program of the page comes with the first answer, then it stays on the phone for its version. The numbers are not kept on the phone. */
+  var RT = { d: null, who: '', kit: null, busy: false, err: '', k: '', n: 0 }, RTK = 'gmResKit';
+  function resForget() { RT = { d: null, who: '', kit: RT.kit, busy: false, err: '', k: '', n: RT.n + 1 }; if (RT.kit) RT.kit.d = null; }
+  function resKit(t) { try { var s = document.createElement('script'); window.GMXRS = null; s.textContent = 'window.GMXRS=(function(){' + t + '\nreturn XRS;})();'; document.body.appendChild(s); document.body.removeChild(s); } catch (e) {} var K = window.GMXRS || null; window.GMXRS = null; return K; }
+  function resOnNow() { return TAB.x === 'res' && !$('v-tab').classList.contains('hidden'); }
+  function resLoad(k) {
+    if (k !== undefined && k !== RT.k) { RT.k = k; RT.d = null; } var n = ++RT.n, K = null; RT.who = ME.username; RT.busy = true; RT.err = ''; if (!RT.kit) { try { K = JSON.parse(localStorage.getItem(RTK) || 'null'); } catch (e) { K = null; } }
+    var bad = function (w) { if (n !== RT.n) return; RT.busy = false; RT.err = typeof w === 'string' && w ? w : 'Could not reach the system. Please check your internet connection and try again.'; if (resOnNow()) resDraw(true); };
+    apiR('staffResults', [TOKEN, RT.k, RT.kit ? RT.kv : K ? K.v : ''], function (r) {
+      if (n !== RT.n) return; if (r.expired) { RT.busy = false; loggedOut(r.error || 'Your login has ended. Please log in again.', 'info'); return; } if (r.ok === false) { if (r.off && ME) ME.rs = false; bad(r.error); return; }
+      if (r.kit) { RT.kit = resKit(r.kit); RT.kv = r.kv; try { localStorage.setItem(RTK, JSON.stringify({ v: r.kv, kit: r.kit })); } catch (e) {} } else if (!RT.kit && K) { RT.kit = resKit(K.kit); RT.kv = K.v; } if (!RT.kit) { try { localStorage.removeItem(RTK); } catch (e) {} bad('This page could not be opened on this phone.'); return; }
+      RT.busy = false; RT.d = r.res; RT.at = Date.now(); if (resOnNow()) resDraw(true);
+    }, bad);
+  }
+  function resDraw(got) {
+    $('t-title').textContent = 'Results'; var b = $('t-body'), back = '<button class="back" type="button" id="rt-back">‹ Marks</button>', go = function () { mkOpenList(true); }; if (RT.who !== ME.username) resForget();
+    if (RT.d && RT.kit) { if (!got && Date.now() - RT.at > 60000) resLoad(); RT.kit.open({ box: b, back: go, term: function (k) { resLoad(k); resDraw(true); } }, RT.d); RT.kit.draw(); return; }
+    b.innerHTML = back + (RT.err ? '<div class="card"><p style="margin:0 0 12px">' + esc(RT.err) + '</p><button class="btn light" type="button" id="rt-try">Try again</button></div>' : '<p class="sub">Reading the results…</p>'); b.querySelector('.back').onclick = go; if ($('rt-try')) $('rt-try').onclick = function () { RT.err = ''; resLoad(); resDraw(true); }; if (!RT.busy && !RT.err) resLoad();
+  }
   function examCard(c) { return '<div class="xt-y"><small>' + c.w + '</small>' + (c.d ? '<b class="d">' + XM.date(c.d, true, true) + '</b>' + c.p.map(function (p) { return '<div><span>' + XM.hm(p.f) + ' to ' + XM.hm(p.t) + '</span><b>' + esc(/religious/i.test(p.n) ? 'RME' : p.n) + '</b></div>'; }).join('') : '<b class="d" style="margin-bottom:0">Well done.</b>') + '</div>'; }
   /** The letters and the two pictures of the head first (at most three seconds), then the drawing. draw(canvas, options) */
   function picMake(key, draw, name, done) {
@@ -1276,7 +1297,7 @@ EXD.mine = function (cv, o) {
     view('login');
     msg('l-msg', text || '', kind || 'info');
     fmForget();   // Version 71: nothing that was remembered is left for the next person; also the last numbers of an accountant's Home
-    TM.d = null; TM.on = null; TM.who = ''; examForget(); supForget(); $('h-sup').classList.add('hidden');
+    TM.d = null; TM.on = null; TM.who = ''; examForget(); supForget(); resForget(); $('h-sup').classList.add('hidden');
     try { Object.keys(localStorage).forEach(function (k) { if (/^gmHome1\|/.test(k)) localStorage.removeItem(k); }); } catch (e) {}
     if (again) { SCAN.code = again; $('l-scan').classList.remove('hidden'); } else $('l-scan').classList.add('hidden');
   }
@@ -2071,6 +2092,7 @@ EXD.mine = function (cv, o) {
     if (MK.loading) h += '<p class="sub mk-chk" role="status">Checking for changes…</p>';   // Version 50: the list shown is being read again
     if (!L.term) { box.innerHTML = h + '<div class="soon">' + esc(L.message || 'No current term yet.') + '</div>'; mkWire(box); return; }
     h += '<div class="mk-info">Class score out of <b>' + L.share + '</b> · exam out of <b>100</b>' + (L.days !== '' && L.days != null ? ' · days school opened: <b>' + L.days + '</b>' : '') + '</div>';
+    if (ME && ME.rs) h += '<button class="btn light mk-res" type="button" id="m-res">Results: who passed, who needs help</button>';   // Version 78
     h += '<label class="mk-only"><input type="checkbox" id="m-only"' + (MK.only ? ' checked' : '') + '> Only what is missing</label>';
     var rows = (L.rows || []).filter(function (r) { return !MK.only || r.missing || r.undecided || mkCountOf(mkRowKey(r)); });
     if (!L.rows.length) h += '<div class="soon">No subjects or classes for you this term. Ask the Administrator to give you your subjects (Staff page).</div>';
@@ -2479,6 +2501,7 @@ EXD.mine = function (cv, o) {
     Array.prototype.forEach.call(root.querySelectorAll('[data-mref]'), function (b) { b.onclick = function () { mkRefusedOk(+b.getAttribute('data-mref')); }; });
     mkFailWire(root);   // Version 73
     var rt = root.querySelector('#m-retry'); if (rt) rt.onclick = mkLoadList;
+    var rs = root.querySelector('#m-res'); if (rs) rs.onclick = function () { tabGo('res', true); };   // Version 78
   }
   function mkChoose(key, keepMine) {
     var c = MK.cur, E = mkEditsOf(c.gk), e = E[key];
@@ -3041,6 +3064,11 @@ EXD.mine = function (cv, o) {
     [].forEach.call(root.querySelectorAll('[data-abdrop]'), function (b) { b.onclick = function () { var k = b.getAttribute('data-abdrop'); mkAsk('Throw away this attendance?', 'It was marked on this device and is not saved. It will NOT be saved.', 'Throw away', 'Keep it', function () { delete AT.store.bad[k]; atKeep(); atHomeShow(); atDrawIf(); }, true); }; });
   }
   function atMine() { return (CLASSES || []).filter(function (k) { return k.how && k.how.indexOf('Class teacher') >= 0; }); }
+  /** The small words under "Take attendance": the times of the register, or why there is none today (Version 80). */
+  function atWhen(cid) {
+    var n = ME.attNo, w = n && n.d === (AT.today || atYmd()) ? n.all || (n.c || {})[cid] : ''; if (!w) return 'open ' + esc(ME.attOpen || '08:00') + ' to ' + esc(ME.attClose || '09:00');
+    return 'no register today: ' + esc(w.replace(/^Outside the term dates \(vacation\)\.?$/, 'vacation').replace(/^Weekend\.?$/, 'weekend').replace(/^No school for this class: /, '').replace(/\.$/, '').replace(/^(School closed|Public holiday)/, function (m) { return m.toLowerCase(); }));
+  }
   /** Home: "Take attendance" for each class the person is class teacher of (when the Administrator has it on), and what is kept. */
   function atHomeShow() {
     var box = $('h-attmenu'); if (!box || !ME) return;
@@ -3053,7 +3081,7 @@ EXD.mine = function (cv, o) {
     }).join('') + (n ? '<div class="msg info">' + mkPlural(n, 'attendance save') + ' on the way: ' + (AT.busy || AT.again ? 'saving…' : 'NOT saved yet. Kept on this device; it is sent by itself when the network is back.') + '</div>' : '') +
       (AT.err && $('v-att').classList.contains('hidden') ? '<div class="msg err">' + esc(AT.err) + '</div>' : '');
     $('h-attcls').innerHTML = on ? mine.map(function (k) {
-      return '<button class="mk-open" type="button" data-atc="' + esc(k.id) + '"><div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M8 3v4M16 3v4M8.500 13l2.500 2.500 4.500-4.500"/></svg></div><div><div class="n">Take attendance · ' + esc(k.name) + '</div><div class="m">' + mkPlural(k.pupils, 'pupil') + ' · open ' + esc(ME.attOpen || '08:00') + ' to ' + esc(ME.attClose || '09:00') + '</div></div><div class="cnt">›</div></button>';
+      return '<button class="mk-open" type="button" data-atc="' + esc(k.id) + '"><div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M8 3v4M16 3v4M8.500 13l2.500 2.500 4.500-4.500"/></svg></div><div><div class="n">Take attendance · ' + esc(k.name) + '</div><div class="m">' + mkPlural(k.pupils, 'pupil') + ' · ' + atWhen(k.id) + '</div></div><div class="cnt">›</div></button>';
     }).join('') : '';
     atBadWire($('h-att'));
     Array.prototype.forEach.call($('h-attcls').querySelectorAll('[data-atc]'), function (b) { b.onclick = function () { atOpen(b.getAttribute('data-atc'), true); }; });
