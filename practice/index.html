@@ -28,6 +28,19 @@
     try { var I = window.indexedDB, open = I.open.bind(I); Object.defineProperty(window, "indexedDB", { configurable: true, get: function () { return { open: function (n, v) { return open(P + n, v); }, deleteDatabase: function (n) { return I.deleteDatabase(P + n); } }; } }); } catch (e) {}
   })();
 </script>
+<script>
+  if (/[?&]as=parent\b/.test(location.search)) (function () {
+    var API = "https://script.google.com/macros/s/AKfycbwvGAcEhDTSHI5HF-wRYTU2bpURYJVIilGaFdL_za9x9j6PvHravPI-W-43XSowsrgm/exec", put = function (t, b) { document.title = 'Practice school, a parent'; document.body.innerHTML = '<div style="position:fixed;left:0;top:0;right:0;bottom:0;overflow:auto;box-sizing:border-box;background:#2E1650;color:#fff;font:700 17px/1.5 Figtree,system-ui,Arial,sans-serif;text-align:center;padding:40vh 24px 0">' + t + (b ? '<br><button type="button" id="again" style="margin-top:18px;min-height:50px;padding:0 28px;border:0;border-radius:25px;background:#FFCB00;color:#22103F;font:800 17px Figtree,system-ui,Arial,sans-serif">Try again</button>' : '') + '</div>'; if (b) document.getElementById('again').onclick = function () { go(0); }; };
+    document.write('</he' + 'ad><bo' + 'dy><plaintext style="display:none">');   /* the login page behind this line is only text now: nothing of it runs */
+    var go = function (n) {
+      put('Opening the parent app of the practice school...');
+      fetch(API, { method: 'POST', body: JSON.stringify({ fn: 'parPage', args: [] }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, credentials: 'omit', cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (r) {
+        if (!r || !r.ok || !r.html) throw new Error('no page'); var h = r.html.split('__GM_API__').join(API).split('__GM_TRY__').join('0').split('href="privacy.html"').join('href="https://parents.grandemontessori.com/privacy.html"');
+        document.open(); document.write(h); document.close();
+      }).catch(function () { if (n < 2) setTimeout(function () { go(n + 1); }, 3000); else put('No answer came back. Please check your internet connection.', true); });
+    }; document.addEventListener('DOMContentLoaded', function () { go(0); });
+  })();
+</script>
 <style>
   /* Staff login (Logins, Part 2). Made for phones first: big text and buttons, one column. */
   /* LOOK> (made by tools/look/build.py from tools/look/look.css: change it there) */
@@ -1683,7 +1696,7 @@ EXD.mine = function (cv, o) {
   if (PRACTICE) {
     $('v-login').id = 'v-login0'; $('v-login0').className = 'card hidden'; $('v-prac').id = 'v-login'; $('v-login').className = 'card'; $('v-login').appendChild($('l-msg'));   // the page's own messages ("You were logged out") stay visible
     $('testband').textContent = 'PRACTICE SCHOOL · made-up pupils · nothing here is real'; $('testband').className = 'mk-testband prac'; document.title = 'Practice school · Grande Montessori';
-    if (/^https:/.test(PRACTICE)) $('prac-parent').href = PRACTICE + '?page=parent'; else $('prac-parent').style.display = 'none';
+    if (/^https:/.test(PRACTICE)) $('prac-parent').href = '?as=parent'; else $('prac-parent').style.display = 'none';
     Array.prototype.forEach.call(document.querySelectorAll('[data-prac]'), function (b) {
       b.onclick = function () {
         msg('prac-msg', 'One moment…', 'info');
