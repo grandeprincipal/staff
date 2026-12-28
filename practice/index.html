@@ -1076,7 +1076,7 @@ EXD.mine = function (cv, o) {
     if (press) FM.press++;   // Version 71: the background waits for what a person pressed
     try { ctl = typeof AbortController === 'function' ? new AbortController() : null; } catch (e) { ctl = null; }
     var end = function (good, val) { if (settled) return; settled = true; if (press) FM.press = Math.max(0, FM.press - 1); clearTimeout(timer); if (good) { val = val || {}; heard(val, args, fn); if (ok) ok(val); } else if (fail) fail(val); };
-    timer = setTimeout(function () { try { if (ctl) ctl.abort(); } catch (e) {} end(false, 'timeout'); }, fn === 'appCall' ? 330000 : fn === 'staffApp' ? 120000 : 40000);   // Version 56: the pages behind the login may work as long as Google allows
+    timer = setTimeout(function () { try { if (ctl) ctl.abort(); } catch (e) {} end(false, 'timeout'); }, fn === 'appCall' ? 330000 : fn === 'staffApp' || fn === 'staffPage' ? 120000 : 40000);   // Version 56: the pages behind the login may work as long as Google allows
     var opts = { method: 'POST', body: JSON.stringify({ fn: fn, args: args }), headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                  credentials: 'omit', cache: 'no-store', redirect: 'follow' };
     if (ctl) opts.signal = ctl.signal;
@@ -1133,7 +1133,7 @@ EXD.mine = function (cv, o) {
    *  - What a person presses goes first: the background waits while a request of a finger is on its way (FM.press), and a little random time, so 25 phones do not ask in the same second.
    *  - It belongs to one login: with "Log out" (also the automatic one) everything is gone. Phone numbers, medical notes and payslips stay only in the open page, never in the phone's store.
    *  - His switch "Fast mode" off: the next answer says fm: 0, and this page forgets and stops. */
-  var FM = { off: false, press: 0, busy: false, t: null, at: 0, bad: 0, sig: {}, pup: {}, pho: {}, th: {}, thAt: {}, grid: {}, gridAt: {}, gq: null, away: 0, tk: '', gt: null, gBusy: false, gBad: 0, gTry: {} }, PRESS_NOT = { staffPack: 1, staffPing: 1, staffLogout: 1, staffApp: 1, appCall: 1 };
+  var FM = { off: false, press: 0, busy: false, t: null, at: 0, bad: 0, sig: {}, pup: {}, pho: {}, th: {}, thAt: {}, grid: {}, gridAt: {}, gq: null, away: 0, tk: '', gt: null, gBusy: false, gBad: 0, gTry: {} }, PRESS_NOT = { staffPack: 1, staffPing: 1, staffLogout: 1, staffApp: 1, appCall: 1, staffWake: 1, staffPage: 1 };
   var SWGO = function (on) {
     try {
       if (!('serviceWorker' in navigator) || !/^https:$/.test(location.protocol)) return;
@@ -1670,7 +1670,24 @@ EXD.mine = function (cv, o) {
     });
   }
 
+  /* ---------- Version 80, LOGIN FASTER (his final order of 28 Dec 2026) ----------
+   * 1. The login page wakes Google the moment it opens (and again when somebody starts to type after a long rest): no data goes or comes, but the login then finds everything open.
+   * 2. While a person types, a device that already keeps the office page (or a laptop) brings its newest text behind: the program only, nothing about the school. A teacher's phone brings nothing.
+   * 3. The login of an Administrator or accountant brings the numbers of the first page with it (OFFICE.pre): the page asks for them and they are there. */
+  var WAKE = { at: 0 };
+  function wakeGoogle() { if (TOKEN || Date.now() - WAKE.at < 180000 || navigator.onLine === false) return; WAKE.at = Date.now(); api('staffWake', [], function () {}, function () { WAKE.at = 0; }); }
+  function officeBring() {
+    if (OFFICE.asked) return; OFFICE.asked = true;
+    keepGet(function (kept) {
+      if (kept) OFFICE.mem = kept; if (!kept && (window.innerWidth || 0) < 900) return;
+      OFFICE.bringing = true; var end = function () { OFFICE.bringing = false; var f = OFFICE.onBring; OFFICE.onBring = null; if (f) f(); };
+      api('staffPage', [kept ? kept.v : ''], function (r) { if (r && r.ok && r.html) { OFFICE.mem = { v: r.v, html: r.html }; keepPut(OFFICE.mem); } end(); }, end);
+    });
+  }
+  ['l-user', 'l-pass'].forEach(function (id) { $(id).addEventListener('focus', wakeGoogle); $(id).addEventListener('input', function () { wakeGoogle(); officeBring(); }); });
+
   function loggedIn(res, p) {
+    OFFICE.pre = res.first && res.first.length ? { at: Date.now(), L: res.first } : null;
     TOKEN = res.token; saveKey(TOKEN); LAST_ACTIVE = Date.now(); LAST_CALL = Date.now();
     ME = res.me;
     homeGot(res);   // Message 63: the classes came with the login
@@ -1771,8 +1788,10 @@ EXD.mine = function (cv, o) {
     view('open'); msg('n-msg', ''); $('n-again').classList.add('hidden'); $('n-out').classList.add('hidden');
     var slow = setTimeout(function () { if (my === OFFICE.seq) msg('n-msg', 'The first time on a device takes a little longer.', 'info'); }, 5000);
     var bad = function (text) { clearTimeout(slow); if (my !== OFFICE.seq) return; msg('n-msg', text); $('n-again').classList.remove('hidden'); $('n-out').classList.remove('hidden'); };
-    keepGet(function (kept) {
+    var pageOf = function (cb) { if (OFFICE.mem) cb(OFFICE.mem); else keepGet(cb); };   // Version 80: read already while the person typed
+    pageOf(function (kept) {
       if (my !== OFFICE.seq || tk !== TOKEN) return;
+      if (OFFICE.bringing && ME && ME.page && !(kept && ME.page.v === kept.v)) { OFFICE.onBring = function () { if (my === OFFICE.seq && tk === TOKEN) { clearTimeout(slow); officeOpen(); } }; return; }   // the newest page is on its way already: never ask for it twice
       var pg = ME && ME.page;
       if (kept && pg && pg.v === kept.v) { clearTimeout(slow); officeFrame(kept.html, pg, t0, true); return; }   // Message 63: the login said which page it is, and this device has it: open at once
       apiR('staffApp', [tk, kept ? kept.v : ''], function (res) {
@@ -1782,7 +1801,7 @@ EXD.mine = function (cv, o) {
         if (!res.ok) { bad(res.error || 'The pages could not be opened.'); return; }
         var html = res.same && kept ? kept.html : res.html;
         if (!html) { bad('The pages could not be opened. Please try again.'); return; }
-        if (!res.same) keepPut({ v: res.v, html: html });
+        if (!res.same) { OFFICE.mem = { v: res.v, html: html }; keepPut(OFFICE.mem); }
         clearTimeout(slow);
         officeFrame(html, res, t0, !!res.same);
       }, function () { bad('Could not reach the system. Please check your internet and try again.'); });
@@ -1830,6 +1849,8 @@ EXD.mine = function (cv, o) {
     if (!tk) { setTimeout(function () { lost('You are logged out: log in again and it goes on.'); }, 0); return; }
     if (OFFICE.may && OFFICE.may.indexOf(n) < 0) { setTimeout(function () { if (ok) ok({ ok: false, no: true, error: 'Only the Administrator can do this.' }, uo); }, 0); return; }   // hidden here; the system refuses it anyway
     var body; try { body = JSON.stringify(args); } catch (e) { lost(String(e)); return; }
+    var pre = OFFICE.pre && Date.now() - OFFICE.pre.at < 40000 ? OFFICE.pre.L : [];
+    for (var pi = 0; pi < pre.length; pi++) if (pre[pi] && pre[pi].fn === n && pre[pi].a === body) { var got = pre[pi].r; pre[pi] = null; setTimeout(function () { if (ok) ok(got, uo); }, 0); return; }   // Version 80: it came with the login (used once)
     api('appCall', [tk, n, body], function (res) {
       if (res.out) { lost('You are logged out: log in again and it goes on.'); if (tk === TOKEN) officeEnded(res); return; }
       if (res.no) { if (ok) ok({ ok: false, no: true, error: res.error || 'Only the Administrator can do this.' }, uo); return; }
@@ -3560,7 +3581,7 @@ EXD.mine = function (cv, o) {
     cdArrive();   // Version 67
     var t = readKey(), dv = !t && SCAN.code ? devRead() : null; if (dv) { t = dv.k; saveKey(t); cdPre(t, SCAN.code); }   // opened by a card: the login of this device, when it is still good
     var kept = t ? homeRead() : null;
-    if (!t) { homeDrop(); $('l-user').focus(); return; }
+    if (!t) { homeDrop(); wakeGoogle(); if (PRACTICE) officeBring(); $('l-user').focus(); return; }
     if (kept) {
       TOKEN = t; LAST_ACTIVE = Math.max(LAST_ACTIVE || 0, kept.seen); LAST_CALL = Date.now(); CLASSES = kept.classes || null; SOON = kept.soon || null; AT.day = kept.day; AT.dayAt = kept.dayAt; CHECKING = true; fmBack(kept);   // Version 71: its lists too
       enter(kept.me); if (MK.memList && !MK.list) MK.list = MK.memList; MK.memList = null;
