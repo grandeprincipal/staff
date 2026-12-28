@@ -115,6 +115,14 @@
   .medbox { margin-top:14px; background:var(--red-bg); border:1px solid #f3c2bd; color:#7a1b16; border-radius:12px; padding:12px 14px; font-size:calc(15px*var(--ts)); white-space:pre-wrap; }
   .medbox b { display:block; color:var(--red); margin-bottom:2px; }
   .medbox.none { background:var(--bg); border-color:var(--line); color:var(--muted); } .medbox.none b { color:var(--muted); }
+  /* Version 74: the exam timetable, as a picture */
+  .xt-k { display:flex; padding:3px; border-radius:24px; background:#45207B; margin:0 0 14px; } .xt-k button { flex:1; min-width:0; min-height:44px; border:0; border-radius:21px; background:transparent; color:#fff; font:inherit; font-weight:700; font-size:calc(15px*var(--ts)); cursor:pointer; } .xt-k button.on { background:#FFD21F; color:#1F0B3D; }
+  .xt-c { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; } .xt-c button { min-height:44px; padding:0 16px; border-radius:22px; border:1.5px solid #CDBBE8; background:#fff; color:#34125F; font:inherit; font-weight:700; font-size:calc(15px*var(--ts)); cursor:pointer; } .xt-c button.on { background:#34125F; border-color:#34125F; color:#fff; }
+  .xt-p { padding:12px !important; } .xt-p .im { display:block; width:100%; padding:0; border:1px solid #D9CBEF; border-radius:8px; overflow:hidden; background:#fff; cursor:pointer; } .xt-p .im img { display:block; width:100%; height:auto; } .xt-p .im.w { display:flex; align-items:center; justify-content:center; aspect-ratio:1123/794; color:#5D5170; font-weight:600; cursor:default; } .xt-2 { display:flex; gap:10px; margin-top:12px; } .xt-2 .btn { flex:1; width:auto; margin:0; border-radius:24px; font-size:calc(15px*var(--ts)); padding:0 6px; } .xt-2 .btn.y { background:#FFD21F; color:#1F0B3D; }
+  .xs-m { padding:4px 14px !important; } .xs-m > div { display:flex; gap:12px; padding:12px 0; border-top:1px solid #E9E1F5; } .xs-m > div:first-child { border:0; } .xs-m .was { opacity:.6; } .xs-m .d { flex:none; width:calc(96px*var(--ts)); font-size:calc(15px*var(--ts)); font-weight:600; color:#46365C; } .xs-m .d b { display:block; color:#34125F; font-weight:800; } .xs-m .c { flex:1; min-width:0; font-size:calc(15px*var(--ts)); color:#46365C; } .xs-m .c b { display:block; font-size:calc(23px*var(--ts)); line-height:1.15; font-weight:900; color:#1F0B3D; } .xs-m .own .c b { color:#5B2B9E; } .xs-m .t { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; } .xs-m i { font-style:normal; font-weight:800; font-size:calc(13px*var(--ts)); padding:3px 10px; border-radius:12px; background:#FFCB45; color:#1F0B3D; } .xs-m i.r { background:#FBCDC6; color:#871A10; }
+  .xt-y { margin-top:14px; padding:14px 18px 16px; border-radius:18px; background:#FFCB45; color:#1F0B3D; } .xt-y small { display:block; font-weight:700; font-size:calc(14.5px*var(--ts)); } .xt-y b.d { display:block; margin:2px 0 7px; font-weight:900; font-size:calc(21px*var(--ts)); line-height:1.15; } .xt-y div { display:flex; gap:12px; margin-top:4px; font-size:calc(16px*var(--ts)); } .xt-y div span { flex:none; width:calc(108px*var(--ts)); font-weight:600; } .xt-y div b { font-weight:800; }
+  .bigv { position:fixed; left:0; top:0; right:0; bottom:0; z-index:90; background:#1B0B33; color:#fff; display:flex; flex-direction:column; } .bigv .t { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px 12px; flex-shrink:0; } .bigv .t b { font-weight:800; font-size:18px; line-height:1.2; } .bigv .t button { min-height:44px; padding:0 20px; border:0; border-radius:22px; background:#fff; color:#34125F; font:inherit; font-weight:700; font-size:15px; cursor:pointer; }
+  .bigv .v { flex:1 1 auto; min-height:0; overflow:auto; display:flex; -webkit-overflow-scrolling:touch; touch-action:pan-x pan-y; overscroll-behavior:contain; } .bigv .v > div { position:relative; overflow:hidden; background:#fff; margin:auto; flex:none; } .bigv .v > div > div { position:absolute; left:0; top:0; transform-origin:0 0; } .bigv .f { flex-shrink:0; padding:12px 16px 20px; font-size:14px; font-weight:600; line-height:1.4; text-align:center; }
   /* Version 70: the teacher's timetable */
   #t-body .card + .card { margin-top:14px; } .tm-c h3 { margin:0 0 6px; font-size:calc(17px*var(--ts)); font-weight:800; color:var(--purple); } .tm-r { display:flex; gap:12px; align-items:center; padding:8px 0; border-top:1px solid var(--line); } .tm-r:first-of-type { border-top:0; }
   .tm-h { flex:0 0 calc(74px*var(--ts)); font-weight:800; font-size:calc(16px*var(--ts)); font-variant-numeric:tabular-nums; } .tm-h small { display:block; font-weight:600; font-size:calc(13px*var(--ts)); color:var(--muted); } .tm-w { font-size:calc(14px*var(--ts)); color:var(--muted); min-width:0; } .tm-w b { display:block; font-size:calc(16px*var(--ts)); color:var(--ink); }
@@ -248,6 +256,14 @@
   .mk-pb { margin-top:8px; } .mk-pb .mbtn { margin:4px 8px 0 0; }
   .mk-ref { background:var(--red-bg); border:1px solid #f3c2bd; color:#7a1b16; border-radius:14px; padding:12px 14px; margin:0 0 12px; font-size:calc(15px*var(--ts)); }
   .mk-ref .mbtn { margin-top:10px; width:100%; }
+  .mk-fail { background:var(--red-bg); border:1px solid #f3c2bd; color:#7a1b16; border-radius:14px; padding:12px 14px; margin:0 0 12px; font-size:calc(15px*var(--ts)); }   /* Version 73: what could not be saved stays with its class and subject */
+  .mk-fail .mk-pb .mbtn { flex:0 1 auto; min-width:104px; } .mk-row + .mk-fail { margin-top:-4px; border-radius:0 0 14px 14px; }
+  #mk-say { position:fixed; left:0; right:0; bottom:calc(14px + env(safe-area-inset-bottom,0px)); z-index:30; padding:0 12px; pointer-events:none; } body.tabs #mk-say { bottom:calc(76px + env(safe-area-inset-bottom,0px)); } body.kb #mk-say { bottom:8px; }
+  .mk-over { position:absolute; left:0; right:0; bottom:calc(100% + 8px); pointer-events:none; }
+  .mk-n { display:flex; align-items:center; gap:9px; width:-webkit-fit-content; width:fit-content; max-width:min(520px,100%); margin:6px auto 0; border-radius:12px; padding:9px 13px; font-weight:700; font-size:calc(14px*var(--ts)); line-height:1.3; border:1px solid var(--line); background:#fff; color:var(--ink); box-shadow:0 4px 16px rgba(40,20,60,.16); }
+  .mk-n > span { min-width:0; } .mk-n.ok { background:var(--green-bg); color:var(--green); border-color:#bfe3cd; } .mk-n.no { background:var(--red-bg); color:#7a1b16; border-color:#f3c2bd; pointer-events:auto; }
+  .mk-n.no button { flex:none; border:0; background:none; color:inherit; font:inherit; font-weight:800; text-decoration:underline; padding:8px 4px; margin:-8px 0; cursor:pointer; }
+  .mk-n i { flex:none; width:13px; height:13px; border-radius:50%; border:2px solid #d9cce8; border-top-color:var(--purple); animation:mkspin .9s linear infinite; } @keyframes mkspin { to { transform:rotate(360deg); } } @media (prefers-reduced-motion:reduce) { .mk-n i { animation:none; } }
   .mk-warn { background:var(--gold-soft); border:1px solid #f1dc94; color:var(--gold-ink); border-radius:14px; padding:12px 14px; margin:0 0 12px; font-size:calc(14px*var(--ts)); }
   .mk-ask { position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(31,26,36,.45); display:flex; align-items:center; justify-content:center; padding:16px; z-index:50; }
   .mk-askc { background:#fff; border-radius:18px; padding:20px; max-width:420px; width:100%; }
@@ -393,6 +409,7 @@
       <div class="chips" id="h-roles"></div>
       <div class="msg" id="h-msg" role="status"></div>
     </div>
+    <button class="mk-open hidden" id="h-sup" type="button" style="margin-top:12px"><div><div class="n">Arrange supervision</div><div class="m">For the exams. The Administrator gave you this work.</div></div><div class="cnt">›</div></button>
     <div id="h-attmenu" class="hidden">
       <div class="sech"><h3>Attendance</h3></div>
       <div id="h-att"></div>
@@ -485,6 +502,7 @@
     <div id="m-grid"></div>
   </section>
   <div id="office" class="hidden"></div>
+  <div id="mk-say" class="hidden" role="status" aria-live="polite"></div>
   <div id="m-ask" class="mk-ask hidden"></div>
   <div id="idlebox" class="mk-ask hidden"></div>
   <p class="foot">Grande Montessori System · For staff only</p>
@@ -506,25 +524,21 @@
     ['login', 'code', 'pick', 'open', 'change', 'home', 'class', 'pupil', 'marks', 'mgrid', 'att', 'slips', 'card', 'soon', 'tab'].forEach(function (v) { $('v-' + v).classList.toggle('hidden', v !== which); });
     tabBar(which); guideShow(!!(ME && ME.guide && TOKEN) && ['login', 'code', 'pick', 'open', 'change'].indexOf(which) < 0);   // Version 64
     window.scrollTo(0, 0);
+    if (MK && MK.store) mkSaySoon();   // Version 73
   }
   /* ---------- Version 68 (his 26 Dec 2026, 15:24): the bar at the bottom ----------
    * Home, Attendance, Marks, and (Version 70, while his switch is on) Timetable. A page of marks is saved first when one leaves it, by the same rule as its own Back button. */
   var TAB = { on: '', x: '' }, TABS = [['home', 'Home', '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'], ['att', 'Attendance', '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/>'], ['marks', 'Marks', '<path d="M6 3h9l4 4v14H6zM9 9h4M9 13h6M9 17h6"/>']], TTAB = ['time', 'Timetable', '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M9 9v12M15 9v12M3 15h18"/>'];
   function tabBar(which) {
-    var on = !!(TOKEN && ME && !ME.mustChange) && ['login', 'code', 'pick', 'open', 'change'].indexOf(which) < 0, b = $('tbar'), a = which === 'tab' ? TAB.x : which === 'att' ? 'att' : which === 'marks' || which === 'mgrid' ? 'marks' : 'home', L = TABS.concat(ME && ME.tt ? [TTAB] : []); if (a === 'free') a = 'time';
+    var on = !!(TOKEN && ME && !ME.mustChange) && ['login', 'code', 'pick', 'open', 'change'].indexOf(which) < 0, b = $('tbar'), a = which === 'tab' ? TAB.x : which === 'att' ? 'att' : which === 'marks' || which === 'mgrid' ? 'marks' : 'home', L = TABS.concat(ME && (ME.tt || ME.ex) ? [TTAB] : []); if (a === 'free' || a === 'ttc') a = 'time'; if (/^sup/.test(a)) a = 'home';
     b.classList.toggle('hidden', !on); document.body.classList.toggle('tabs', on); if (!on || (TAB.on === a && b.querySelectorAll('button').length === L.length)) { if (!on) TAB.on = ''; return; }
     TAB.on = a; b.firstElementChild.classList.toggle('four', L.length > 3); b.firstElementChild.innerHTML = L.map(function (t) { return '<button type="button" data-tab="' + t[0] + '"' + (t[0] === a ? ' class="on" aria-current="page"' : '') + '><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + t[2] + '</svg></span>' + t[1] + '</button>'; }).join('');
     Array.prototype.forEach.call(b.querySelectorAll('[data-tab]'), function (x) { x.onclick = function () { tabGo(x.getAttribute('data-tab'), true); }; });
   }
   function tabGo(x, push) {
     if (!TOKEN || !ME) return;
-    var c = MK.cur;
-    if (c && c.data && MK.view === 'grid') {   // typed marks: a wrong box is told first, everything else is saved on the way
-      var bad = mkBadCount(c), cx = mkCxCount(c);
-      if (bad || cx) { MK.goMsg = 'Not moved on: ' + (bad ? mkPlural(bad, 'box', 'boxes') + ' to fix first (red), or press Undo.' : mkPlural(cx, 'choice') + ' to make first (someone else saved meanwhile).'); mkBarDraw(); return; }
-      if (mkQueueCur()) mkPump(true);
-    }
-    MK.cur = null; MK.view = ''; MK.go = null; MK.goMsg = ''; MK.msg = ''; AT.seq++; CUR.cls = ''; CUR.pupil = '';
+    if (!mkLeave()) return;   // typed marks: a wrong box is told first, everything else is saved on the way
+    MK.cur = null; MK.view = ''; MK.goMsg = ''; MK.msg = ''; AT.seq++; CUR.cls = ''; CUR.pupil = '';
     if (x === 'marks' && mkTeacher()) { mkOpenList(push); return; }
     var L = x === 'att' && ME.attOn === true ? atMine() : [];
     if (x === 'att' && L.length === 1) { atOpen(L[0].id, push); return; }
@@ -533,7 +547,8 @@
   }
   /** Attendance with more than one class, or a part that is not open. */
   function tabDraw() {
-    var L = atMine(); if (TAB.x === 'time') { timeDraw(); timeLoad(); return; } if (TAB.x === 'free') { freeDraw(); if (!TM.d) timeLoad(); return; }   // Version 70
+    if (/^sup/.test(TAB.x)) { supDraw(); return; } var L = atMine(); if (TAB.x === 'time' && ME.ex) {   // Version 75: "Arrange supervision"
+      examDraw(); examLoad(); if (ME.tt && !(TM.who === ME.username && TM.d)) timeLoad(); return; } if (timeOn()) { timeDraw(); timeLoad(); return; } if (TAB.x === 'free') { freeDraw(); if (!TM.d) timeLoad(); return; }   // Version 70
     if (TAB.x === 'marks') { $('t-title').textContent = 'Marks'; $('t-body').innerHTML = '<div class="card"><p style="margin:0">' + (mkRole() ? 'Marks are not open yet. The school office opens them.' : 'Only teachers type marks here.') + '</p></div>'; return; }
     $('t-title').textContent = 'Attendance';
     $('t-body').innerHTML = ME.attOn !== true ? '<div class="card"><p style="margin:0">Attendance is not open yet. The school office opens it.</p></div>' : !L.length ? '<div class="card"><p style="margin:0">You are not the class teacher of a class. The class teacher marks the register.</p></div>' :
@@ -547,23 +562,339 @@
   function tFree(v) {
     if (!v) return 'All week'; var L = []; for (var d = 1; d < 6; d++) { var n = (v[d] || []).length; if (n) L.push(TDAY[d] + ' ' + v[d].map(function (x) { return tHm(x[0]) + ' to ' + tHm(x[1]); }).join(' and ')); } return L.join(', ') || 'No hour';
   }
+  /** Version 74: the class timetable is on the screen ('ttc': behind the button "Class timetable" while there is an exam timetable). */
+  function timeOn() { return TAB.x === 'ttc' || (TAB.x === 'time' && !(ME && ME.ex)); }
   function timeLoad() {
     if (TM.who !== (ME || {}).username) { TM.d = null; TM.on = null; TM.who = (ME || {}).username; TM.save = ''; } if (TM.busy) return; TM.busy = true; TM.err = ''; var tk = TOKEN;
-    apiR('staffTimetable', [TOKEN], function (r) { TM.busy = false; if (tk !== TOKEN) return; if (r.expired) { loggedOut(r.error || 'Your login has ended. Please log in again.', 'info'); return; } if (r.ok) TM.d = r; else TM.err = r.error || 'Something went wrong.'; if (TAB.x === 'time') timeDraw(); else if (TAB.x === 'free' && !TM.on) freeDraw(); }, function () { TM.busy = false; if (tk !== TOKEN) return; TM.err = 'Could not reach the system. Please check your internet connection and try again.'; if (TAB.x === 'time') timeDraw(); });
+    apiR('staffTimetable', [TOKEN], function (r) { TM.busy = false; if (tk !== TOKEN) return; if (r.expired) { loggedOut(r.error || 'Your login has ended. Please log in again.', 'info'); return; } if (r.ok) TM.d = r; else TM.err = r.error || 'Something went wrong.'; if (timeOn()) timeDraw(); else if (TAB.x === 'free' && !TM.on) freeDraw(); else if (TAB.x === 'time') examDraw(); }, function () { TM.busy = false; if (tk !== TOKEN) return; TM.err = 'Could not reach the system. Please check your internet connection and try again.'; if (timeOn()) timeDraw(); });
   }
+  function timeAny(D) { return !!D && D.week.some(function (x) { return x && x.length; }); }
   function timeRow(l) { return '<div class="tm-r"><span class="tm-h">' + tHm(l.f) + '<small>to ' + tHm(l.t) + '</small></span><span class="tm-w"><b>' + esc(l.w) + '</b>' + esc(l.g.join(', ')) + '</span></div>'; }
   function timeDraw() {
-    if ($('v-tab').classList.contains('hidden')) return; $('t-title').textContent = 'My timetable'; var b = $('t-body'), D = TM.who === (ME || {}).username ? TM.d : null, h = '<div class="msg" id="t-msg"></div>';
+    if ($('v-tab').classList.contains('hidden')) return; $('t-title').textContent = ME && ME.ex ? 'Class timetable' : 'My timetable'; var b = $('t-body'), D = TM.who === (ME || {}).username ? TM.d : null, h = (ME && ME.ex ? '<button class="back" id="tm-ex" type="button">‹ Exam timetable</button>' : '') + '<div class="msg" id="t-msg"></div>';
     if (!D) { b.innerHTML = TM.err ? '<div class="card"><p style="margin:0 0 12px">' + esc(TM.err) + '</p><button class="btn light" type="button" id="tm-re">Try again</button></div>' : '<p class="sub">Opening…</p>'; if ($('tm-re')) $('tm-re').onclick = function () { TM.err = ''; timeDraw(); timeLoad(); }; return; }
     var now = new Date(), d = now.getUTCDay(), t = d >= 1 && d <= 5, L = t ? D.week[d] : [];   // Ghana time = GMT all year
     if (!D.any) h += '<div class="card"><p style="margin:0">The school has not shown a timetable yet. You see it here as soon as it is ready.</p></div>';
+    else if (D.hid && !timeAny(D)) h += '<div class="card"><p style="margin:0"><b>Exams are on.</b> The class timetable of your classes comes back by itself after the exams.</p></div>';
     else {
+      if (D.hid) h += '<div class="card"><p style="margin:0">Classes that write exams now are not in this timetable. They come back by themselves after the exams.</p></div>';
       if (t) h += '<div class="card tm-c"><h3>Today, ' + TDAY[d] + '</h3>' + (L.length ? L.map(timeRow).join('') : '<p class="sub" style="margin:0">You have no lesson today.</p>') + '</div>';
       h += '<div class="card tm-c"><h3>The whole week</h3>' + [1, 2, 3, 4, 5].map(function (x) { return '<div class="tm-d' + (t && x === d ? ' on' : '') + '">' + TDAY[x] + '</div>' + (D.week[x].length ? D.week[x].map(timeRow).join('') : '<p class="sub" style="margin:0 0 4px">No lesson</p>'); }).join('') + '</div>';
       if (D.next) h += '<div class="card"><p style="margin:0">A new timetable begins on <b>' + esc(ddmmyyyy(D.next)) + '</b>.</p></div>';
     }
     h += '<div class="card tm-c"><h3>When can you come?</h3><p style="margin:0 0 4px">' + (D.asked ? 'Your answer: <b>' + esc(tFree(D.free)) + '</b>' : 'If you cannot come every day, press the hours when you are free to teach here.') + '</p>' + (TM.save ? '<div class="msg ' + (TM.save === 'bad' ? 'err' : 'info') + '">' + (TM.save === 'ing' ? 'Saving your free times…' : TM.save === 'ok' ? 'Saved ✓ The school office sees it.' : 'Your free times are NOT saved yet. ' + esc(TM.why || '')) + '</div>' : '') + (TM.save === 'bad' ? '<button class="btn" type="button" id="tm-try">Try again</button>' : '') + '<button class="btn light" type="button" id="tm-go">' + (D.asked ? 'Change my free times' : 'Give my free times') + '</button></div>';
-    var y = window.pageYOffset; b.innerHTML = h; if (y) window.scrollTo(0, y); $('tm-go').onclick = function () { TM.on = null; tabGo('free', true); }; if ($('tm-try')) $('tm-try').onclick = freeSend;
+    var y = window.pageYOffset; b.innerHTML = h; if (y) window.scrollTo(0, y); $('tm-go').onclick = function () { TM.on = null; tabGo('free', true); }; if ($('tm-ex')) $('tm-ex').onclick = function () { tabGo('time', true); }; if ($('tm-try')) $('tm-try').onclick = freeSend;
+  }
+  /* ---------- Version 74 (his order of 27 Dec 2026, 20:26, Part B): the exam timetable, as a picture that looks the same as the print ----------
+   * Only what the Administrator has shown, only the departments of this teacher's classes. Drawn on this phone (tools/timekit/draw.js and tools/examkit/draw.js); nothing is sent anywhere. */
+  /* EXDRAW> */
+/* ==================== TIMETABLE, the drawing (Version 70; design approved on 26 Dec 2026: FzX2wMd675m4wmfnegekPS) ====================
+ * One drawing for the print on his computer (TimeKit.html) and for the picture in the parent app (ParentC.html): so both look the same. A4 lying down, 1123 x 794 units, on a canvas.
+ * TXD.draw(canvas, {snap: TX.snap, sub: 'Class timetable, Second Term 2026/2027', ct: 'Sir Prah', style: 'c' colourful | 'k' classic, k: units of the canvas for one unit, crest, head: loaded pictures or null,
+ *   name, addr, motto, F: letters, G: letters of the titles}). TXD.week(canvas, o): the own timetable of one teacher. */
+var TXD = {};
+TXD.W = 1123; TXD.H = 794;
+TXD.LOOK = [
+  [/english|literacy|reading|phonic|language and/i, '#E4D9F8', '#43187F', 'M3 5c3-1 6-1 9 1 3-2 6-2 9-1v13c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v13'],
+  [/math|numeracy|number/i, '#FFE59A', '#5E3F00', 'M7 4v6M4 7h6M14 7h6M5 15l4 4M9 15l-4 4M14 17h6M17 14v.01M17 20v.01'],
+  [/ghanaian|fante|twi|akan|local/i, '#FFD8C2', '#7E2B0A', 'M4 5h16v11H11l-5 4v-4H4zM8 9h8M8 12h5'],
+  [/history/i, '#EADFCE', '#553C1C', 'M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9'],
+  [/science/i, '#CDEBD9', '#0D5135', 'M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8'],
+  [/rme|religi|moral|worship/i, '#DEE3EE', '#2B3C59', 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z'],
+  [/chinese|mandarin/i, '#FBCDC6', '#871A10', 'M12 2v3M8 5h8M8 17h8M12 17v4M8 5c-5 3-5 9 0 12M16 5c5 3 5 9 0 12M12 5v12'],
+  [/comput|ict|coding/i, '#CBEAEF', '#0A4D58', 'M3 5h18v11H3zM9 20h6M12 16v4'],
+  [/french/i, '#D2E2FB', '#153F83', 'M5 21V4h14v10H5M9.7 4v10M14.3 4v10'],
+  [/music|sing|cultur/i, '#F5D3F2', '#73187F', 'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z'],
+  [/art|draw|colour|paint|craft/i, '#F5D3F2', '#73187F', 'M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2.2-.6-1.5.3-2.8 2-2.8H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10zM7.5 11v.01M11 7.5v.01M15.5 8.5v.01'],
+  [/\bpe\b|p\.e|physical|games|sport/i, '#DFF0AF', '#3D5300', 'M8 4h8v5a4 4 0 0 1-8 0zM8 5H4c0 4 2 5 4 5M16 5h4c0 4-2 5-4 5M12 13v4M8 20h8M10 17h4'],
+  [/club|cadet|scout|guide/i, '#E9E3D6', '#4B4334', 'M12 3l2.6 5.6 6 .7-4.4 4.1 1.2 6L12 16.4 6.6 19.4l1.2-6L3.4 9.3l6-.7z'],
+  [/library|story/i, '#EADFCE', '#553C1C', 'M5 4h4v16H5zM10 4h4v16h-4zM15 5l4-1 3 15-4 1z'],
+  [/social|world|citizen|people/i, '#D8EBC9', '#2F4F12', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'],
+  [/career|techn|skill|home ec/i, '#FFDCA8', '#6B3B00', 'M14 6a4 4 0 0 0 5 5l-9 9-4-4 9-9zM5 5l4 4M4 8l4-4']];
+TXD.REST = [['#E4D9F8', '#43187F'], ['#CBEAEF', '#0A4D58'], ['#FFE59A', '#5E3F00'], ['#CDEBD9', '#0D5135'], ['#FFD8C2', '#7E2B0A'], ['#DEE3EE', '#2B3C59']];
+TXD.look = function (w) { var i, n = 0; for (i = 0; i < TXD.LOOK.length; i++) if (TXD.LOOK[i][0].test(w)) return TXD.LOOK[i].slice(1); for (i = 0; i < w.length; i++) n += w.charCodeAt(i); i = TXD.REST[n % TXD.REST.length]; return [i[0], i[1], 'M6 3h9l4 4v14H6zM9 11h7M9 15h7']; };
+TXD.hm = function (t) { var m = /^(\d+):(\d+)/.exec(t || ''); return m ? (Number(m[1]) % 12 || 12) + ':' + m[2] : ''; };
+TXD.DAY = ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+TXD.pen = function (cv, o) {
+  var k = o.k || 2, g = cv.getContext('2d'), P = { g: g, sz: 0 }; cv.width = Math.round(TXD.W * k); cv.height = Math.round(TXD.H * k); g.setTransform(k, 0, 0, k, 0, 0); g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, TXD.W, TXD.H); g.textBaseline = 'alphabetic';
+  P.f = function (s, w, title) { P.sz = s; P.wt = w; P.ti = title; g.font = w + ' ' + s + 'px ' + (title ? o.G || 'Gelasio,Georgia,serif' : o.F || "Figtree,'Trebuchet MS',Arial,sans-serif"); };
+  P.t = function (t, x, y, c, al) { g.fillStyle = c; g.textAlign = al === 'c' ? 'center' : al === 'r' ? 'right' : 'left'; g.fillText(t, x, y + P.sz * .345); };
+  P.w = function (t) { return g.measureText(t).width; };
+  P.fit = function (t, max, s, w, title, low) { P.f(s, w, title); while (s > (low || 8) && P.w(t) > max) { s -= .5; P.f(s, w, title); } return s; };
+  P.box = function (x, y, w, h, r, c) { r = Math.min(r, w / 2, h / 2); g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); if (c) { g.fillStyle = c; g.fill(); } };
+  P.line = function (x, y, w, h, r, c, b) { P.box(x, y, w, h, r); g.strokeStyle = c; g.lineWidth = b; g.stroke(); };
+  P.ic = function (d, x, y, s, c) { if (typeof Path2D !== 'function') return; g.save(); g.translate(x, y); g.scale(s / 24, s / 24); g.strokeStyle = c; g.lineWidth = 2; g.lineCap = 'round'; g.lineJoin = 'round'; try { g.stroke(new Path2D(d)); } catch (e) { /* an old phone: without the small drawing */ } g.restore(); };
+  P.up = function (a, b, x, y, w, h, c, s1, s2, title) { var n; g.save(); g.translate(x + w / 2, y + h / 2); g.rotate(-Math.PI / 2); do { P.f(s2, 600); n = P.w(b); P.f(s1, title ? 700 : 900, title); n += P.w(a) + (b ? 12 : 0); if (n > h - 12) { s1 -= .5; s2 -= .4; } } while (n > h - 12 && s1 > 7); P.t(a, -n / 2, 0, c); var m = P.w(a); P.f(s2, 600); P.t(b, -n / 2 + m + 12, (s1 - s2) * .1, c); g.restore(); };
+  P.wrap = function (t, w, s, wt, rows, low) {
+    var W = t.split(' '), i, j, L, best; for (; ; s -= .5) { P.f(s, wt); if (P.w(t) <= w) return [s, [t]]; best = null; if (rows > 1) for (i = 1; i < W.length; i++) { L = [W.slice(0, i).join(' '), W.slice(i).join(' ')]; j = Math.max(P.w(L[0]), P.w(L[1])); if (j <= w && (!best || j < best[0])) best = [j, L]; } if (best) return [s, best[1]];
+      if (rows > 2 && W.length > 2) for (i = 1; i < W.length - 1; i++) for (j = i + 1; j < W.length; j++) { L = [W.slice(0, i).join(' '), W.slice(i, j).join(' '), W.slice(j).join(' ')]; if (L.every(function (q) { return P.w(q) <= w; })) return [s, L]; } if (s <= (low || 7)) return [s, [t]]; }
+  };
+  return P;
+};
+TXD.cols = function (snap) {
+  var b = snap.days.filter(function (d) { return !d.own; })[0] || snap.days.slice().sort(function (a, c) { return c.rows.length - a.rows.length; })[0]; return b.rows.filter(function (r) { return r.k !== 'C'; }).map(function (r) { return { k: r.k, w: r.w || '', f: r.f, t: r.t }; });
+};
+TXD.lay = function (cols, rows) { var at = 0, out = []; for (var i = 0; i < rows.length; i++) { var j = at; while (j < cols.length && cols[j].k !== rows[i].k) j++; if (j >= cols.length) return null; out.push(j); at = j + 1; } return out; };
+TXD.draw = function (cv, o) {
+  var P = TXD.pen(cv, o), g = P.g, K = o.style === 'k', s = o.snap, C = TXD.cols(s), end = '', i, d; s.days.forEach(function (x) { if (!x.own && !end) x.rows.forEach(function (r) { if (r.k === 'C') end = TXD.hm(r.f); }); });
+  var line2 = [o.ct ? 'Class teacher: ' + o.ct : '', end ? 'Closing: ' + end : ''].filter(String).join('     '); if (K) TXD.headK(P, o, s.n, o.sub, line2); else TXD.headC(P, o, s.n, o.sub, line2);
+  var X0 = K ? 52 : 44, W = K ? 1019 : 1035, Y0 = K ? 190 : 172, GX = K ? 1.5 : 7, GY = K ? 1.5 : 8, HH = K ? 48 : 44, RH = K ? 91 : 92, day = K ? 126 : 92, nar = 40, nL = C.filter(function (c) { return c.k === 'L'; }).length, nB = C.length - nL, x = X0, col = [], full;
+  if (K) { X0 += 2.5; W -= 5; Y0 += 2.5; x = X0; g.save(); P.box(52, 190, 1019, 5 + HH + 5 * RH + 5 * GY, 10, '#B9A6D6'); P.box(53.25, 191.25, 1016.5, 2.5 + HH + 5 * RH + 5 * GY, 9); g.clip(); }
+  if (nB > 4) nar = Math.max(24, 160 / nB); full = (W - day - nB * nar - C.length * GX) / Math.max(1, nL); x += day + GX;
+  C.forEach(function (c) { var w = c.k === 'L' ? full : nar; col.push({ x: x, w: w }); x += w + GX; }); var H = HH + 5 * RH + 5 * GY, own = {}; s.days.forEach(function (q) { if (q.own) own[q.d] = 1; });
+  if (K) { g.fillStyle = '#34125F'; g.fillRect(X0, Y0, day, HH); P.f(15, 800); P.t('Day', X0 + 12, Y0 + HH / 2, '#FFCB45'); } else { P.f(14, 800); P.t('Time', X0, Y0 + HH / 2, '#46365C'); }
+  C.forEach(function (c, n) {
+    var q = col[n], a = TXD.hm(c.f), b = TXD.hm(c.t); if (c.k === 'L') { if (K) { g.fillStyle = '#34125F'; g.fillRect(q.x, Y0, q.w, HH); P.fit(a + ' to ' + b, q.w - 8, 15, 700); P.t(a + ' to ' + b, q.x + q.w / 2, Y0 + HH / 2, '#FFFFFF', 'c'); } else { P.box(q.x, Y0, q.w, HH, 10, '#34125F'); P.f(15, 800); P.t(a, q.x + q.w / 2, Y0 + 14.5, '#FFFFFF', 'c'); P.f(12.5, 500); P.t('to ' + b, q.x + q.w / 2, Y0 + 30.5, '#E9DFFA', 'c'); } return; }
+    var fill = K ? '#FFF1C9' : c.k === 'B' ? '#FFCB45' : c.k === 'A' ? '#34125F' : '#EFE7FC', ink = K ? '#1F0B3D' : c.k === 'A' ? '#FFFFFF' : c.k === 'B' ? '#1F0B3D' : '#34125F', from = -1;   // one long box over the days with the usual times; a day with its own times shows its own
+    for (d = 1; d <= 6; d++) { if (d < 6 && !own[d]) { if (from < 0) from = d; continue; } if (from < 0) continue; var y1 = from === 1 ? Y0 : Y0 + HH + GY + (from - 1) * (RH + GY), y2 = Y0 + HH + GY + (d - 2) * (RH + GY) + RH; if (K) { g.fillStyle = fill; g.fillRect(q.x, y1, q.w, y2 - y1); } else P.box(q.x, y1, q.w, y2 - y1, 12, fill); if (d - from > 1 || y2 - y1 > 130) P.up(c.w, a + ' to ' + b, q.x, y1, q.w, y2 - y1, ink, K ? 19 : 17, 14.5, K); else P.up(c.w, '', q.x, y1, q.w, y2 - y1, ink, 12, 10, K); from = -1; }
+    if (own[1]) { if (K) { g.fillStyle = fill; g.fillRect(q.x, Y0, q.w, HH); } else P.box(q.x, Y0, q.w, HH, 10, fill); }
+  });
+  s.days.forEach(function (q) {
+    var y = Y0 + HH + GY + (q.d - 1) * (RH + GY), R = q.rows.filter(function (r) { return r.k !== 'C'; }), map = q.own ? TXD.lay(C, R) : null, L = [], used = {}, n, m, w2;
+    if (K) { g.fillStyle = '#F3EDFC'; g.fillRect(X0, y, day, RH); P.f(17, 700, true); P.t(TXD.DAY[q.d], X0 + 12, y + RH / 2, '#34125F'); } else { P.fit(TXD.DAY[q.d], day - 2, 16.5, 900); P.t(TXD.DAY[q.d], X0, y + RH / 2, '#34125F'); }
+    if (!q.own) R.forEach(function (r, i2) { L.push([r, col[i2] || { x: -99, w: 1 }]); }); else if (map) R.forEach(function (r, i2) { L.push([r, col[map[i2]]]); used[map[i2]] = 1; });
+    else { n = R.filter(function (r) { return r.k === 'L'; }).length; m = R.length - n; w2 = (W - day - GX - m * 34 - (R.length - 1) * GX) / Math.max(1, n); var xx = X0 + day + GX; R.forEach(function (r) { var ww = r.k === 'L' ? w2 : 34; L.push([r, { x: xx, w: ww }]); xx += ww + GX; }); }
+    if (q.own && map && K) C.forEach(function (c, i2) { if (!used[i2]) { g.fillStyle = '#F1EDF6'; g.fillRect(col[i2].x, y, col[i2].w, RH); } });
+    for (n = 0; n < L.length; n++) {
+      var r = L[n][0], b = L[n][1]; if (r.k !== 'L') { if (q.own) { var fl = K ? '#FFF1C9' : r.k === 'B' ? '#FFCB45' : r.k === 'A' ? '#34125F' : '#EFE7FC', nk = K ? '#1F0B3D' : r.k === 'A' ? '#FFFFFF' : '#1F0B3D'; if (K) { g.fillStyle = fl; g.fillRect(b.x, y, b.w, RH); } else P.box(b.x, y, b.w, RH, 12, fl); TXD.up2(P, r.w || '', TXD.hm(r.f) + ' to ' + TXD.hm(r.t), b, y, RH, nk); } continue; }
+      var w = b.w, dbl = 0, z = L[n + 1]; if (r.c && z && z[0].k === 'L' && z[0].c && r.t === z[0].f && r.c.w === z[0].c.w && r.c.p === z[0].c.p) { w = z[1].x + z[1].w - b.x; dbl = 1; }   // a double lesson is one long box
+      TXD.cell(P, K, r.c, b.x, y, w, RH, q.own ? TXD.hm(r.f) + ' to ' + TXD.hm(dbl ? z[0].t : r.t) : ''); if (dbl) n++;
+    }
+  });
+  if (K) { g.restore(); P.line(53.25, 191.25, 1016.5, 2.5 + HH + 5 * RH + 5 * GY, 9, '#34125F', 2.5); } TXD.foot(P, o, K); return cv;
+};
+TXD.up2 = function (P, a, b, q, y, h, c) { var g = P.g; g.save(); g.translate(q.x + q.w / 2, y + h / 2); g.rotate(-Math.PI / 2); P.fit(a, h - 8, 12, 800, false, 6); P.t(a, 0, q.w > 30 ? -7 : -6, c, 'c'); P.fit(b, h - 8, 10.5, 600, false, 6); P.t(b, 0, 7, c, 'c'); g.restore(); };
+TXD.cell = function (P, K, c, x, y, w, h, when) {
+  var g = P.g, L = c ? TXD.look(c.r || c.w) : null, ink = K ? '#1F0B3D' : c ? L[1] : '#8A7F9C', cx = x + w / 2, u = when ? 10 : 0, t, i, top, ln, hh, sub = c && c.p ? 1 : 0; if (K) { g.fillStyle = !c ? '#FFFFFF' : c.x ? '#F7F4EC' : '#FFFFFF'; g.fillRect(x, y, w, h); } else { P.box(x, y, w, h, 12, c ? L[0] : '#F6F3FA'); }
+  if (when) { P.fit(when, w - 6, 10.5, 700, false, 6); P.t(when, cx, y + 9.5, ink, 'c'); } if (!c) return;
+  if (K) { t = P.wrap(c.w, w - 10, 16.5, 800, 2, 9); ln = t[0] * 1.12; hh = t[1].length * ln + (sub ? 4 + 13.5 * 1.12 : 0); top = y + u / 2 + (h - hh) / 2; t[1].forEach(function (q, k) { P.f(t[0], 800); P.t(q, cx, top + ln * (k + .5), ink, 'c'); }); if (sub) { P.fit(c.p, w - 8, 13.5, 500, false, 8); P.t(c.p, cx, top + hh - 13.5 * .56, '#46365C', 'c'); } return; }
+  t = P.wrap(c.w, w - 8, 15.5, 800, 2, 9); ln = t[0] * 1.1; i = when ? 17 : 21; hh = i + 3 + t[1].length * ln + (sub ? 3 + 12.5 * 1.1 : 0); top = y + u / 2 + (h - hh) / 2; P.ic(L[2], cx - i / 2, top, i, ink); top += i + 3;
+  t[1].forEach(function (q, k) { P.f(t[0], 800); P.t(q, cx, top + ln * (k + .5), ink, 'c'); }); if (sub) { P.fit(c.p, w - 6, 12.5, 600, false, 8); P.t(c.p, cx, top + t[1].length * ln + 3 + 12.5 * .55, ink, 'c'); }
+};
+TXD.headC = function (P, o, name, l1, l2) {
+  var g = P.g, w, x = 182; g.fillStyle = '#34125F'; g.fillRect(0, 0, TXD.W, 146); if (o.head) try { var hh = 146, ww = o.head.width * hh / o.head.height; g.drawImage(o.head, TXD.W - ww, 0, ww, hh); } catch (e) { /* without the pattern */ }
+  g.fillStyle = '#F5B921'; g.fillRect(0, 146, TXD.W, 7); if (o.crest) g.drawImage(o.crest, 44, 16, 116, 116); P.fit(name, 420, 46, 900, false, 20); w = P.w(name) + 56; P.box(TXD.W - 44 - w, 37, w, 74, 18, '#FFCB45'); P.t(name, TXD.W - 44 - w / 2, 74, '#1F0B3D', 'c');
+  var room = TXD.W - 44 - w - 22 - x; P.fit(o.name, room, 34, 700, true, 16); P.t(o.name, x, 47, '#FFFFFF'); P.fit(l1, room, 17, 700, false, 9); P.t(l1, x, 80, '#FFCB45'); P.fit(l2 || ' ', room, 15, 500, false, 9); P.t(l2 || '', x, 103, '#E9DFFA');
+};
+TXD.headK = function (P, o, name, l1, l2) {
+  var g = P.g, w, x = 200; P.line(21.5, 21.5, TXD.W - 43, TXD.H - 43, 15, '#34125F', 3); P.line(27.75, 27.75, TXD.W - 55.5, TXD.H - 55.5, 11, '#F5B921', 1.5); if (o.crest) g.drawImage(o.crest, 52, 46, 124, 124);
+  P.fit(name, 440, 40, 900, false, 18); w = P.w(name) + 8; P.t(name, TXD.W - 52 - w / 2, 104, '#34125F', 'c'); g.fillStyle = '#F5B921'; g.fillRect(TXD.W - 52 - w, 134, w, 5); var room = TXD.W - 52 - w - 24 - x; P.fit(o.name, room, 36, 700, true, 16); P.t(o.name, x, 80, '#34125F'); P.fit(l1, room, 17, 700, false, 9); P.t(l1, x, 116, '#1F0B3D'); P.fit(l2 || ' ', room, 15, 500, false, 9); P.t(l2 || '', x, 139, '#46365C');
+};
+TXD.foot = function (P, o, K) {
+  var g = P.g, m, room; if (K) { P.f(20, 700, true); m = P.w(o.motto || ''); P.t(o.motto || '', TXD.W - 52, 740, '#34125F', 'r'); room = TXD.W - 104 - m - 24; P.fit(o.addr || '', room, 14, 600, false, 8); P.t(o.addr || '', 52, 740, '#1F0B3D'); return; }
+  g.fillStyle = '#34125F'; g.fillRect(0, 744, TXD.W, 50); g.fillStyle = '#F5B921'; g.fillRect(0, 744, TXD.W, 4); P.f(19, 700, true); m = P.w(o.motto || ''); P.t(o.motto || '', TXD.W - 44, 771, '#FFCB45', 'r'); room = TXD.W - 88 - m - 24; P.fit(o.addr || '', room, 14, 600, false, 8); P.t(o.addr || '', 44, 771, '#FFFFFF');
+};
+TXD.week = function (cv, o) {
+  var P = TXD.pen(cv, o), g = P.g, hm = function (t) { return typeof t === 'number' ? (Math.floor(t / 60) % 12 || 12) + ':' + ('0' + t % 60).slice(-2) : TXD.hm(t); }, n = 0, most = 0, d; for (d = 1; d < 6; d++) { most = Math.max(most, o.week[d].length); n += o.week[d].length; }
+  TXD.headK(P, o, o.title, o.sub, n + (n === 1 ? ' lesson' : ' lessons') + ' a week'); var W = (1019 - 4 * 10) / 5, H = Math.min(92, (524 - 44) / Math.max(1, most) - 7);
+  for (d = 1; d < 6; d++) { var x = 52 + (d - 1) * (W + 10), y = 190; P.box(x, y, W, 38, 10, '#34125F'); P.f(16, 800); P.t(TXD.DAY[d], x + W / 2, y + 19, '#FFFFFF', 'c'); y += 45; if (!o.week[d].length) { P.f(14, 500); P.t('No lesson', x + W / 2, y + 24, '#5D5170', 'c'); }
+    o.week[d].forEach(function (l) { var K = TXD.look(l.w), t = hm(l.f) + ' to ' + hm(l.t), z = Math.min(15.5, H / 3.4); P.box(x, y, W, H, 11, K[0]); P.fit(t, W - 12, Math.min(12.5, z), 700, false, 6); P.t(t, x + W / 2, y + H * .2, K[1], 'c'); P.fit(l.w, W - 12, z, 800, false, 7); P.t(l.w, x + W / 2, y + H * .5, K[1], 'c'); P.fit(l.g, W - 10, Math.min(14, z), 700, false, 6); P.t(l.g, x + W / 2, y + H * .79, K[1], 'c'); y += H + 7; }); }
+  TXD.foot(P, o, true); return cv;
+};
+var XM = {};
+XM.DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+XM.MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+XM.min = function (t) { var m = /^(\d{1,2}):(\d{2})$/.exec(t || ''); return m ? Number(m[1]) * 60 + Number(m[2]) : -1; };
+XM.hm = function (t) { var m = /^(\d{1,2}):(\d{2})$/.exec(t || ''); return m ? (Number(m[1]) % 12 || 12) + ':' + m[2] : ''; };
+XM.utc = function (d) { return Date.UTC(Number(d.slice(0, 4)), Number(d.slice(5, 7)) - 1, Number(d.slice(8, 10))); };
+XM.wd = function (d) { return new Date(XM.utc(d)).getUTCDay(); };
+XM.add = function (d, n) { return new Date(XM.utc(d) + n * 864e5).toISOString().slice(0, 10); };
+XM.date = function (d, y, w) { return (w ? XM.DAY[XM.wd(d)] + ' ' : '') + Number(d.slice(8, 10)) + ' ' + XM.MON[Number(d.slice(5, 7)) - 1] + (y ? ' ' + d.slice(0, 4) : ''); };
+XM.short = function (n) { return /religious.*moral/i.test(n) ? 'RME' : /^english language$/i.test(n) ? 'English' : /^language (and|&) literacy$/i.test(n) ? 'Literacy' : /^our world/i.test(n) ? 'Our World' : /^career tech/i.test(n) ? 'Career Tech' : /^creative arts/i.test(n) ? 'Creative Arts' : n; };
+XM.card = function (s, today, now) {
+  var L = s.days.filter(function (x) { return x.p.some(Boolean); }).slice().sort(function (a, b) { return a.d < b.d ? -1 : 1; }), end = function (x) { return x.p.reduce(function (a, p) { return p && p.t > a ? p.t : a; }, ''); }, n = L.filter(function (x) { return x.d > today || (x.d === today && now < end(x)); })[0];
+  if (!n) return { w: 'Exams are over', d: '', p: [] }; return { w: n.d === today ? 'Exam today' : n === L[0] ? 'First exam day' : 'Next exam day', d: n.d, p: n.p.filter(Boolean) };
+};
+/* ==================== EXAM TIMETABLE, the drawing (Version 74; approved design NioM339AkB7FeHdLr8N3HU, 27 Dec 2026) ====================
+ * One drawing for the print, the teachers' page and the parent app, with the pen, the head and the foot of the class timetable (TXD in tools/timekit/draw.js). A4 lying down, 1123 x 794 units.
+ * EXD.dep(canvas, {snap: XM.snap, k, crest, head, name, addr, motto, F, G}); EXD.all(canvas, {snaps: [XM.snap], sub, …}): the whole school on one page, for the office. */
+var EXD = {};
+EXD.LOOK = [[/abacus/i, '#DFF0AF', '#3D5300', 'M4 3v18M20 3v18M4 8h16M4 15h16M9 6v4M13 6v4M11 13v4M15 13v4'], [/career/i, '#E9E3D6', '#4B4334', 'M14 6a4 4 0 0 0 5 5l-9 9-4-4 9-9zM5 5l4 4M4 8l4-4'], [/our world/i, '#CDEBD9', '#0D5135', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18']];
+EXD.look = function (n) { for (var i = 0; i < EXD.LOOK.length; i++) if (EXD.LOOK[i][0].test(n)) return EXD.LOOK[i].slice(1); return TXD.look(n); };
+EXD.up = function (P, t, x, y, w, h, c, s, wt, title, gap) {
+  var g = P.g, i, n, W = function () { P.f(s, wt, title); if (!gap) return P.w(t); n = 0; for (i = 0; i < t.length; i++) n += P.w(t.charAt(i)) + gap; return n - gap; }, L = W(); while (L > h - 14 && s > 7) { s -= .5; if (gap) gap = Math.max(1, gap - .5); L = W(); }
+  g.save(); g.translate(x + w / 2, y + h / 2); g.rotate(-Math.PI / 2); if (!gap) P.t(t, 0, 0, c, 'c'); else { n = -L / 2; for (i = 0; i < t.length; i++) { P.t(t.charAt(i), n, 0, c); n += P.w(t.charAt(i)) + gap; } } g.restore();
+};
+EXD.cell = function (P, p, x, y, w, h, s, K) {
+  var L = EXD.look(p.n), ink = K ? '#1F0B3D' : L[1], low = [p.w || '', p.o ? XM.hm(p.f) + ' to ' + XM.hm(p.t) : ''].filter(String), ic = K ? 0 : h >= 104 ? 30 : h >= 84 ? 24 : h >= 68 ? 18 : 0, room = h - 8 - low.length * 17 - (ic ? ic + 5 : 0), t, ln, H, top, z = s;
+  for (; ;) { t = P.wrap(p.n, w - 14, z, K ? 800 : 900, 3, 8); ln = t[0] * 1.09; if (t[1].length * ln <= room || t[0] <= 9) break; z = Math.min(t[0], z) - .5; }
+  H = (ic ? ic + 5 : 0) + t[1].length * ln + low.length * 17; top = y + (h - H) / 2; if (ic) { P.ic(L[2], x + w / 2 - ic / 2, top, ic, ink); top += ic + 5; }
+  t[1].forEach(function (q, k) { P.f(t[0], K ? 800 : 900); P.t(q, x + w / 2, top + ln * (k + .5), ink, 'c'); }); top += t[1].length * ln; low.forEach(function (q, k) { P.fit(q, w - 8, 14, 600, false, 8); P.t(q, x + w / 2, top + 17 * (k + .55), K ? '#46365C' : ink, 'c'); });
+};
+EXD.dep = function (cv, o) { return o.snap.st === 'cards' ? EXD.cards(cv, o) : EXD.table(cv, o); };
+EXD.sub = function (s) { return s.sub + ', ' + s.term; };
+EXD.table = function (cv, o) {
+  var P = TXD.pen(cv, o), g = P.g, s = o.snap, K = s.st === 'k', T = s.T, n = Math.max(1, s.days.length), X = K ? 44 : 34, Y = K ? 180 : 170, W = K ? 1035 : 1055, H = K ? 526 : 558, gx = K ? 1.5 : 7, gy = K ? 1.5 : 8, hh = 54, C = [], x, rh, fl, ink;
+  if (K) TXD.headK(P, o, s.n, EXD.sub(s), s.note || s.s); else TXD.headC(P, o, s.n, EXD.sub(s), s.s);
+  var add = function (k, z, w, t, slot) { if (z && z[0]) C.push({ k: k, f: z[0], t: z[1], w: w, n: t, i: slot }); }; add('n', T.a, 60, 'Assembling of examination papers'); add('p', T.s[0], 1.3, '', 0); add('b', T.b, 60, 'BREAK'); add('p', T.s[1], 1, '', 1); add('b', T.l, 60, 'LUNCH'); add('n2', T.r, 60, 'Preparation for next paper'); add('p', T.s[2], 1.3, '', 2); if (T.c) C.push({ k: 'c', f: T.c, t: '', w: K ? 56 : 54, n: 'Closing' });
+  if (K) { P.box(X, Y, W, H, 10, '#34125F'); g.save(); P.box(X + 2.5, Y + 2.5, W - 5, H - 5, 8, '#B9A6D6'); P.box(X + 2.5, Y + 2.5, W - 5, H - 5, 8); g.clip(); X += 2.5; Y += 2.5; W -= 5; H -= 5; }
+  var fix = 138, fr = 0; C.forEach(function (c) { if (c.w > 10) fix += c.w; else fr += c.w; }); var one = (W - fix - gx * C.length) / fr; x = X + 138 + gx; C.forEach(function (c) { c.x = x; c.W = c.w > 10 ? c.w : c.w * one; x += c.W + gx; }); rh = (H - hh - gy * n) / n;
+  var box = function (a, b, w, h, c, r) { if (K) { g.fillStyle = c; g.fillRect(a, b, w, h); } else P.box(a, b, w, h, r, c); }, y0 = Y + hh + gy, all = n * rh + (n - 1) * gy; box(X, Y, 138, hh, '#34125F', 11); P.f(16, 800); P.t('Day and date', X + 69, Y + hh / 2, '#FFCB45', 'c');
+  C.forEach(function (c) {
+    var a = XM.hm(c.f), b = c.t ? 'to ' + XM.hm(c.t) : '', m = c.x + c.W / 2, w1; box(c.x, Y, c.W, hh, '#34125F', 11); if (c.w === 1.3) { P.f(20, 900); w1 = P.w(a); P.f(16.5, 700); var w2 = P.w(b), z = m - (w1 + 8 + w2) / 2; P.f(20, 900); P.t(a, z, Y + hh / 2, '#FFFFFF'); P.f(16.5, 700); P.t(b, z + w1 + 8, Y + hh / 2 + 1.2, '#E9DFFA'); } else if (!b) { P.f(16, 900); P.t(a, m, Y + hh / 2, '#FFFFFF', 'c'); } else { P.f(16, 900); P.t(a, m, Y + hh / 2 - 8.5, '#FFFFFF', 'c'); P.fit(b, c.W - 3, 13, 600, false, 8); P.t(b, m, Y + hh / 2 + 9.5, '#E9DFFA', 'c'); }
+    if (c.k === 'p') return; fl = K ? (c.k === 'b' ? '#FFF1C9' : '#F3EDFC') : c.k === 'b' ? '#FFCB45' : c.k === 'n2' ? '#EFE7FC' : '#34125F'; ink = K ? (c.k === 'b' ? '#1F0B3D' : '#34125F') : c.k === 'b' ? '#1F0B3D' : c.k === 'n2' ? '#34125F' : '#FFFFFF'; box(c.x, y0, c.W, all, fl, 12); if (c.k === 'b') EXD.up(P, c.n, c.x, y0, c.W, all, ink, 29, K ? 700 : 900, K, 13); else EXD.up(P, c.n, c.x, y0, c.W, all, ink, 19, K ? 700 : 800, K);
+  });
+  s.days.forEach(function (d, i) {
+    var y = y0 + i * (rh + gy), m = X + 69, big = rh >= 78, dn = XM.DAY[XM.wd(d.d)]; box(X, y, 138, rh, '#F3EDFC', 14); P.fit(dn, 126, K ? 20 : 21, K ? 700 : 900, K); if (big) { P.t(dn, m, y + rh / 2 - 21, '#34125F', 'c'); P.f(K ? 15.5 : 16, 700); P.t(XM.date(d.d), m, y + rh / 2 + 5, '#46365C', 'c'); P.t(d.d.slice(0, 4), m, y + rh / 2 + 23, '#46365C', 'c'); } else { P.t(dn, m, y + rh / 2 - 9.5, '#34125F', 'c'); P.fit(XM.date(d.d, true), 128, 14, 700); P.t(XM.date(d.d, true), m, y + rh / 2 + 11, '#46365C', 'c'); }
+    C.forEach(function (c) { if (c.k !== 'p') return; var p = d.p[c.i]; if (p) { box(c.x, y, c.W, rh, K ? '#FFFFFF' : EXD.look(p.n)[0], 14); EXD.cell(P, p, c.x, y, c.W, rh, c.i === 1 ? 20 : 23, K); return; } if (K) box(c.x, y, c.W, rh, '#FFFFFF'); else { P.box(c.x + 1, y + 1, c.W - 2, rh - 2, 13); g.strokeStyle = '#CDBBE8'; g.lineWidth = 2; if (g.setLineDash) g.setLineDash([7, 5]); g.stroke(); if (g.setLineDash) g.setLineDash([]); } if (c.i === 1) { P.f(18, K ? 500 : 600); P.t('Revising', c.x + c.W / 2, y + rh / 2, '#46365C', 'c'); } });
+  });
+  if (K) g.restore(); TXD.foot(P, o, K); return cv;
+};
+EXD.PIC = {
+  lit: [['g', -6, 62, 108, [['r', 24, 72, 72, 72, 12, '#FFFFFF', '#6335A6', 6], ['t', 'A', 60, 108, 50, '#6335A6']]], ['g', 5, 148, 108, [['r', 112, 72, 72, 72, 12, '#FFCB45', '#C98A00', 6], ['t', 'C', 148, 108, 50, '#5E3F00']]], ['g', -3, 104, 38, [['r', 70, 4, 68, 68, 12, '#FF9D7A', '#B5431C', 6], ['t', 'B', 104, 38, 48, '#6A2108']]]],
+  num: [['r', 16, 150, 178, 8, 4, '#A86A2B'], ['r', 22, 8, 9, 146, 4, '#A86A2B'], ['r', 179, 8, 9, 146, 4, '#A86A2B'], ['p', 'M30 32H180M30 76H180M30 120H180', '', '#7A4A18', 4]].concat([[52, 32, '#E0482F'], [86, 32, '#E0482F'], [156, 32, '#E0482F'], [52, 76, '#2F78D6'], [86, 76, '#2F78D6'], [120, 76, '#2F78D6'], [52, 120, '#23935D'], [122, 120, '#23935D'], [156, 120, '#23935D']].map(function (c) { return ['c', c[0], c[1], 16, c[2], '#FFFFFF', 3]; })),
+  owop: [['c', 168, 32, 20, '#FFCB45'], ['p', 'M168 4v-1M168 61v2M139 32h-3M197 32h3M148 12l-2-2M188 12l2-2M148 52l-2 2M188 52l2 2', '', '#F0A800', 5], ['p', 'M6 150c30-26 168-26 198 0z', '#4FAE76'], ['r', 60, 82, 74, 58, 4, '#FFFFFF'], ['p', 'M50 86L97 46l47 40z', '#E0482F'], ['r', 87, 106, 21, 34, 3, '#7A4A18'], ['r', 67, 94, 15, 15, 2, '#8CC6F2'], ['r', 113, 94, 15, 15, 2, '#8CC6F2'], ['r', 27, 96, 9, 44, 3, '#8A5A2B'], ['c', 31, 78, 23, '#23935D'], ['c', 18, 90, 14, '#23935D'], ['c', 45, 91, 14, '#23935D'], ['c', 164, 104, 9, '#7A4A18'], ['p', 'M152 141v-16a12 12 0 0 1 24 0v16z', '#6335A6']],
+  art: [['p', 'M88 24c46-10 88 16 88 58 0 40-36 66-78 62-18-2-14-18-10-28 5-13-6-20-22-18-22 3-42-2-42-24 0-26 32-44 64-50z', '#FFFFFF', '#A4478F', 5], ['c', 76, 56, 11, '#E0482F'], ['c', 108, 46, 11, '#FFCB45'], ['c', 139, 60, 11, '#23935D'], ['c', 151, 92, 11, '#2F78D6'], ['c', 132, 119, 11, '#6335A6'], ['g', 38, 60, 120, [['r', 52, 64, 16, 70, 4, '#F0A800'], ['r', 52, 54, 16, 16, 0, '#B9B3C4'], ['p', 'M50 56c0-16 6-24 10-32 4 8 10 16 10 32z', '#6335A6']]]]
+};
+EXD.pic = function (P, L, x, y, k) {
+  var g = P.g, go = function (S) { S.forEach(function (s) {
+    if (s[0] === 'g') { g.save(); g.translate(s[2], s[3]); g.rotate(s[1] * Math.PI / 180); g.translate(-s[2], -s[3]); go(s[4]); g.restore(); return; } if (s[0] === 't') { P.f(s[4], 900); P.t(s[1], s[2], s[3], s[5], 'c'); return; } var f, l, w, q = null; if (s[0] === 'r') { P.box(s[1], s[2], s[3], s[4], s[5]); f = s[6]; l = s[7]; w = s[8]; } else if (s[0] === 'c') { g.beginPath(); g.arc(s[1], s[2], s[3], 0, Math.PI * 2); f = s[4]; l = s[5]; w = s[6]; } else { if (typeof Path2D !== 'function') return; try { q = new Path2D(s[1]); } catch (e) { return; } f = s[2]; l = s[3]; w = s[4]; }
+    if (f) { g.fillStyle = f; if (q) g.fill(q); else g.fill(); } if (l) { g.strokeStyle = l; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; if (q) g.stroke(q); else g.stroke(); } }); };
+  g.save(); g.translate(x, y); g.scale(k, k); go(L); g.restore();
+};
+EXD.cards = function (cv, o) {
+  var P = TXD.pen(cv, o), g = P.g, s = o.snap, n = s.days.length, rows = n > 6 ? 2 : 1, per = Math.ceil(n / rows), gap = per > 4 ? 12 : 16, W = Math.min(330, (1035 - gap * (per - 1)) / Math.max(1, per)), H = rows === 2 ? 196 : 406, x0 = 44 + (1035 - per * W - gap * (per - 1)) / 2, k = Math.min(1, W / 247); TXD.headC(P, o, s.n, EXD.sub(s), s.s);
+  s.days.forEach(function (d, i) {
+    var x = x0 + (i % per) * (W + gap), y = 176 + Math.floor(i / per) * (H + 14), p = d.p[0], L = p ? EXD.look(p.n) : ['#F6F4FA', '#46365C', ''], hh = rows === 2 ? 40 : 82, kin = p ? /our world/i.test(p.n) ? 'owop' : /literacy|language|english/i.test(p.n) ? 'lit' : /numer|math|number/i.test(p.n) ? 'num' : /creative|art|colour|draw/i.test(p.n) ? 'art' : '' : '', dn = XM.DAY[XM.wd(d.d)], pad = 18 * k, t, z, ln;
+    g.save(); P.box(x, y, W, H, 22); g.clip(); g.fillStyle = L[0]; g.fillRect(x, y, W, H); g.fillStyle = '#34125F'; g.fillRect(x, y, W, hh); if (rows === 2) { P.fit(dn + ' ' + XM.date(d.d), W - 24, 17, 800); P.t(dn + ' ' + XM.date(d.d), x + 12, y + 20, '#FFFFFF'); } else { P.fit(dn, W - 2 * pad, 27, 900, false, 12); P.t(dn, x + pad, y + 28, '#FFFFFF'); P.f(17 * Math.max(.8, k), 600); P.t(XM.date(d.d), x + pad, y + 57, '#FFCB45'); } g.restore(); if (!p) return;
+    var ph = rows === 2 ? 74 : 186, q = Math.min(1, (W - 20) / 210, ph / 170); if (kin) EXD.pic(P, EXD.PIC[kin], x + (W - 210 * q) / 2, y + hh + (ph - 160 * q) / 2, q); else { z = rows === 2 ? 32 : 60 * k; g.beginPath(); g.arc(x + W / 2, y + hh + ph / 2, z * 1.15, 0, Math.PI * 2); g.fillStyle = '#FFFFFF'; g.fill(); P.ic(L[2], x + W / 2 - z * .65, y + hh + ph / 2 - z * .65, z * 1.3, L[1]); }
+    var ty = y + hh + ph, by = y + H - (rows === 2 ? 10 : 20), when = XM.hm(p.f) + ' to ' + XM.hm(p.t), th = rows === 2 ? 24 : 35 * Math.max(.8, k), room = by - th - ty - 12; z = rows === 2 ? 18 : 27; for (; ;) { t = P.wrap(p.n, W - 2 * pad, z, 900, 3, 9); ln = t[0] * 1.08; if (t[1].length * ln <= room || t[0] <= 9) break; z = Math.min(z, t[0]) - .5; } t[1].forEach(function (r, j) { P.f(t[0], 900); P.t(r, x + pad, ty + ln * (j + .5), L[1]); });
+    z = P.fit(when, W - 2 * pad - 24, rows === 2 ? 14 : 19 * Math.max(.8, k), 800); var ww = P.w(when) + 32 * Math.max(.7, k); P.box(x + pad, by - th, ww, th, 20, '#FFFFFF'); P.t(when, x + pad + ww / 2, by - th / 2, L[1], 'c');
+  });
+  P.box(44, 620, 1035, 96, 22, '#FFF1C9'); g.beginPath(); g.arc(101, 668, 25.4, 0, Math.PI * 2); g.fillStyle = '#FFFFFF'; g.fill(); g.strokeStyle = '#34125F'; g.lineWidth = 4.5; g.stroke(); g.beginPath(); g.moveTo(101, 653.5); g.lineTo(101, 668); g.lineTo(88.3, 668); g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(); g.beginPath(); g.arc(101, 668, 3.6, 0, Math.PI * 2); g.fillStyle = '#F5B921'; g.fill();
+  P.fit('One paper a day. School starts at ' + XM.hm(s.T.o) + ' as usual.', 900, 23, 900); P.t('One paper a day. School starts at ' + XM.hm(s.T.o) + ' as usual.', 152, 655, '#34125F'); P.f(17, 600); P.t('Please let your child sleep early and eat well before school.', 152, 684, '#46365C'); TXD.foot(P, o, false); return cv;
+};
+EXD.all = function (cv, o) {
+  var P = TXD.pen(cv, o), g = P.g, S = o.snaps, D = [], n = 0, X = 44, W = 1035, Y = 180, H = 526, gx = 5, x, rh; S.forEach(function (s) { s.days.forEach(function (d) { if (D.indexOf(d.d) < 0) D.push(d.d); }); n += s.T.s.filter(function (t, i) { return i !== 1 || s.days.some(function (d) { return d.p[1]; }); }).length; }); D.sort(); TXD.headK(P, o, 'Whole school', o.sub, o.note || 'For the school office.');
+  var cw = (W - 104 - gx * n) / Math.max(1, n); rh = (H - 44 - 36) / Math.max(1, D.length); x = X + 104 + gx; D.forEach(function (d, i) { var y = Y + 80 + i * rh; if (i % 2) { g.fillStyle = '#FAF8FD'; g.fillRect(X, y, W, rh); } P.fit(XM.DAY[XM.wd(d)], 98, Math.min(16, rh * .38), 800); P.t(XM.DAY[XM.wd(d)], X + 2, y + rh / 2 - Math.min(9, rh * .2), '#34125F'); P.fit(XM.date(d), 98, Math.min(14, rh * .33), 600); P.t(XM.date(d), X + 2, y + rh / 2 + Math.min(10, rh * .22), '#46365C'); });
+  S.forEach(function (s) {
+    var C = s.T.s.map(function (t, i) { return i; }).filter(function (i) { return i !== 1 || s.days.some(function (d) { return d.p[1]; }); }), w = C.length * cw + (C.length - 1) * gx; P.box(x, Y, w, 40, 9, '#34125F'); P.fit(s.n, w - 8, 15, 800, false, 7); P.t(s.n, x + w / 2, Y + 20, '#FFFFFF', 'c');
+    C.forEach(function (i, j) { var a = x + j * (cw + gx), t = s.T.s[i]; P.fit(XM.hm(t[0]), cw, 14, 800); P.t(XM.hm(t[0]), a + cw / 2, Y + 52, '#34125F', 'c'); P.fit('to ' + XM.hm(t[1]), cw, 12, 600, false, 7); P.t('to ' + XM.hm(t[1]), a + cw / 2, Y + 68, '#46365C', 'c'); D.forEach(function (d, r) { var q = s.days.filter(function (z) { return z.d === d; })[0], p = q && q.p[i], y = Y + 80 + r * rh + 2, h = rh - 4; if (!q) return; P.box(a, y, cw, h, 8, p ? EXD.look(p.n)[0] : '#F1EDF6'); if (!p) { if (i === 1) { P.fit('Revising', cw - 4, 12, 600, false, 6); P.t('Revising', a + cw / 2, y + h / 2, '#56476E', 'c'); } return; } EXD.cell(P, { n: XM.short(p.n), f: p.f, t: p.t, o: p.o }, a - 4, y, cw + 8, Math.min(h, 66), 14.5, false); }); }); x += w + gx;
+  });
+  TXD.foot(P, o, true); return cv;
+};
+/* ==================== SUPERVISION, the drawing (Version 75; the picture "Supervision" of the approved design) ====================
+ * For teachers and the office only. EXD.sup(canvas, {snap: XS.snap, k, crest, head, name, addr, motto, F, G}): one A4 page lying down, up to 14 classes and 8 days. EXD.mine(canvas, {me, sub, list, …}): the own card of one teacher. */
+EXD.sup = function (cv, o) {
+  var P = TXD.pen(cv, o), g = P.g, s = o.snap, n = Math.max(1, s.rows.length), m = Math.max(1, s.days.length), X = 44, Y = 180, W = 1035, hh = n > 10 ? 54 : 64, rh = Math.min(76, (528 - 5 - hh - n * 1.5) / n), H = hh + n * (rh + 1.5) + 5, c0 = m > 6 ? 128 : 152, cw = (W - 5 - c0 - m * 1.5) / m, x, y;
+  TXD.headK(P, o, s.n, s.sub, o.note || 'For teachers only. One teacher stays with one class for the ' + (s.rows.some(function (r) { return r.x.some(function (c) { return c && c.s; }); }) ? 'day, or for the morning or afternoon where it says so.' : 'whole day.')); P.box(X, Y, W, H, 10, '#34125F'); g.save(); P.box(X + 2.5, Y + 2.5, W - 5, H - 5, 8, '#B9A6D6'); P.box(X + 2.5, Y + 2.5, W - 5, H - 5, 8); g.clip(); x = X + 2.5; y = Y + 2.5;
+  var R = function (a, b, w, h, c) { g.fillStyle = c; g.fillRect(a, b, w, h); }; R(x, y, c0, hh, '#34125F'); P.f(17, 800); P.t('Class', x + c0 / 2, y + hh / 2, '#FFCB45', 'c');
+  s.days.forEach(function (d, i) { var a = x + c0 + 1.5 + i * (cw + 1.5), w = XM.DAY[XM.wd(d)], z = XM.date(d, cw > 128); R(a, y, i === m - 1 ? cw + 3 : cw, hh, '#34125F'); P.fit(w, cw - 10, 20, 800); P.t(w, a + cw / 2, y + hh / 2 - 10.5, '#FFFFFF', 'c'); P.fit(z, cw - 8, 15, 700); P.t(z, a + cw / 2, y + hh / 2 + 11.5, '#FFCB45', 'c'); });
+  var sz = Math.min(rh > 60 ? 22 : 19.5, rh * .5), one = sz; s.rows.forEach(function (r) { r.x.forEach(function (c) { if (c && !c.s && c.a) one = Math.min(one, P.fit(c.a, cw - 12, sz, 800, false, 8)); }); }); sz = Math.max(sz * .74, one);   // one size of letters for the whole list; only a very long name is smaller
+  s.rows.forEach(function (r, j) {
+    var b = y + hh + 1.5 + j * (rh + 1.5), ht = j === n - 1 ? rh + 3 : rh, q = P; R(x, b, c0, ht, '#F3EDFC'); q.fit(r.n, c0 - 14, Math.min(rh > 60 ? 24 : 21, rh * .5), 700, true, 9); q.t(r.n, x + c0 / 2, b + rh / 2, '#34125F', 'c');
+    s.days.forEach(function (d, i) {
+      var a = x + c0 + 1.5 + i * (cw + 1.5), c = r.x[i], w = i === m - 1 ? cw + 3 : cw; if (!c) { R(a, b, w, ht, '#F7F4EA'); P.f(Math.min(16.5, sz), 500); P.t('No exam', a + cw / 2, b + rh / 2, '#46365C', 'c'); return; } R(a, b, w, ht, '#FFFFFF');
+      if (c.s) { [[c.a, 'morning', -1], [c.b, 'afternoon', 1]].forEach(function (z) { var t = (z[0] || '–') + (cw > 118 ? ' (' + z[1] + ')' : z[2] < 0 ? ' a.m.' : ' p.m.'); P.fit(t, cw - 10, Math.min(15.5, rh * .37), 700, false, 7); P.t(t, a + cw / 2, b + rh / 2 + z[2] * rh * .2, '#1F0B3D', 'c'); }); return; }
+      P.fit(c.a || '–', cw - 12, sz, 800, false, 8); P.t(c.a || '–', a + cw / 2, b + rh / 2, '#1F0B3D', 'c');
+    });
+  }); g.restore(); TXD.foot(P, o, true); return cv;
+};
+EXD.mine = function (cv, o) {
+  var L = o.list, W = 560, rh = 104, H = 150 + Math.max(1, L.length) * (rh + 12) + 58, k = o.k || 2, P = TXD.pen(cv, o), g; cv.width = Math.round(W * k); cv.height = Math.round(H * k); g = P.g; g.setTransform(k, 0, 0, k, 0, 0); g.fillStyle = '#F6F2FC'; g.fillRect(0, 0, W, H); g.fillStyle = '#34125F'; g.fillRect(0, 0, W, 124); g.fillStyle = '#FFCB45'; g.fillRect(0, 124, W, 5); var x = 24; if (o.crest) { g.save(); g.beginPath(); g.arc(62, 62, 40, 0, Math.PI * 2); g.fillStyle = '#FFFFFF'; g.fill(); g.clip(); g.drawImage(o.crest, 22, 22, 80, 80); g.restore(); x = 120; }
+  P.fit('I supervise', W - x - 20, 31, 700, true); P.t('I supervise', x, 38, '#FFFFFF'); P.fit(o.me, W - x - 20, 21, 800); P.t(o.me, x, 70, '#FFCB45'); P.fit(o.sub, W - x - 20, 14.5, 600); P.t(o.sub, x, 95, '#E9DFFA');
+  if (!L.length) { P.box(20, 150, W - 40, rh, 16, '#FFFFFF'); P.f(18, 700); P.t('No supervision this time.', W / 2, 150 + rh / 2, '#46365C', 'c'); }
+  L.forEach(function (d, i) {
+    var y = 150 + i * (rh + 12), a = 176, w = W - 40, tag = function (t, c, ink, r) { P.f(13, 800); var q = P.w(t) + 20; P.box(r - q, y + 13, q, 25, 12.5, c); P.t(t, r - q / 2, y + 25.5, ink, 'c'); return r - q - 8; }, r = 20 + w - 14; P.box(20, y, w, rh, 16, '#FFFFFF'); g.save(); P.box(20, y, w, rh, 16); g.clip(); g.fillStyle = d.y ? '#FFE59A' : '#EFE7FC'; g.fillRect(20, y, 140, rh); g.restore();
+    P.fit(XM.DAY[XM.wd(d.d)], 126, 20, 900); P.t(XM.DAY[XM.wd(d.d)], 90, y + rh / 2 - 13, '#34125F', 'c'); P.f(16, 700); P.t(XM.date(d.d), 90, y + rh / 2 + 12, '#46365C', 'c'); if (d.y) r = tag('Your class', '#FFCB45', '#1F0B3D', r); if (d.c) r = tag('Changed', '#FBCDC6', '#871A10', r);
+    var t = d.n || 'You are free', z = d.n ? d.w + (d.p ? (d.w ? ' · ' : '') + (d.p === 'a' ? 'morning only' : 'afternoon only') : '') : 'No class for you on this day.', ws; P.fit(t, r - a, 31, 900, false, 15); P.t(t, a, y + 32, '#1F0B3D'); ws = P.wrap(z, W - 34 - a, 16, 600, 2, 9); ws[1].forEach(function (q, j) { P.f(ws[0], 600); P.t(q, a, y + (ws[1].length > 1 ? 63 : 70) + j * ws[0] * 1.2, '#46365C'); });
+  });
+  P.fit(o.name, W - 40, 14.5, 700, true); P.t(o.name, W / 2, H - 28, '#34125F', 'c'); return cv;
+};
+  /* <EXDRAW */
+  var XT = { d: null, who: '', k: '', err: '', busy: false, pic: {}, im: null, day: '', v: 'c', sk: '', all: false };
+  function examForget() { XT.v = 'c'; XT.sk = ''; XT.all = false; XT.d = null; XT.who = ''; XT.k = ''; XT.err = ''; XT.pic = {}; XT.day = ''; bigOff(); }
+  function examDay() { var d = new Date().toISOString().slice(0, 10); return XT.d && XT.d.today && XT.day === d ? XT.d.today : d; }   // Ghana time = GMT all year
+  /** An answer: a new picture only when something is new. Nothing to see any more (hidden, or the exams are over): the class timetable again. */
+  function examGot(r) {
+    XT.who = ME.username; XT.day = new Date().toISOString().slice(0, 10); if (!r.ok && !r.off) { XT.err = r.error || 'Something went wrong.'; if (TAB.x === 'time') examDraw(); return; } XT.err = ''; var L = r.ok ? r.list || [] : [], was = JSON.stringify(XT.d); XT.d = r.ok ? r : null; ME.ex = L.length || (r.sup || []).length ? 1 : undefined; if (JSON.stringify(XT.d) !== was) XT.pic = {};
+    if (TAB.x === 'time' && !$('v-tab').classList.contains('hidden')) { if (ME.ex) examDraw(); else if (ME.tt) tabDraw(); else tabGo('home', false); } else if (!ME.ex && !ME.tt) TAB.on = '';
+  }
+  function examLoad() {
+    if (XT.who !== (ME || {}).username) { examForget(); XT.who = (ME || {}).username; } if (XT.busy) return; XT.busy = true; var tk = TOKEN;
+    apiR('staffExams', [TOKEN], function (r) { XT.busy = false; if (tk !== TOKEN) return; if (r.expired) { loggedOut(r.error || 'Your login has ended. Please log in again.', 'info'); return; } examGot(r); }, function () { XT.busy = false; if (tk !== TOKEN) return; XT.err = 'Could not reach the system. Please check your internet connection and try again.'; if (TAB.x === 'time') examDraw(); });
+  }
+  function examDraw() {
+    if ($('v-tab').classList.contains('hidden') || !ME.ex) return; $('t-title').textContent = 'Exam timetable'; var b = $('t-body'), D = XT.who === ME.username ? XT.d : null, h = '';
+    if (!D) { b.innerHTML = XT.err ? '<div class="card"><p style="margin:0 0 12px">' + esc(XT.err) + '</p><button class="btn light" type="button" id="xt-re">Try again</button></div>' : '<p class="sub">Opening…</p>'; if ($('xt-re')) $('xt-re').onclick = function () { XT.err = ''; examDraw(); examLoad(); }; return; }
+    var L = D.list, U = D.sup || []; if (!U.length) XT.v = 'c'; else if (!L.length) XT.v = 's'; if (L.length && U.length) h += '<div class="xt-k" role="group" aria-label="Exam timetable"><button type="button" data-xv="c" class="' + (XT.v === 'c' ? 'on' : '') + '" aria-pressed="' + (XT.v === 'c') + '">' + (L.length > 1 ? 'My classes' : 'My class') + '</button><button type="button" data-xv="s" class="' + (XT.v === 's' ? 'on' : '') + '" aria-pressed="' + (XT.v === 's') + '">I supervise</button></div>';   // Version 75
+    if (XT.v === 's') { superDraw(b, h, D, U); return; }
+    var e = L.filter(function (x) { return x.k === XT.k; })[0] || L[0], key = JSON.stringify(e.snap), P = XT.pic[key], T = TM.who === ME.username ? TM.d : null, c = XM.card(e.snap, examDay(), new Date().toISOString().slice(11, 16));
+    if (L.length > 1) h += '<div class="xt-c" role="group" aria-label="Department">' + L.map(function (x) { return '<button type="button" data-xk="' + x.k + '" class="' + (x === e ? 'on' : '') + '" aria-pressed="' + (x === e) + '">' + esc(x.snap.n) + '</button>'; }).join('') + '</div>';
+    h += '<div class="card xt-p">' + (P ? '<button class="im" type="button" id="xt-im" aria-label="See the exam timetable big"><img alt="Exam timetable of ' + esc(e.snap.n) + '" src="' + P.url + '"></button>' : '<div class="im w">' + (XT.bad ? 'The picture could not be drawn.' : 'Drawing the exam timetable…') + '</div>') + '<div class="xt-2"><button class="btn y" type="button" id="xt-big"' + (P ? '' : ' disabled') + '>See it big</button><button class="btn" type="button" id="xt-sv"' + (P ? '' : ' disabled') + '>Save the picture</button></div></div>' + examCard(c);
+    if (ME.tt) h += T && T.hid && !timeAny(T) ? '<button class="linkbtn" type="button" id="xt-fr" style="margin-top:12px">When can you come?</button>' : '<button class="btn light" type="button" id="xt-ct" style="margin-top:16px">Class timetable</button>'; var y = window.pageYOffset; b.innerHTML = h; if (y) window.scrollTo(0, y);
+    examWire(b); Array.prototype.forEach.call(b.querySelectorAll('[data-xk]'), function (x) { x.onclick = function () { XT.k = x.getAttribute('data-xk'); examDraw(); }; }); if ($('xt-ct')) $('xt-ct').onclick = function () { tabGo('ttc', true); }; if ($('xt-fr')) $('xt-fr').onclick = function () { TM.on = null; tabGo('free', true); };
+    if (!P) { if (!XT.bad) picMake(key, function (cv, o) { o.snap = e.snap; EXD.dep(cv, o); }, 'Exam timetable ' + e.snap.n, function () { if (TAB.x === 'time') examDraw(); }); return; } $('xt-im').onclick = $('xt-big').onclick = function () { bigOn(P, e.snap.n); }; $('xt-sv').onclick = function () { picSave(P); };
+  }
+  function examWire(b) { Array.prototype.forEach.call(b.querySelectorAll('[data-xv]'), function (x) { x.onclick = function () { XT.v = x.getAttribute('data-xv'); XT.all = false; examDraw(); }; }); }
+  /** Version 75: "I supervise": the days of this teacher, and behind "See all teachers" the whole list as the picture that is also printed. Only what the Administrator has shown. */
+  function superDraw(b, h, D, U) {
+    var now = examDay(), u = U.filter(function (x) { return x.k === XT.sk; })[0] || U.filter(function (x) { return x.snap.days[x.snap.days.length - 1] >= now; }).sort(function (x, y) { return (y.mine.length ? 1 : 0) - (x.mine.length ? 1 : 0) || (x.snap.days[0] < y.snap.days[0] ? -1 : 1); })[0] || U[0], n = u.k === 'mock' ? 'Supervision JHS 3 mock' : 'Supervision', M = u.mine, key = (XT.all ? 'all|' : 'mine|') + u.k + JSON.stringify(XT.all ? u.snap : M), P = XT.pic[key], T = TM.who === ME.username ? TM.d : null;
+    if (U.length > 1) h += '<div class="xt-c" role="group" aria-label="Exams">' + U.map(function (x) { return '<button type="button" data-xu="' + x.k + '" class="' + (x === u ? 'on' : '') + '" aria-pressed="' + (x === u) + '">' + (x.k === 'mock' ? 'JHS 3 mock' : 'End of term') + '</button>'; }).join('') + '</div>';
+    if (XT.all) h += '<button class="back" type="button" id="xs-me">‹ My days</button><div class="card xt-p">' + (P ? '<button class="im" type="button" id="xt-im" aria-label="See the supervision big"><img alt="Supervision, all teachers" src="' + P.url + '"></button>' : '<div class="im w">' + (XT.bad ? 'The picture could not be drawn.' : 'Drawing the list…') + '</div>') + '<div class="xt-2"><button class="btn y" type="button" id="xt-big"' + (P ? '' : ' disabled') + '>See it big</button><button class="btn" type="button" id="xt-sv"' + (P ? '' : ' disabled') + '>Save the picture</button></div></div>';
+    else h += (M.length ? '<div class="card xs-m">' + M.map(function (d) { return '<div class="' + (d.d < now ? 'was' : '') + (d.y ? ' own' : '') + '"><span class="d"><b>' + XM.DAY[XM.wd(d.d)] + '</b>' + XM.date(d.d) + '</span><span class="c"><b>' + esc(d.n || 'You are free') + '</b>' + esc(d.n ? d.w + (d.p ? ', ' + (d.p === 'a' ? 'morning only' : 'afternoon only') : '') : 'No class for you on this day.') + (d.y || d.c ? '<span class="t">' + (d.y ? '<i>Your class</i>' : '') + (d.c ? '<i class="r">Changed</i>' : '') + '</span>' : '') + '</span></div>'; }).join('') + '</div>' : '<div class="card"><p style="margin:0"><b>' + (U.some(function (x) { return x !== u && x.mine.length; }) ? 'You have no supervision ' + (u.k === 'mock' ? 'in the JHS 3 mock.' : 'in the end of term exams.') + '</b> Your days are under "' + (u.k === 'mock' ? 'End of term' : 'JHS 3 mock') + '".' : 'You have no supervision this time.</b>') + '</p></div>') + '<div class="xt-2">' + (M.length ? '<button class="btn y" type="button" id="xs-sv"' + (P ? '' : ' disabled') + '>Save as a picture</button>' : '') + '<button class="btn" type="button" id="xs-all">See all teachers</button></div>';
+    if (ME.tt) h += '<button class="btn light" type="button" id="xt-ct" style="margin-top:16px">Class timetable</button>'; var y = window.pageYOffset; b.innerHTML = h; if (y) window.scrollTo(0, y); examWire(b); Array.prototype.forEach.call(b.querySelectorAll('[data-xu]'), function (x) { x.onclick = function () { XT.sk = x.getAttribute('data-xu'); examDraw(); }; });
+    if ($('xt-ct')) $('xt-ct').onclick = function () { tabGo('ttc', true); }; if ($('xs-all')) $('xs-all').onclick = function () { XT.all = true; XT.sk = u.k; examDraw(); window.scrollTo(0, 0); }; if ($('xs-me')) $('xs-me').onclick = function () { XT.all = false; examDraw(); }; if ($('xs-sv')) $('xs-sv').onclick = function () { if (P) picSave(P); };
+    if (!P) { if (!XT.bad && (XT.all || M.length)) picMake(key, function (cv, o) { if (XT.all) { o.snap = u.snap; EXD.sup(cv, o); } else { o.me = D.nm || ME.name; o.sub = u.snap.sub; o.list = M; EXD.mine(cv, o); } }, XT.all ? n : n + ' ' + (D.nm || ''), function () { if (TAB.x === 'time') examDraw(); }); return; } if (XT.all) { $('xt-im').onclick = $('xt-big').onclick = function () { bigOn(P, 'Supervision'); }; $('xt-sv').onclick = function () { picSave(P); }; }
+  }
+  /* ---------- Version 75: "Arrange supervision", for the one teacher whom the Administrator lets do it ----------
+   * The program of this page is not in the staff page: it comes from the system for this teacher only (staffSupKit), then it stays on the phone for its version. The system checks the right again with every press that is saved. */
+  var SP = { d: null, who: '', kit: null, busy: false, err: '', off: '' }, SPK = 'gmSupKit';
+  function supForget() { if (SP.kit) SP.kit.stop(); SP = { d: null, who: '', kit: null, busy: false, err: '', off: '' }; }
+  function supKit(t) {   // as a piece of the page itself: the page on its own address allows no other way (its safety rule)
+    try { var s = document.createElement('script'); window.GMXSP = null; s.textContent = 'window.GMXSP=(function(){' + t + '\nreturn XSP;})();'; document.body.appendChild(s); document.body.removeChild(s); } catch (e) {} SP.kit = window.GMXSP || null; window.GMXSP = null; if (!SP.kit) SP.err = 'This page could not be opened on this phone.';
+  }
+  /** quiet: before he presses, so the page opens at once. The program and the list are asked for at the same time. */
+  function supLoad(quiet) {
+    if (SP.who !== (ME || {}).username) { supForget(); SP.who = (ME || {}).username; } if ((SP.busy && SP.tk === TOKEN) || (quiet && SP.d && SP.kit)) return; SP.busy = true; SP.tk = TOKEN; var tk = TOKEN, me = SP, r = null, K = null, asked = false, on = function () { return tk === TOKEN && me === SP && SP.busy; };
+    var bad = function (w) { if (!on()) return; SP.busy = false; if (quiet) return; if (!SP.d || !SP.kit) SP.err = typeof w === 'string' ? w : 'Could not reach the system. Please check your internet connection and try again.'; supDraw(true); }, no = function (x) { if (x.expired) { SP.busy = false; if (!quiet) loggedOut(x.error || 'Your login has ended. Please log in again.', 'info'); return true; } if (x.off) { SP.busy = false; supClosed(x.error); return true; } if (x.ok === false) { bad(x.error || ''); return true; } return false; };
+    var kit = function () { asked = true; apiR('staffSupKit', [TOKEN], function (k) { if (!on() || no(k)) return; K = k; try { localStorage.setItem(SPK, JSON.stringify({ v: k.v, kit: k.kit })); } catch (e) {} both(); }, bad); };
+    var both = function () { if (!r || (!SP.kit && !K)) return; if (!SP.kit) { if (K.v !== r.kv && !asked) { K = null; kit(); return; } supKit(K.kit); } SP.busy = false; SP.d = r; if (SP.kit) SP.kit.open(SP.host = SP.host || supHost(), r); if (/^sup/.test(TAB.x) && !$('v-tab').classList.contains('hidden') && !(SP.kit && SP.kit.key())) supDraw(true); };
+    if (!SP.kit) { try { K = JSON.parse(localStorage.getItem(SPK) || 'null'); } catch (e) { K = null; } if (!K || !K.kit) { K = null; kit(); } } apiR('staffSup', [TOKEN], function (x) { if (!on() || no(x)) return; r = x; both(); }, bad);
+  }
+  function supHost() {
+    var who = SP.who, me = SP; return { box: $('t-body'), call: function (fn, a, ok, fail) { api(fn, [TOKEN].concat(a), function (r) { if (r.expired && me === SP) { loggedOut(r.error || 'Your login has ended. Please log in again.', 'info'); return; } ok(r); }, fail); }, keep: function (t) { try { if (t) localStorage.setItem('gmSup|' + who, t); else localStorage.removeItem('gmSup|' + who); } catch (e) {} }, kept: function () { try { return localStorage.getItem('gmSup|' + who); } catch (e) { return null; } },
+      pick: function (k) { tabGo('sup:' + k, true); }, main: function () { if (!/^sup/.test(TAB.x) || $('v-tab').classList.contains('hidden')) return; if (TAB.x !== 'sup') { TAB.x = 'sup'; histR({ v: 'tab', x: 'sup' }); window.scrollTo(0, 0); } supDraw(true); }, closed: supClosed, sent: function () { if (ME && me === SP) { ME.supn = undefined; supHome(); } }, ask: function (t, w, yes, no, f) { mkAsk(t, w, yes, no, f); } };
+  }
+  function supClosed(w) { if (ME) ME.sup = undefined; supForget(); SP.who = (ME || {}).username; SP.off = w || 'This page is closed.'; supHome(); if (/^sup/.test(TAB.x) && !$('v-tab').classList.contains('hidden')) supDraw(true); }
+  function supHome() { $('h-sup').classList.toggle('hidden', !(ME && ME.sup)); $('h-sup').querySelector('.m').textContent = ME && ME.supn ? 'The Administrator sent it back: “' + ME.supn + '”' : 'For the exams. The Administrator gave you this work.'; }
+  function supDraw(got) {
+    if ($('v-tab').classList.contains('hidden')) return; $('t-title').textContent = 'Arrange supervision'; if (!ME.sup && !SP.off) SP.off = 'The Administrator arranges the supervision now. This page is closed.'; if (SP.off && ME.sup) SP.off = ''; if (SP.off) { $('t-body').innerHTML = '<div class="card"><p style="margin:0">' + esc(SP.off) + '</p></div>'; return; }
+    if (SP.who === ME.username && SP.d && SP.kit) { if (TAB.x.indexOf('sup:') === 0) SP.kit.pick(TAB.x.slice(4)); else SP.kit.main(); if (!got) supLoad(); return; }
+    if (SP.err) { $('t-body').innerHTML = '<div class="card"><p style="margin:0 0 12px">' + esc(SP.err) + '</p><button class="btn light" type="button" id="hs-try">Try again</button></div>'; $('hs-try').onclick = function () { SP.err = ''; supDraw(); }; return; } $('t-body').innerHTML = '<p class="sub">Opening…</p>'; if (!got) supLoad();
+  }
+  $('h-sup').onclick = function () { tabGo('sup', true); };
+  function examCard(c) { return '<div class="xt-y"><small>' + c.w + '</small>' + (c.d ? '<b class="d">' + XM.date(c.d, true, true) + '</b>' + c.p.map(function (p) { return '<div><span>' + XM.hm(p.f) + ' to ' + XM.hm(p.t) + '</span><b>' + esc(/religious/i.test(p.n) ? 'RME' : p.n) + '</b></div>'; }).join('') : '<b class="d" style="margin-bottom:0">Well done.</b>') + '</div>'; }
+  /** The letters and the two pictures of the head first (at most three seconds), then the drawing. draw(canvas, options) */
+  function picMake(key, draw, name, done) {
+    if (XT.now === key) return; XT.now = key; var t0 = Date.now(), who = XT.who, S = (XT.d || {}).school || {}; if (!$('xt-font')) { XT.fonts = 0; var l = document.createElement('link'); l.id = 'xt-font'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800;900&family=Gelasio:wght@700&display=swap'; l.onload = function () { try { Promise.all(['500', '600', '700', '800', '900'].map(function (w) { return document.fonts.load(w + ' 15px Figtree'); }).concat([document.fonts.load('700 30px Gelasio')])).then(function () { XT.fonts = 1; }, function () { XT.fonts = 1; }); } catch (q) { XT.fonts = 1; } }; l.onerror = function () { XT.fonts = 1; }; document.head.appendChild(l); }
+    picAsk(); var go = function () {
+      if (XT.now !== key || XT.who !== who) return; var im = XT.im, ok = im && (!im.crest || im.crest.complete) && (!im.head || im.head.complete); if (Date.now() - t0 < (XT.late ? 300 : 3500) && !(XT.fonts && ok)) { setTimeout(go, 100); return; } if (!ok) XT.late = 1;
+      try { var cv = document.createElement('canvas'); draw(cv, { k: 2, crest: im && im.crest && im.crest.naturalWidth ? im.crest : null, head: im && im.head && im.head.naturalWidth ? im.head : null, name: S.name || 'Grande Montessori School', addr: S.addr || '', motto: S.motto || '' }); cv.toBlob(function (b) { XT.now = ''; if (!b) { XT.bad = 1; done(); return; } XT.pic[key] = { jpg: b, url: URL.createObjectURL(b), w: cv.width / 2, h: cv.height / 2, p: cv.height > cv.width, file: name.replace(/[^\w .\-]/g, '') + '.jpg', bare: !ok }; done(); }, 'image/jpeg', .92); } catch (q) { XT.now = ''; XT.bad = 1; done(); }
+    }; go();
+  }
+  /** The school's badge and the pattern of the head: asked once, then they stay on this phone (they belong to nobody). */
+  function picAsk() {
+    if (XT.im) return; var put = function (p) { XT.im = { crest: null, head: null }; ['crest', 'head'].forEach(function (k) { if (p[k]) { XT.im[k] = new Image(); XT.im[k].onload = function () { var n = 0; Object.keys(XT.pic).forEach(function (x) { if (XT.pic[x].bare) { delete XT.pic[x]; n = 1; } }); if (n && TAB.x === 'time') examDraw(); }; XT.im[k].src = p[k]; } }); }, m = null; try { m = JSON.parse(localStorage.getItem('gmHeadPics') || 'null'); } catch (e) { m = null; } if (m && m.crest) { put(m); return; } if (XT.imAsk) return; XT.imAsk = true;
+    api('staffExamPics', [TOKEN], function (r) { XT.imAsk = false; if (!r || !r.ok) { put({}); return; } put(r); try { localStorage.setItem('gmHeadPics', JSON.stringify({ crest: r.crest, head: r.head })); } catch (e) {} }, function () { XT.imAsk = false; });
+  }
+  function picSave(P) {
+    if (/iPad|iPhone|iPod/.test(navigator.userAgent)) { try { var f = new File([P.jpg], P.file, { type: 'image/jpeg' }); if (navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f] }).then(function () {}, function () {}); return; } } catch (e) {} bigOn(P, 'Press long on the picture to save it'); return; }
+    var a = document.createElement('a'); a.href = P.url; a.download = P.file; a.style.display = 'none'; document.body.appendChild(a); a.click(); setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 1000); var o = $('mk-say'); if (typeof mkSaid === 'function' && MK.store) mkSaid('The picture is in your Gallery or Downloads'); else if (o) o.innerHTML = '';
+  }
+  /** Over the whole screen: turned when the phone stands, so it is as big as possible; two fingers make it bigger. */
+  var BIGV = null;
+  function bigOff() { if (!BIGV) return; var b = BIGV; BIGV = null; if (b.parentNode) b.parentNode.removeChild(b); document.body.style.overflow = ''; }
+  function bigOn(P, n) {
+    bigOff(); var d = document.createElement('div'), at = Date.now(), was = ''; d.className = 'bigv'; d.setAttribute('role', 'dialog'); d.innerHTML = '<div class="t"><b>' + esc(n) + '</b><button type="button" id="bigv-x">Close</button></div><div class="v" id="bigv-v"></div><div class="f">Turn your phone. Use two fingers to make it bigger.</div>'; document.body.appendChild(d); document.body.style.overflow = 'hidden'; BIGV = d; $('bigv-x').onclick = function () { if (Date.now() - at < 500) return; bigOff(); };
+    var put = function () { if (BIGV !== d) { window.removeEventListener('resize', put); return; } var up = !P.p && window.innerHeight > window.innerWidth, o = $('bigv-v'), v, w = up ? P.h || 794 : P.w || 1123, h = up ? P.w || 1123 : P.h || 794, k; if (was === String(up)) return; was = String(up); v = o.cloneNode(false); o.parentNode.replaceChild(v, o);
+      v.innerHTML = '<div><div><div style="position:relative;width:' + w + 'px;height:' + h + 'px"><img alt="' + esc(n) + '" src="' + P.url + '" style="position:absolute;left:0;top:0;width:' + (up ? h : w) + 'px;height:' + (up ? w : h) + 'px;' + (up ? 'transform-origin:0 0;transform:translate(' + w + 'px,0) rotate(90deg)' : '') + '"></div></div></div>'; k = Math.min(v.clientWidth / w, v.clientHeight / h); var b = v.firstChild; b.style.width = Math.ceil(w * k) + 'px'; b.style.height = Math.ceil(h * k) + 'px'; b.firstChild.style.transform = 'scale(' + k + ')'; bigTwo(v, k); }; put(); window.addEventListener('resize', put);
+  }
+  /** Two fingers: bigger or smaller around the point between them (from the whole page to 3 times). */
+  function bigTwo(v, k0) {
+    var box = v.firstChild, el = box.firstChild, pg = el.firstChild, w = pg.offsetWidth, hh = pg.offsetHeight, k = k0, P = null, set = function (n, x, y) { var r = v.getBoundingClientRect(), px = x - r.left, py = y - r.top, cx = (v.scrollLeft + px) / k, cy = (v.scrollTop + py) / k; k = Math.max(k0, Math.min(3, n)); el.style.transform = 'scale(' + k + ')'; box.style.width = Math.ceil(w * k) + 'px'; box.style.height = Math.ceil(hh * k) + 'px'; v.scrollLeft = cx * k - px; v.scrollTop = cy * k - py; };
+    var two = function (e) { var a = e.touches[0], b = e.touches[1], dx = a.clientX - b.clientX, dy = a.clientY - b.clientY; return { d: Math.sqrt(dx * dx + dy * dy) || 1, x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2 }; };
+    v.addEventListener('touchstart', function (e) { if (e.touches.length === 2) { P = two(e); P.k = k; e.preventDefault(); } }, { passive: false }); v.addEventListener('touchmove', function (e) { if (P && e.touches.length === 2) { e.preventDefault(); var t = two(e); v.scrollLeft += P.x - t.x; v.scrollTop += P.y - t.y; P.x = t.x; P.y = t.y; set(P.k * t.d / P.d, t.x, t.y); } }, { passive: false }); v.addEventListener('touchend', function (e) { if (e.touches.length < 2) P = null; }); v.addEventListener('gesturestart', function (e) { e.preventDefault(); }); v.addEventListener('wheel', function (e) { if (e.ctrlKey) { e.preventDefault(); set(k * (e.deltaY < 0 ? 1.12 : .89), e.clientX, e.clientY); } }, { passive: false });
   }
   function freeDraw() {
     if ($('v-tab').classList.contains('hidden')) return; $('t-title').textContent = 'When can you come?'; var b = $('t-body'), D = TM.who === (ME || {}).username ? TM.d : null, d, i; if (!D) { b.innerHTML = '<p class="sub">Opening…</p>'; return; } var H = D.hours, n = 0;
@@ -571,14 +902,14 @@
     for (i in TM.on) if (TM.on[i]) n++;
     b.innerHTML = '<button class="back" id="tm-back" type="button">‹ Back</button><div class="card tm-c"><p style="margin:0 0 10px">Press every time you are free to teach here. The school then makes the timetable.</p><div class="tm-all"><button type="button" id="tm-w1" class="' + (TM.week ? 'on' : '') + '" aria-pressed="' + TM.week + '">I come all week</button><button type="button" id="tm-w0" class="' + (TM.week ? '' : 'on') + '" aria-pressed="' + !TM.week + '">Only some hours</button></div>' + (TM.week ? '' : '<div class="tm-g"><span></span>' + [1, 2, 3, 4, 5].map(function (x) { return '<b>' + TDAY[x].slice(0, 3) + '</b>'; }).join('') + H.map(function (h, k) { return '<span>' + tHm(h[0]) + '</span>' + [1, 2, 3, 4, 5].map(function (x) { var o = TM.on[x + '|' + k]; return '<button type="button" data-fr="' + x + '|' + k + '" class="' + (o ? 'on' : '') + '" aria-pressed="' + !!o + '" aria-label="' + TDAY[x] + ' ' + tHm(h[0]) + '">' + (o ? 'Free' : '') + '</button>'; }).join(''); }).join('') + '</div>') +
       '<p class="tm-n' + (!TM.week && n < D.need ? ' bad' : '') + '">' + (TM.week ? '' : 'You are free ' + n + (n === 1 ? ' hour. ' : ' hours. ')) + (D.need ? 'You teach ' + D.need + (D.need === 1 ? ' hour' : ' hours') + ' a week.' : '') + '</p><button class="btn gold" type="button" id="tm-s">Save my free times</button></div>';
-    $('tm-back').onclick = function () { TM.on = null; tabGo('time', true); }; $('tm-w1').onclick = function () { TM.week = true; freeDraw(); }; $('tm-w0').onclick = function () { TM.week = false; freeDraw(); }; Array.prototype.forEach.call(b.querySelectorAll('[data-fr]'), function (x) { x.onclick = function () { var k = x.getAttribute('data-fr'), y = window.pageYOffset; TM.on[k] = TM.on[k] ? 0 : 1; freeDraw(); window.scrollTo(0, y); }; });
-    $('tm-s').onclick = function () { var v = null, a, k; if (!TM.week) { v = {}; for (a = 1; a < 6; a++) { v[a] = []; for (k = 0; k < H.length; k++) if (TM.on[a + '|' + k]) { var z = v[a][v[a].length - 1]; if (z && z[1] === H[k][0]) z[1] = H[k][1]; else v[a].push([H[k][0], H[k][1]]); } } } D.free = v; D.asked = true; TM.on = null; TM.job = { v: v, ticket: mkTicket() }; tabGo('time', true); freeSend(); };
+    $('tm-back').onclick = function () { TM.on = null; tabGo(ME.ex ? 'ttc' : 'time', true); }; $('tm-w1').onclick = function () { TM.week = true; freeDraw(); }; $('tm-w0').onclick = function () { TM.week = false; freeDraw(); }; Array.prototype.forEach.call(b.querySelectorAll('[data-fr]'), function (x) { x.onclick = function () { var k = x.getAttribute('data-fr'), y = window.pageYOffset; TM.on[k] = TM.on[k] ? 0 : 1; freeDraw(); window.scrollTo(0, y); }; });
+    $('tm-s').onclick = function () { var v = null, a, k; if (!TM.week) { v = {}; for (a = 1; a < 6; a++) { v[a] = []; for (k = 0; k < H.length; k++) if (TM.on[a + '|' + k]) { var z = v[a][v[a].length - 1]; if (z && z[1] === H[k][0]) z[1] = H[k][1]; else v[a].push([H[k][0], H[k][1]]); } } } D.free = v; D.asked = true; TM.on = null; TM.job = { v: v, ticket: mkTicket() }; tabGo(ME.ex ? 'ttc' : 'time', true); freeSend(); };
   }
   function tMin(t) { var p = String(t).split(':'); return Number(p[0]) * 60 + Number(p[1]); }
   /** Sent in the background; the same ticket again never saves twice. */
   function freeSend(again) {
-    var J = TM.job, tk = TOKEN; if (!J) return; again = again > 0 ? again : 0; TM.save = 'ing'; if (TAB.x === 'time') timeDraw(); var bad = function (w) { if (tk !== TOKEN || J !== TM.job) return; if (again < 2) { setTimeout(function () { if (tk === TOKEN && J === TM.job) freeSend(again + 1); }, 4000); return; } TM.save = 'bad'; TM.why = w || ''; if (TAB.x === 'time') timeDraw(); };
-    api('staffFreeSave', [TOKEN, JSON.stringify(J)], function (r) { if (tk !== TOKEN || J !== TM.job) return; if (r.expired) { loggedOut(r.error || 'Your login has ended. Please log in again.', 'info'); return; } if (!r.ok) { if (r.retry) bad(r.error); else { again = 9; bad(r.error); } return; } TM.save = 'ok'; TM.job = null; if (TAB.x === 'time') timeDraw(); setTimeout(function () { if (TM.save === 'ok') { TM.save = ''; if (TAB.x === 'time') timeDraw(); } }, 6000); }, function () { bad('Could not reach the system.'); });
+    var J = TM.job, tk = TOKEN; if (!J) return; again = again > 0 ? again : 0; TM.save = 'ing'; if (timeOn()) timeDraw(); var bad = function (w) { if (tk !== TOKEN || J !== TM.job) return; if (again < 2) { setTimeout(function () { if (tk === TOKEN && J === TM.job) freeSend(again + 1); }, 4000); return; } TM.save = 'bad'; TM.why = w || ''; if (timeOn()) timeDraw(); };
+    api('staffFreeSave', [TOKEN, JSON.stringify(J)], function (r) { if (tk !== TOKEN || J !== TM.job) return; if (r.expired) { loggedOut(r.error || 'Your login has ended. Please log in again.', 'info'); return; } if (!r.ok) { if (r.retry) bad(r.error); else { again = 9; bad(r.error); } return; } TM.save = 'ok'; TM.job = null; if (timeOn()) timeDraw(); setTimeout(function () { if (TM.save === 'ok') { TM.save = ''; if (timeOn()) timeDraw(); } }, 6000); }, function () { bad('Could not reach the system.'); });
   }
   /* The keyboard of a phone: while a box is typed in, the bar is away (the Save buttons then stand at the bottom). It comes back a moment after the box is left, so a tap on Save never lands on it. */
   var KB = { t: null, max: 0, seen: false };
@@ -624,6 +955,7 @@
   function soonList() { if (!SOON || !SOON.L) return []; var t = soonDay(); return SOON.L.filter(function (x) { return (x.e || x.d) >= t; }); }
   function soonGot(r) { if (r && r.soon) SOON = { L: r.soon, today: r.today || '' }; }
   function soonDraw() {
+    supHome();
     var L = soonList(), t = L.length ? soonDay() : ''; $('h-soonbox').classList.toggle('hidden', !L.length);
     $('h-soon').innerHTML = L.slice(0, 3).map(function (x) { return soonRow(x, t); }).join('');
   }
@@ -669,11 +1001,11 @@
   /** Version 71: the lists of this login for the same tab opened again: only names, classes and small photos. No phone number, no medical word, no payslip, no mark. */
   function fmKeep() {
     var L = {}; Object.keys(LISTS).forEach(function (id) { var x = LISTS[id]; L[id] = { cls: x.cls, gotAt: 1, mem: true, pupils: x.pupils.map(function (p) { return { id: p.id, first: p.first, last: p.last, name: p.name, gender: p.gender, thumb: p.thumb }; }) }; });
-    return { marks: MK.list || null, lists: L, time: TM.who === (ME || {}).username ? TM.d : null };
+    return { marks: MK.list || null, lists: L, time: TM.who === (ME || {}).username ? TM.d : null, exam: XT.who === (ME || {}).username ? XT.d : null };
   }
   function fmBack(k) {
     var m = k && k.mem; if (!m || !k.me || k.me.fm === false) return;
-    if (m.marks) MK.memList = m.marks; if (m.lists) Object.keys(m.lists).forEach(function (id) { if (!LISTS[id]) LISTS[id] = m.lists[id]; }); if (m.time) { TM.d = m.time; TM.who = k.me.username; }
+    if (m.marks) MK.memList = m.marks; if (m.lists) Object.keys(m.lists).forEach(function (id) { if (!LISTS[id]) LISTS[id] = m.lists[id]; }); if (m.time) { TM.d = m.time; TM.who = k.me.username; } if (m.exam) { XT.d = m.exam; XT.who = k.me.username; }
   }
   function homeDrop() { try { sessionStorage.removeItem(KEPT); } catch (e) {} }
   /** What was kept, only while the login can still be valid (not longer without use than this person's log-out time). */
@@ -748,7 +1080,7 @@
    * server error occurred …"), before the school system's code even runs. A request that only reads is tried again by itself, twice
    * (after 1.5 s and 4 s), before the page shows a message. Saves have their own way (kept on this device and sent again with the same
    * ticket). Logging in and choosing a password are never repeated by themselves (a wrong password must never count twice). */
-  var READS = { staffSession: 1, staffClasses: 1, staffSearch: 1, staffClassList: 1, staffThumbs: 1, staffPupil: 1, staffMarksList: 1, staffMarksGrid: 1, staffNotesGrid: 1, staffAttendance: 1, staffApp: 1, staffPayslips: 1, staffTimetable: 1, staffCard: 1, staffCardPhoto: 1 };
+  var READS = { staffSession: 1, staffClasses: 1, staffSearch: 1, staffClassList: 1, staffThumbs: 1, staffPupil: 1, staffMarksList: 1, staffMarksGrid: 1, staffNotesGrid: 1, staffAttendance: 1, staffApp: 1, staffPayslips: 1, staffTimetable: 1, staffExams: 1, staffExamPics: 1, staffSup: 1, staffSupKit: 1, staffCard: 1, staffCardPhoto: 1 };
   var RETRY_MS = [1500, 4000];
   function apiR(fn, args, ok, fail, retrying) {
     var n = 0;
@@ -767,7 +1099,7 @@
    *  - What a person presses goes first: the background waits while a request of a finger is on its way (FM.press), and a little random time, so 25 phones do not ask in the same second.
    *  - It belongs to one login: with "Log out" (also the automatic one) everything is gone. Phone numbers, medical notes and payslips stay only in the open page, never in the phone's store.
    *  - His switch "Fast mode" off: the next answer says fm: 0, and this page forgets and stops. */
-  var FM = { off: false, press: 0, busy: false, t: null, at: 0, bad: 0, sig: {}, pup: {}, pho: {}, th: {}, thAt: {}, grid: {}, gridAt: {}, away: 0, tk: '' }, PRESS_NOT = { staffPack: 1, staffPing: 1, staffLogout: 1, staffApp: 1, appCall: 1 };
+  var FM = { off: false, press: 0, busy: false, t: null, at: 0, bad: 0, sig: {}, pup: {}, pho: {}, th: {}, thAt: {}, grid: {}, gridAt: {}, gq: null, away: 0, tk: '', gt: null, gBusy: false, gBad: 0, gTry: {} }, PRESS_NOT = { staffPack: 1, staffPing: 1, staffLogout: 1, staffApp: 1, appCall: 1 };
   var SWGO = function (on) {
     try {
       if (!('serviceWorker' in navigator) || !/^https:$/.test(location.protocol)) return;
@@ -775,7 +1107,7 @@
       else { navigator.serviceWorker.getRegistration().then(function (g) { if (g) g.unregister(); }, function () {}); if (window.caches) caches.delete('gm-staff-page'); }
     } catch (e) {}
   };   // the page on its own address keeps itself on the phone (set by the builder of that page)
-  function fmForget() { clearTimeout(FM.t); FM.t = null; FM.sig = {}; FM.pup = {}; FM.pho = {}; FM.th = {}; FM.thAt = {}; FM.grid = {}; FM.gridAt = {}; FM.wantG = false; FM.at = 0; FM.busy = false; FM.bad = 0; }
+  function fmForget() { clearTimeout(FM.t); FM.t = null; FM.sig = {}; FM.pup = {}; FM.pho = {}; FM.th = {}; FM.thAt = {}; FM.grid = {}; FM.gridAt = {}; FM.wantG = false; FM.gq = null; clearTimeout(FM.gt); FM.gt = null; FM.gBusy = false; FM.gBad = 0; FM.gTry = {}; FM.go2 = 0; FM.at = 0; FM.busy = false; FM.bad = 0; }
   function fmStop() { if (!FM.off) { FM.off = true; fmForget(); homeKeep(); if (SWGO) SWGO(false); } }
   function fmLater(ms) { clearTimeout(FM.t); if (FM.off || !TOKEN || !ME || ME.mustChange) return; FM.t = setTimeout(fmGo, ms + Math.floor(Math.random() * 700)); }
   function fmGo() {
@@ -788,11 +1120,17 @@
     var mine = CLASSES.filter(function (k) { return k.how && k.how.some(function (h) { return h !== 'Accountant'; }); }).slice(0, 12);
     if (ME.teacher !== false && ME.marksOn !== false && ME.roles.indexOf('Teacher') >= 0) put('marks', 'staffMarksList');
     if (ME.attOn) atMine().forEach(function (k) { put('att:' + k.id, 'staffAttendance', [k.id]); });
+    if (ME.ex) put('exam', 'staffExams');   // Version 74
+    if (ME.sup && !(SP.d && SP.kit)) supLoad(true);   // Version 75: his page opens at once
     if (ME.tt) put('time', 'staffTimetable');
     mine.forEach(function (k) { put('cls:' + k.id, 'staffClassList', [k.id, 'n']); });
     if (FM.at) put('home', 'staffClasses');   // not the first time: Home has just come
-    if (FM.wantG && MK.list && MK.list.rows) MK.list.rows.slice(0, 14).forEach(function (r) { var k = gridKey(r.kind, r.classId, r.subjectId); if (r.kind === 'notes') put('grd:' + k, 'staffNotesGrid', [r.classId]); else put('grd:' + k, 'staffMarksGrid', [r.classId, r.subjectId]); });   // the marks pages of the list, once the teacher has opened Marks
-    mine.forEach(function (k) { put('thm:' + k.id, 'staffThumbs', [k.id]); });   // the small photos last
+    // the marks pages that are here already are looked at again, 14 at a time; the first time they come with fmMarks (Version 73)
+    var todo = FM.wantG && MK.list && MK.list.rows ? fmGrids(FM.gq).filter(function (r) { return !!FM.grid[gridKey(r.kind, r.classId, r.subjectId)]; }) : [], rest = !!FM.gq;
+    if (rest) { L = []; K = []; }   // the other half of the same round: only the pages of marks
+    todo.slice(0, 14).forEach(function (r) { var k = gridKey(r.kind, r.classId, r.subjectId); if (r.kind === 'notes') put('grd:' + k, 'staffNotesGrid', [r.classId]); else put('grd:' + k, 'staffMarksGrid', [r.classId, r.subjectId]); });
+    FM.gq = todo.length > 14 ? todo.slice(14).map(function (r) { return gridKey(r.kind, r.classId, r.subjectId); }) : null;
+    if (!rest) mine.forEach(function (k) { put('thm:' + k.id, 'staffThumbs', [k.id]); });   // the small photos last
     if (!L.length) return;
     FM.busy = true;
     var over = setTimeout(function () { if (FM.busy && FM.go === t0) { FM.busy = false; fmLater(30000); } }, 60000); FM.go = t0;
@@ -805,13 +1143,42 @@
       if (!FM.at && SWGO) SWGO(true);
       FM.bad = 0; FM.at = Date.now(); var more = false;
       (r.p || []).forEach(function (x, i) { if (x.later) { more = true; return; } if (x.s) FM.sig[K[i]] = x.s; if (!x.same && x.r) try { fmGot(K[i], x.r, t0); } catch (e) { FM.sig[K[i]] = ''; } });
-      homeKeep(); fmLater(more ? 1500 : 300000);   // and again every 5 minutes while the page is open and used
+      homeKeep(); if (more) FM.gq = null; fmLater(more || FM.gq ? 1500 : 300000);   // and again every 5 minutes while the page is open and used
     }, function () { clearTimeout(over); if (FM.go !== t0) return; FM.busy = false; if (tk === TOKEN) fmBad(); });
+  }
+  /** Version 73 (his 27 Dec 2026): the pages of marks come in advance, ALL of them (a teacher with two classes has more than 20): 14 in one request, the ones after the open page first, the next 14 at once after it.
+   *  This request goes beside what is pressed: Google answers both at the same time, and the teacher never waits for a page that was held back. It starts when Marks is opened; for a teacher who
+   *  used Marks on this phone in the last 14 days already after Home (soon). */
+  function fmMarks(ms) {
+    clearTimeout(FM.gt); FM.gt = null;
+    if (FM.off || !FM.wantG || !TOKEN || !ME || ME.mustChange || ME.marksOn === false) return;
+    if (ms || document.visibilityState === 'hidden' || navigator.onLine === false) { FM.gt = setTimeout(fmMarks, ms ? ms + Math.floor(Math.random() * 400) : 20000); return; }
+    if (FM.gBusy || !MK.list || !MK.list.rows) return;
+    var K = [], tk = TOKEN, t0 = Date.now(), L = fmGrids().filter(function (r) { var k = gridKey(r.kind, r.classId, r.subjectId); return !FM.grid[k] && (FM.gTry[k] || 0) < 3; }).slice(0, 14).map(function (r) {
+      var k = gridKey(r.kind, r.classId, r.subjectId); K.push(k); return r.kind === 'notes' ? { f: 'staffNotesGrid', a: [r.classId], s: '' } : { f: 'staffMarksGrid', a: [r.classId, r.subjectId], s: '' }; });
+    if (!L.length) return;
+    FM.gBusy = true; FM.go2 = t0;
+    var end = function () { if (FM.go2 !== t0) return false; clearTimeout(over); FM.gBusy = false; return tk === TOKEN; }, bad = function () { if (end()) { FM.gBad++; if (FM.gBad < 8) fmMarks(Math.min(120000, 2500 * Math.pow(2, FM.gBad))); } }, over = setTimeout(bad, 60000);
+    api('staffPack', [TOKEN, JSON.stringify(L)], function (r) {
+      if (r && r.ok && r.fm === 0) { if (end()) fmStop(); return; } if (!r || !r.ok) { bad(); return; } if (!end()) return;
+      FM.gBad = 0; (r.p || []).forEach(function (x, i) { if (x.later) return; FM.gTry[K[i]] = (FM.gTry[K[i]] || 0) + 1; if (x.r) try { fmGot('grd:' + K[i], x.r, t0); if (x.s && FM.sig['grd:' + K[i]] !== '') FM.sig['grd:' + K[i]] = x.s; } catch (e) { FM.sig['grd:' + K[i]] = ''; } });
+      fmMarks(200);
+    }, bad);
+  }
+  /** Marks used on this phone: only the day is kept, by login, no mark and no name of a pupil. */
+  function fmUsed(set) { var k = 'gmMkAt:' + ((ME || {}).username || ''); try { if (set) localStorage.setItem(k, String(Date.now())); else return Date.now() - Number(localStorage.getItem(k) || 0) < 14 * 864e5; } catch (e) {} return false; }
+  /** Which pages of marks, in the order the teacher goes: after the open page first; what is not here yet before what is only looked at again. */
+  function fmGrids(q) {
+    var R = MK.list.rows.slice(0, 80), at = 0, c = MK.cur, key = function (r) { return gridKey(r.kind, r.classId, r.subjectId); };
+    if (q) R = R.filter(function (r) { return q.indexOf(key(r)) >= 0; });
+    if (c && MK.view === 'grid') R.forEach(function (r, i) { if (key(r) === gridKey(c.kind, c.classId, c.subjectId)) at = i; });
+    R = R.slice(at).concat(R.slice(0, at));
+    return R.filter(function (r) { return !FM.grid[key(r)]; }).concat(R.filter(function (r) { return !!FM.grid[key(r)]; }));
   }
   /** Is it (still) here? Only then the mark says "send me nothing if it is the same". */
   function fmHas(key) {
     var id = key.slice(4), a;
-    if (key === 'marks') return !!MK.list; if (key === 'time') return TM.who === (ME || {}).username && !!TM.d; if (key === 'home') return true;
+    if (key === 'marks') return !!MK.list; if (key === 'time') return TM.who === (ME || {}).username && !!TM.d; if (key === 'exam') return XT.who === (ME || {}).username && !!XT.d; if (key === 'home') return true;
     if (key.indexOf('cls:') === 0) return !!(LISTS[id] && !LISTS[id].mem); if (key.indexOf('thm:') === 0) return !!FM.thAt[id]; if (key.indexOf('grd:') === 0) return !!FM.grid[id];
     a = AT.data[id]; return !!(a && !a.memory);
   }
@@ -825,8 +1192,9 @@
     var id = key.slice(4);
     if (key === 'marks') {
       if (r.marksOff) { mkOff(r.error); return; }
-      if (!r.ok || (MK.listAt || 0) > t0 || MK.busy) { if (!r.ok) FM.sig[key] = ''; return; }
+      if (!r.ok || (MK.listAt || 0) > t0 || MK.busy || MK.savedT > t0) { if (!r.ok) FM.sig[key] = ''; return; }
       MK.list = r; MK.listAt = Date.now(); if (MK.view === 'list' && !$('v-marks').classList.contains('hidden')) mkListDraw();
+      if (!FM.wantG && fmUsed()) { FM.wantG = true; fmMarks(2000 + Math.floor(Math.random() * 2500)); } else if (FM.wantG) fmMarks();   // Version 73
     } else if (key.indexOf('cls:') === 0) {
       if (!r.ok) { delete LISTS[id]; FM.sig[key] = ''; return; }   // not my class any more
       if (LISTS[id] && LISTS[id].gotAt > t0) return;
@@ -838,11 +1206,14 @@
       if (r.today) AT.today = r.today; atGot(id, r);
     } else if (key.indexOf('grd:') === 0) {
       var g = r.grid || r.notes, c = MK.cur; if (!r.ok || !g) { delete FM.grid[id]; return; }
-      if ((FM.gridAt[id] || 0) > t0 || (c && MK.view === 'grid' && gridKey(c.kind, c.classId, c.subjectId) === id)) { FM.sig[key] = ''; return; }   // read or saved here since, or open now: that one is newer
+      var open = c && MK.view === 'grid' && gridKey(c.kind, c.classId, c.subjectId) === id;
+      if ((FM.gridAt[id] || 0) > t0 || (MK.doneAt[id] || 0) > t0 || (open && c.data)) { FM.sig[key] = ''; return; }   // read or saved here since, or open now: that one is newer
+      if (open) { gridKeep(g, c.kind); FM.sig[key] = ''; mkGridGot(g); c.old = true; mkBarDraw(); return; }   // Version 73: the teacher waits for exactly this page
       gridKeep(g, g.subject ? 'marks' : 'notes');
-    } else if (key === 'time') { TM.who = ME.username; if (r.ok || r.off) { TM.d = r.ok ? r : TM.d; if (TAB.x === 'time') timeDraw(); } }
+    } else if (key === 'time') { TM.who = ME.username; if (r.ok || r.off) { TM.d = r.ok ? r : TM.d; if (timeOn()) timeDraw(); else if (TAB.x === 'time') examDraw(); } }
+    else if (key === 'exam') examGot(r);
     else if (key === 'home' && r.ok) {
-      var who = function (L) { return JSON.stringify((L || []).map(function (k) { return [k.id, k.how]; })); }, had = who(CLASSES), was = JSON.stringify([CLASSES, (SOON || {}).L]); CLASSES = r.classes; if (r.me) ME = r.me; AT.day = r.att || null; AT.dayAt = Date.now(); soonGot(r);
+      var who = function (L) { return JSON.stringify((L || []).map(function (k) { return [k.id, k.how]; })); }, had = who(CLASSES), was = JSON.stringify([CLASSES, (SOON || {}).L]); CLASSES = r.classes; if (r.me) ME = r.me; supHome(); AT.day = r.att || null; AT.dayAt = Date.now(); soonGot(r);
       if (had !== who(CLASSES)) { fmClean(); if (CUR.cls && !classInfo(CUR.cls)) { fmLost('staffClassList', { error: 'You can only open your own classes and their pupils.' }); return; } }   // a class was given or taken away
       if (was !== JSON.stringify([CLASSES, (SOON || {}).L])) { if (!$('v-home').classList.contains('hidden')) drawClasses(); Object.keys(LISTS).forEach(function (c) { if (!classInfo(c)) delete LISTS[c]; }); fmLater(2000); }
     }
@@ -859,7 +1230,7 @@
     scDrop(); devDrop(); TOKEN = null; ME = null; LASTPW = ''; saveKey(null); CHECKING = false; cdDrop();
     CLASSES = null; LISTS = {}; CUR = { cls: '', pupil: '' };   // nothing about pupils stays on the phone
     msg('h-msg', '');   // (9 Dec 2026) a message from before (e.g. "Your new password is saved") does not stay for the next login
-    if (typeof MK !== 'undefined') { MK.list = null; MK.cur = null; MK.view = ''; MK.nav = null; MK.store = null; MK.user = ''; MK.busy = ''; clearTimeout(MK.timer); ['m-list', 'm-grid', 'h-mk'].forEach(function (id) { $(id).innerHTML = ''; }); $('m-ask').classList.add('hidden'); }
+    if (typeof MK !== 'undefined') { MK.list = null; MK.cur = null; MK.view = ''; MK.nav = null; MK.store = null; MK.user = ''; MK.did = ''; MK.busy = ''; clearTimeout(MK.timer); ['m-list', 'm-grid', 'h-mk'].forEach(function (id) { $(id).innerHTML = ''; }); $('m-ask').classList.add('hidden'); }
     ['h-classes', 'k-list', 'p-card', 'k-title', 'k-sub', 'h-found'].forEach(function (id) { $(id).innerHTML = ''; });
     SLIPS = null; $('y-list').innerHTML = '';   // Version 57
     SOON = null; ['h-soon', 's-list', 't-body'].forEach(function (id) { $(id).innerHTML = ''; }); $('h-soonbox').classList.add('hidden');   // Version 68
@@ -871,7 +1242,7 @@
     view('login');
     msg('l-msg', text || '', kind || 'info');
     fmForget();   // Version 71: nothing that was remembered is left for the next person; also the last numbers of an accountant's Home
-    TM.d = null; TM.on = null; TM.who = '';
+    TM.d = null; TM.on = null; TM.who = ''; examForget(); supForget(); $('h-sup').classList.add('hidden');
     try { Object.keys(localStorage).forEach(function (k) { if (/^gmHome1\|/.test(k)) localStorage.removeItem(k); }); } catch (e) {}
     if (again) { SCAN.code = again; $('l-scan').classList.remove('hidden'); } else $('l-scan').classList.add('hidden');
   }
@@ -1558,8 +1929,9 @@
      - someone else saved a mark meanwhile: never overwritten; the teacher sees both numbers and chooses;
      - refused (no longer their subject or class, pupil moved, term changed): "Not saved: … Tell the Administrator", and the
        Administrator gets the list. Typing keeps the login alive (stillHere, every few minutes while somebody works). */
-  var MK = { user: '', anyway: 0, sendSeq: 0, busyAt: 0, list: null, loading: false, err: '', only: false, nav: null, view: '', cur: null, seq: 0, store: null, busy: '', timer: null,
-             wait: 0, offline: false, expired: false, lastType: 0, lastPing: 0, msg: '', goMsg: '', go: null, y: 0, banner: false, noStore: false,
+  var MK = { user: '', sendSeq: 0, busyAt: 0, list: null, loading: false, err: '', only: false, nav: null, view: '', cur: null, seq: 0, store: null, busy: '', timer: null,
+             wait: 0, offline: false, expired: false, lastType: 0, lastPing: 0, msg: '', goMsg: '', y: 0, banner: false, noStore: false,
+             said: [], doneAt: {}, savedT: 0, just: {},   // Version 73: the small notes ("English Language saved"), when each page was last saved, pages saved since the list was read
              offMsg: '' };   // Version 54: why the Marks part went (typing marks switched off by the Administrator)
   var MK_PER = 20;   // pupils per save (TCH.PER_SAVE on the server)
   var MK_NF = ['attitude', 'interest', 'conduct', 'remark', 'present', 'move'];   // move (Version 60): Third Term: promoted, or repeats and why
@@ -1573,6 +1945,7 @@
     var k = mkKey(), s = null;
     try { s = k ? JSON.parse(localStorage.getItem(k) || 'null') : null; } catch (e) { s = null; }
     if (!s || s.v !== 1 || typeof s.drafts !== 'object' || !s.out || !s.refused) s = { v: 1, drafts: {}, out: [], refused: [] };
+    if (!s.fail || typeof s.fail !== 'object') s.fail = {};   // Version 73: {page: {k: 'lock' | 'off' | 'err', why, at}}: could not be saved; what was typed stays here
     MK.store = s;
     try { localStorage.setItem('gmMarks:check', '1'); localStorage.removeItem('gmMarks:check'); MK.noStore = false; } catch (e) { MK.noStore = true; }
   }
@@ -1583,6 +1956,7 @@
     var empty = !S.out.length && !S.refused.length;
     if (empty) for (var g in S.drafts) if (S.drafts.hasOwnProperty(g)) { for (var e in S.drafts[g].edits) if (S.drafts[g].edits.hasOwnProperty(e)) { empty = false; break; } if (!empty) break; }
     try { if (empty) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(S)); MK.noStore = false; } catch (x) { MK.noStore = true; }
+    mkSaySoon();
   }
   function mkGk(kind, year, term, cls, sub) { return [kind, year, term, cls, sub || ''].join('|'); }
   function mkDraft(gk, make) {
@@ -1604,25 +1978,30 @@
   /* --- the Marks list --- */
   function mkOpenList(push) {
     view('marks');
-    MK.view = 'list'; MK.cur = null; MK.go = null; MK.goMsg = '';
+    MK.view = 'list'; MK.cur = null; MK.goMsg = '';
     if (push) hist({ v: 'marks' });
     mkListDraw();
     mkLoadList();
-    if (!FM.off && !FM.wantG) { FM.wantG = true; if (!FM.busy) fmLater(600); }   // Version 71: its pages, quietly
+    if (!FM.off) { FM.wantG = true; fmUsed(true); fmMarks(); }   // Version 71: its pages, quietly (Version 73: at once, beside the list)
   }
-  function mkLoadList() {
-    var my = MK.lseq = (MK.lseq || 0) + 1;   // Version 50: its own count, so a list read in the background is kept
-    MK.loading = true; MK.err = '';
+  /** quiet (Version 73): a save was confirmed while the list is on the screen: counted again without a line that comes and goes. */
+  function mkLoadList(quiet) {
+    var my = MK.lseq = (MK.lseq || 0) + 1, t0 = Date.now();   // Version 50: its own count, so a list read in the background is kept
+    quiet = quiet === true;
+    if (!quiet) { MK.loading = true; MK.err = ''; }
     mkCall('staffMarksList', [], function (res) {
       if (my !== MK.lseq) return;
       MK.loading = false;
       if (res.expired) { mkLoggedOut(); return; }
       if (res.mustChange) { showChange(true); return; }
-      if (res.ok) { MK.list = res; MK.listAt = Date.now(); mkSendOrphans(); }
+      if (res.ok) { MK.list = res; MK.listAt = Date.now(); fmMarks(); if (MK.savedT < t0) MK.just = {}; else mkListSoon(); mkSendOrphans(); }
+      else if (quiet && !res.marksOff && !res.refused) return;
       else { MK.err = res.error || 'Something went wrong.'; if (res.refused) mkSendGone(function () { return !MK.banner; }); if (res.marksOff) { mkOff(res.error); return; } }
       if (MK.view === 'list') mkListDraw();
-    }, function () { if (my !== MK.lseq) return; MK.loading = false; MK.err = 'No connection: the list could not be loaded. It comes when the device is online again.'; if (MK.view === 'list') mkListDraw(); });
+    }, function () { if (my !== MK.lseq) return; MK.loading = false; if (quiet) return; MK.err = 'No connection: the list could not be loaded. It comes when the device is online again.'; if (MK.view === 'list') mkListDraw(); });
   }
+  /** Version 73: "done" in the list is only what the system has counted: after a save it is asked again, behind the page. */
+  function mkListSoon() { clearTimeout(MK.lt); MK.lt = setTimeout(function () { if (TOKEN && MK.view === 'list' && !$('v-marks').classList.contains('hidden')) mkLoadList(true); }, 500); }
   function mkRowKey(r) { return mkGk(r.kind, MK.list.term.year, MK.list.term.name, r.classId, r.subjectId); }
   function mkRowLabel(r) { return r.className + ' · ' + (r.kind === 'notes' ? 'Class teacher\'s part' : r.subjectName); }
   /** Version 70: the highest marks to type (a part of a subject has its share). */
@@ -1641,34 +2020,37 @@
     var rows = (L.rows || []).filter(function (r) { return !MK.only || r.missing || r.undecided || mkCountOf(mkRowKey(r)); });
     if (!L.rows.length) h += '<div class="soon">No subjects or classes for you this term. Ask the Administrator to give you your subjects (Staff page).</div>';
     else if (!rows.length) h += '<div class="soon">Nothing missing. Well done ✓</div>';
+    var FL = {}; mkFails().forEach(function (x) { FL[x.gk] = x; });
     h += rows.map(function (r, i) {
-      var pend = mkCountOf(mkRowKey(r)), st;
+      var gk = mkRowKey(r), pend = mkCountOf(gk), going = pend && !FL[gk] && mkGoing(gk), st;
       if (r.locked) st = '<span class="mk-b lock">' + esc(r.locked) + '</span>';   // Version 49 (Part 5)
       else if (r.kind === 'notes' && r.creche) st = r.missing ? '<span class="mk-b off">' + r.done + ' of ' + r.pupils + ' done</span>' : '<span class="mk-b ok">Complete ✓</span>';
       else if (!r.pupils) st = '<span class="mk-b">No pupils</span>';
       else if (!r.missing && !r.undecided) st = '<span class="mk-b ok">Complete ✓</span>';
       else st = '<span class="mk-b ' + (r.done ? 'part' : 'off') + '">' + r.done + ' of ' + r.pupils + ' done</span>' + (r.undecided ? ' <span class="mk-b part">' + r.undecided + ' absent: Administrator</span>' : '');
+      if (!pend && MK.just[gk]) st = '<span class="mk-b ok">Saved ✓</span> <span class="mk-b">counting…</span>';   // Version 73
       return '<button class="mk-row" type="button" data-mi="' + i + '"><span class="mk-rn"><b>' + esc(r.className) + '</b> · ' + esc(r.kind === 'notes' ? 'Class teacher\'s part' : r.subjectName + (r.of ? ' (' + r.of + ')' : '')) +
-        '<span class="mk-rs">' + st + (pend ? ' <span class="mk-b keep">' + mkCellWord(r.kind, pend) + ' on this device</span>' : '') + '</span></span><span class="mk-arr">›</span></button>';
+        '<span class="mk-rs">' + st + (pend ? ' <span class="mk-b ' + (FL[gk] ? 'off' : 'keep') + '">' + (going ? 'Saving ' + mkCellWord(r.kind, pend) + '…' : FL[gk] ? mkCellWord(r.kind, pend) + ' NOT saved' : mkCellWord(r.kind, pend) + ' on this device') + '</span>' : '') + '</span></span><span class="mk-arr">›</span></button>' + (FL[gk] ? mkFailCard(FL[gk]) : '');
     }).join('');
     box.innerHTML = h;
     var o = $('m-only'); if (o) o.onchange = function () { MK.only = this.checked; mkListDraw(); };
     Array.prototype.forEach.call(box.querySelectorAll('[data-mi]'), function (b) {
       b.onclick = function () {
         var shown = rows, i = +b.getAttribute('data-mi');
-        MK.nav = { items: shown.map(function (r) { return { kind: r.kind, classId: r.classId, subjectId: r.subjectId || '', label: mkRowLabel(r) }; }), i: i };
+        MK.nav = mkNavOf(shown, i);
         MK.y = window.pageYOffset || 0;
         mkOpenGrid(MK.nav.items[i], true);
       };
     });
     mkWire(box);
   }
+  function mkNavOf(rows, i) { return { items: rows.map(function (r) { return { kind: r.kind, classId: r.classId, subjectId: r.subjectId || '', label: mkRowLabel(r) }; }), i: i }; }
   function mkCountOf(gk) { var e = mkEditsOf(gk), n = 0; for (var k in e) if (e.hasOwnProperty(k)) n++; return n; }
 
   /* --- one grid: a subject of a class (kind marks), or a class teacher's part (kind notes) --- */
   function mkOpenGrid(item, push) {
     var my = ++MK.seq;
-    MK.view = 'grid'; MK.go = null; MK.goMsg = ''; MK.msg = '';
+    MK.view = 'grid'; MK.goMsg = ''; MK.msg = '';
     MK.cur = { kind: item.kind, classId: item.classId, subjectId: item.subjectId || '', label: item.label, data: null, err: '', gk: '' };
     view('mgrid');
     if (push) hist({ v: 'mgrid', k: item.kind, c: item.classId, s: item.subjectId || '' });
@@ -1686,6 +2068,7 @@
         if (res.refused) { delete FM.grid[key]; MK.cur.data = null; } MK.cur.old = false;
         mkGridDraw(); return;
       }
+      if (!cur.old && (MK.doneAt[key] || 0) > t0) { if (FM.grid[key] && (FM.gridAt[key] || 0) > t0) mkGridGot(JSON.parse(FM.grid[key])); else mkReopen(); return; }   // Version 73: a save of this page came back while it was being read: what was read may be older
       var g = res.grid || res.notes, same = kept && kept === JSON.stringify(g);
       if (cur.old && (FM.gridAt[key] || 0) > t0) { cur.old = false; mkBarDraw(); mkCheckOpen(false, true); return; }   // saved here while this was on its way: that answer is newer
       gridKeep(g, item.kind);
@@ -1709,12 +2092,13 @@
     for (var k in E) if (E.hasOwnProperty(k)) {
       var e = E[k], sid = k.split('|')[0], f = k.split('|')[1], p = mkPupil(sid);
       if (!p) continue;   // no longer in the class: the system will say so when it is sent
-      if (e.job) continue;   // on its way: its answer decides
+      if (e.job || e.on && mkJob(e.on)) continue;   // on its way: its answer decides
+      if (e.b0 !== undefined) { if (mkSame(e.b0, mkNow(p, f), c.kind)) e.before = e.b0; delete e.b0; delete e.on; }   // Version 73: typed over a mark that never arrived
       if (mkSameAsNow(e, p, f)) { delete E[k]; continue; }
       if (!e.conflict && !mkSame(e.before, mkNow(p, f), c.kind)) e.conflict = { now: mkNow(p, f) };
     }
     mkKeep();
-    if (g.lock && !MK.banner) mkSendGone(function (dr, k) { return k === c.gk; });   // Version 50: typed here before the lock: refused, on his list
+    if (g.lock && !MK.banner && !MK.store.fail[c.gk]) mkSendGone(function (dr, k) { return k === c.gk; });   // Version 50: typed here before the lock: refused, on his list
     if (soft) { mkGridRefresh(); return; }
     mkGridDraw();
   }
@@ -1825,7 +2209,7 @@
           var e = E[p.sid + '|' + f], txt = e ? e.raw : mkBoxText(p[f], p[f + 'Abs']), cls = 'mk-in' + (e && e.bad ? ' bad' : '') + (e && !e.bad ? ' chg' : '') + (e && e.conflict ? ' cx' : '') +
             ((e ? e.abs : p[f + 'Abs']) ? ' abs' : '') + (e && e.job ? ' going' : '') + (g.lock ? ' lockd' : '');
           return '<td class="num mk-cell"><input class="' + cls + '" data-msid="' + esc(p.sid) + '" data-mf="' + f + '" data-mmax="' + max + '" inputmode="decimal" enterkeyhint="next" autocomplete="off" maxlength="6" value="' + esc(txt) + '"' +
-            (e && e.job || g.lock ? ' readonly' : '') + ' aria-label="' + esc((f === 'cs' ? 'Class score, ' : 'Exam, ') + p.rest + ' ' + p.last) + '">' + (g.lock ? '' : mkAbBtn(p, f, e ? e.abs : p[f + 'Abs'], e && e.job)) + '</td>';
+            (g.lock ? ' readonly' : '') + ' aria-label="' + esc((f === 'cs' ? 'Class score, ' : 'Exam, ') + p.rest + ' ' + p.last) + '">' + (g.lock ? '' : mkAbBtn(p, f, e ? e.abs : p[f + 'Abs'], false)) + '</td>';
         };
         h += '<tr class="mk-tr"><td class="mk-pn"><b>' + esc(p.last) + '</b> ' + esc(p.rest) + '</td>' + cell('cs', mkMax(g).cs) + cell('ex', mkMax(g).ex) + '<td class="num mk-tot" data-mtot="' + esc(p.sid) + '">' + mkLiveHtml(p) + '</td></tr>' +
           '<tr class="mk-tn"><td colspan="4" data-mnote="' + esc(p.sid) + '">' + mkRowNote(p) + '</td></tr>';
@@ -1848,7 +2232,7 @@
       var now = function (f) { var e = E[p.sid + '|' + f]; return e ? e.v : (p[f] == null ? '' : p[f]); };
       var sel = function (f, items) {
         var cur = now(f), has = !cur || items.indexOf(cur) >= 0, e = E[p.sid + '|' + f];
-        return '<label class="mk-fl"><span>' + mkFieldName(f) + '</span><select class="mk-sel' + (e ? ' chg' : '') + (e && e.conflict ? ' cx' : '') + (g.lock ? ' lockd' : '') + '" data-nsid="' + esc(p.sid) + '" data-nf="' + f + '"' + (e && e.job || g.lock ? ' disabled' : '') + '>' +
+        return '<label class="mk-fl"><span>' + mkFieldName(f) + '</span><select class="mk-sel' + (e ? ' chg' : '') + (e && e.conflict ? ' cx' : '') + (g.lock ? ' lockd' : '') + '" data-nsid="' + esc(p.sid) + '" data-nf="' + f + '"' + (g.lock ? ' disabled' : '') + '>' +
           '<option value="">—</option>' + (has ? '' : '<option value="' + esc(cur) + '" selected>' + esc(cur) + ' (no longer in the list)</option>') +
           items.map(function (x) { return '<option value="' + esc(x) + '"' + (x === cur ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select></label>';
       };
@@ -1856,7 +2240,7 @@
       if (p.muLocked) rem = '<div class="mk-fl"><span>Remark</span><div class="mk-remt mk-lock">' + esc(p.remark) + '<div class="mk-dim mk-sm">The Administrator\'s remark (moves up): only the Administrator can change it.</div></div></div>';
       else {
         var cur = now('remark'), all = [].concat.apply([], g.lists.remarks.map(function (x) { return x.items; })), has = !cur || all.indexOf(cur) >= 0, e = E[p.sid + '|remark'];
-        rem = '<label class="mk-fl mk-wide"><span>Remark</span><select class="mk-sel mk-rem' + (e ? ' chg' : '') + (e && e.conflict ? ' cx' : '') + (g.lock ? ' lockd' : '') + '" data-nsid="' + esc(p.sid) + '" data-nf="remark"' + (e && e.job || g.lock ? ' disabled' : '') + '><option value="">—</option>' +
+        rem = '<label class="mk-fl mk-wide"><span>Remark</span><select class="mk-sel mk-rem' + (e ? ' chg' : '') + (e && e.conflict ? ' cx' : '') + (g.lock ? ' lockd' : '') + '" data-nsid="' + esc(p.sid) + '" data-nf="remark"' + (g.lock ? ' disabled' : '') + '><option value="">—</option>' +
           (has ? '' : '<option value="' + esc(cur) + '" selected>' + esc(cur) + ' (no longer in the list)</option>') +
           g.lists.remarks.map(function (x) { return x.items.length ? '<optgroup label="' + esc(x.label) + '">' + x.items.map(function (y) { return '<option value="' + esc(y) + '"' + (y === cur ? ' selected' : '') + '>' + esc(y) + '</option>'; }).join('') + '</optgroup>' : ''; }).join('') +
           '</select></label>' + (cur ? '<div class="mk-remt">' + esc(cur) + '</div>' : p.suggest && !g.lock ? '<button type="button" class="mbtn light mk-sug" data-nuse="' + esc(p.sid) + '">Use the suggested remark: ' + esc(p.suggest) + '</button>' : '');
@@ -1871,7 +2255,7 @@
       var card = p.card ? (p.card.complete ? '<span class="mk-b ok">Card complete ✓</span>' : '<span class="mk-b off">Card DRAFT</span>') : '';
       h += '<div class="mk-nc"><div class="mk-nh"><b>' + esc(p.last) + '</b> ' + esc(p.rest) + ' ' + card + '</div>' + (avg ? '<div class="mk-avg">' + avg + '</div>' : '') +
         '<div class="mk-nf">' + sel('attitude', g.lists.attitude) + sel('interest', g.lists.interest) + sel('conduct', g.lists.conduct) +
-        '<label class="mk-fl"><span>Days present' + (g.days !== '' && g.days != null ? ' (of ' + g.days + ')' : '') + '</span><input class="mk-in mk-days' + (bad ? ' bad' : '') + (pe ? ' chg' : '') + (pe && pe.conflict ? ' cx' : '') + (g.lock ? ' lockd' : '') + '" data-nsid="' + esc(p.sid) + '" data-nf="present" inputmode="numeric" maxlength="3" autocomplete="off" value="' + esc(pv) + '"' + (pe && pe.job || g.lock ? ' readonly' : '') + '>' +
+        '<label class="mk-fl"><span>Days present' + (g.days !== '' && g.days != null ? ' (of ' + g.days + ')' : '') + '</span><input class="mk-in mk-days' + (bad ? ' bad' : '') + (pe ? ' chg' : '') + (pe && pe.conflict ? ' cx' : '') + (g.lock ? ' lockd' : '') + '" data-nsid="' + esc(p.sid) + '" data-nf="present" inputmode="numeric" maxlength="3" autocomplete="off" value="' + esc(pv) + '"' + (g.lock ? ' readonly' : '') + '>' +
         (bad ? '<span class="mk-bad">' + esc(bad) + '</span>' : '') + '</label>' + rem + (g.ye ? '<div class="mk-fl mk-wide mk-mv" data-mvbox="' + esc(p.sid) + '">' + mkMoveHtml(p, g, E) + '</div>' : '') + '</div><div data-mnote="' + esc(p.sid) + '">' + mkRowNote(p) + '</div></div>';
     });
     if (!g.pupils.length) h += '<div class="empty">No active pupils in this class.</div>';
@@ -1881,7 +2265,7 @@
   function mkMoveOf(v) { var m = /^Repeat:\s?(.*)$/.exec(String(v || '')); return { r: !!m, w: m ? m[1] : '' }; }
   function mkMoveBad(v) { var x = mkMoveOf(v); return x.r && x.w.replace(/\s+/g, ' ').trim().length < 3; }
   function mkMoveHtml(p, g, E) {
-    var e = E[p.sid + '|move'], v = e ? e.v : p.move, x = mkMoveOf(v), dis = (e && e.job) || g.lock;
+    var e = E[p.sid + '|move'], v = e ? e.v : p.move, x = mkMoveOf(v), dis = g.lock;
     if (p.moveLock) return '<span>Next year</span><div class="mk-remt mk-lock">' + (x.r ? 'Repeats ' + esc(g.ye.from) + ' · ' + esc(x.w) : 'Promoted to ' + esc(g.ye.to)) + '<div class="mk-dim mk-sm">The Administrator has decided.</div></div>';
     return '<label><span>Next year</span><select class="mk-sel' + (e ? ' chg' : '') + (e && e.conflict ? ' cx' : '') + (g.lock ? ' lockd' : '') + '" data-mvs="' + esc(p.sid) + '"' + (dis ? ' disabled' : '') + '><option value="U"' + (x.r ? '' : ' selected') + '>Promoted to ' + esc(g.ye.to) + '</option><option value="R"' + (x.r ? ' selected' : '') + '>Repeat ' + esc(g.ye.from) + '</option></select></label>' +
       (x.r ? '<label class="mk-why"><span>Why should the pupil repeat? (needed)</span><input class="mk-in mk-mvw' + (e && e.bad ? ' bad' : e ? ' chg' : '') + '" data-mvw="' + esc(p.sid) + '" maxlength="200" autocomplete="off" placeholder="e.g. needs more time with reading" value="' + esc(x.w) + '"' + (dis ? ' readonly' : '') + '></label>' : '');
@@ -1889,9 +2273,9 @@
   function mkMoveSet(sid, v) {
     var c = MK.cur, p = mkPupil(sid); if (!c || !p) return;
     mkActive();
-    var d = mkDraft(c.gk, true), key = sid + '|move', old = d.edits[key], e = { v: v, bad: mkMoveBad(v), before: old ? old.before : mkNow(p, 'move') };
+    var d = mkDraft(c.gk, true), key = sid + '|move', old = d.edits[key], e = mkOver(old, { v: v, bad: mkMoveBad(v), before: old ? old.before : mkNow(p, 'move') }, 'notes');
     if (old && old.conflict) e.conflict = old.conflict;
-    if (!e.bad && !e.conflict && String(v) === String(mkNow(p, 'move')) && String(e.before) === String(mkNow(p, 'move'))) delete d.edits[key]; else d.edits[key] = e;
+    if (!e.on && !e.bad && !e.conflict && String(v) === String(mkNow(p, 'move')) && String(e.before) === String(mkNow(p, 'move'))) delete d.edits[key]; else d.edits[key] = e;
     if (c.saved) delete c.saved[sid];
     MK.goMsg = ''; MK.msg = '';
     mkKeep(); mkNoteRedraw(sid); mkBarDraw();
@@ -1946,15 +2330,23 @@
     }; });
     Array.prototype.forEach.call(box.querySelectorAll('[data-mab]'), function (b) { b.onclick = function () { mkAbTap(b); }; });
   }
+  /** Version 73: a box typed in again while its mark is still on its way: nothing waits. The new mark goes after the first one; until the answer comes it knows what is on its way (before) and what was there (b0). */
+  function mkOver(old, e, kind) {
+    if (old && old.job) { e.on = old.job; e.b0 = old.before; e.before = kind === 'notes' ? old.v : { v: old.abs ? '' : old.v, abs: !!old.abs }; }
+    else if (old && old.on) { e.on = old.on; e.b0 = old.b0; }
+    return e;
+  }
+  function mkJob(id) { var L = MK.store ? MK.store.out : []; for (var i = 0; i < L.length; i++) if (L[i].id === id) return L[i]; return null; }
+  function mkGoing(gk) { var L = MK.store ? MK.store.out : []; for (var i = 0; i < L.length; i++) if (L[i].gk === gk) return true; return false; }
   /** A mark box was typed in: kept on this device at once (before anything is sent). */
   function mkTyped(inp) {
     var c = MK.cur, sid = inp.getAttribute('data-msid'), f = inp.getAttribute('data-mf'), p = mkPupil(sid);
     if (!c || !p) return;
     mkActive();
     var d = mkDraft(c.gk, true), key = sid + '|' + f, old = d.edits[key], r = mkParse(inp.value, Number(inp.getAttribute('data-mmax')));
-    var e = { raw: inp.value, v: r.v, abs: !!r.abs, bad: !!r.bad, before: old ? old.before : mkNow(p, f) };
+    var e = mkOver(old, { raw: inp.value, v: r.v, abs: !!r.abs, bad: !!r.bad, before: old ? old.before : mkNow(p, f) }, 'marks');
     if (old && old.conflict) e.conflict = old.conflict;
-    if (!e.bad && !e.conflict && mkSame({ v: e.v, abs: e.abs }, mkNow(p, f), 'marks') && mkSame(e.before, mkNow(p, f), 'marks')) delete d.edits[key];   // typed back as it was
+    if (!e.on && !e.bad && !e.conflict && mkSame({ v: e.v, abs: e.abs }, mkNow(p, f), 'marks') && mkSame(e.before, mkNow(p, f), 'marks')) delete d.edits[key];   // typed back as it was
     else d.edits[key] = e;
     if (c.saved) delete c.saved[sid];
     MK.goMsg = ''; MK.msg = '';
@@ -1970,9 +2362,9 @@
     if (!c || !p) return;
     mkActive();
     var d = mkDraft(c.gk, true), key = sid + '|' + f, old = d.edits[key], v = el.tagName === 'INPUT' ? el.value.trim() : el.value;
-    var e = { v: v, bad: f === 'present' ? !!mkDaysBad(v, c.data.days) : false, before: old ? old.before : mkNow(p, f) };
+    var e = mkOver(old, { v: v, bad: f === 'present' ? !!mkDaysBad(v, c.data.days) : false, before: old ? old.before : mkNow(p, f) }, 'notes');
     if (old && old.conflict) e.conflict = old.conflict;
-    if (!e.bad && !e.conflict && String(v) === String(mkNow(p, f)) && String(e.before) === String(mkNow(p, f))) delete d.edits[key];
+    if (!e.on && !e.bad && !e.conflict && String(v) === String(mkNow(p, f)) && String(e.before) === String(mkNow(p, f))) delete d.edits[key];
     else d.edits[key] = e;
     if (c.saved) delete c.saved[sid];
     MK.goMsg = ''; MK.msg = '';
@@ -1993,8 +2385,8 @@
   function mkVisible(el) {
     var bar = $('m-bar');
     if (!bar || !el) return;
-    var r = el.getBoundingClientRect(), b = bar.getBoundingClientRect();
-    if (r.bottom > b.top - 8) window.scrollBy(0, r.bottom - b.top + 16);
+    var r = el.getBoundingClientRect(), b = bar.getBoundingClientRect(), o = bar.querySelector('.mk-over'), top = o && o.offsetHeight ? Math.min(b.top, o.getBoundingClientRect().top) : b.top;
+    if (r.bottom > top - 8) window.scrollBy(0, r.bottom - top + 16);
   }
   /** His 10 Dec 2026: an "Absent" button under each mark box (a phone's number keypad has no letter A). One tap: A; a second tap: empty
    *  again. The number keypad stays for the marks; on a computer "A" can still be typed in the box. */
@@ -2030,6 +2422,7 @@
     Array.prototype.forEach.call(root.querySelectorAll('[data-use]'), function (b) { b.onclick = function () { mkChoose(b.getAttribute('data-use'), false); }; });
     Array.prototype.forEach.call(root.querySelectorAll('[data-mpend]'), function (b) { b.onclick = function () { mkPendDo(b.getAttribute('data-mpend')); }; });
     Array.prototype.forEach.call(root.querySelectorAll('[data-mref]'), function (b) { b.onclick = function () { mkRefusedOk(+b.getAttribute('data-mref')); }; });
+    mkFailWire(root);   // Version 73
     var rt = root.querySelector('#m-retry'); if (rt) rt.onclick = mkLoadList;
   }
   function mkChoose(key, keepMine) {
@@ -2048,6 +2441,7 @@
     for (var k in E) if (E.hasOwnProperty(k)) {
       var e = E[k], sid = k.split('|')[0], f = k.split('|')[1];
       if (e.job || (!all && (e.bad || e.conflict))) continue;
+      if (e.on && mkSame(c.kind === 'notes' ? e.v : { v: e.v, abs: e.abs }, e.before, c.kind) && mkJob(e.on)) continue;   // Version 73: the same as what is on its way
       if (!by[sid]) { by[sid] = { sid: sid, keys: [], ch: c.kind === 'notes' ? [] : { sid: sid } }; order.push(sid); }
       by[sid].keys.push(k);
       if (c.kind === 'notes') by[sid].ch.push({ sid: sid, field: f, before: e.before, v: e.v });
@@ -2096,12 +2490,12 @@
     mkKeep();
     mkBarDraw();
     var fn = job.kind === 'notes' ? 'staffNotesSave' : 'staffMarksSave';
-    var body = JSON.stringify({ ticket: job.id, year: job.year, term: job.term, classId: job.classId, subjectId: job.subjectId, changes: job.changes });
-    var t0 = Date.now(), seq = ++MK.sendSeq;
+    var body = JSON.stringify({ ticket: job.id, year: job.year, term: job.term, classId: job.classId, subjectId: job.subjectId, changes: job.changes, again: job.again ? 1 : undefined });
+    var t0 = Date.now(), seq = ++MK.sendSeq, who = MK.user;
     MK.busyAt = t0;
     // an answer that comes very late (after the watchdog sent it again) is still read: the same ticket is never saved twice
-    mkCall(fn, [body], function (res) { if (MK.sendSeq === seq) MK.busy = ''; MK.lastTrip = Date.now() - t0; mkAnswer(job, res || {}); },
-                       function () { if (MK.sendSeq !== seq) return; MK.busy = ''; mkNoNet(job); });
+    mkCall(fn, [body], function (res) { if (MK.sendSeq === seq) MK.busy = ''; MK.lastTrip = Date.now() - t0; mkAnswer(job, res || {}, who); },
+                       function () { if (MK.sendSeq !== seq || !MK.store) return; MK.busy = ''; mkNoNet(job); });
   }
   function mkTimer() {
     clearTimeout(MK.timer);
@@ -2118,50 +2512,57 @@
     mkDrawAll();
   }
   /** The system's answer to one save. */
-  function mkAnswer(job, res) {
-    var out = MK.store.out, d = mkDraft(job.gk, true), E = d.edits;
+  function mkAnswer(job, res, who) {
+    if (!MK.store || MK.store.out.indexOf(job) < 0) { mkLate(job, res, who); return; }   // Version 73: logged out (or in again) meanwhile
+    var out = MK.store.out, d = mkDraft(job.gk, true), E = d.edits, here = MK.view === 'grid' && !!MK.cur && MK.cur.gk === job.gk && !$('v-mgrid').classList.contains('hidden');
     if (res.expired) { MK.expired = true; mkKeep(); mkLoggedOut(); return; }
     if (res.mustChange) { MK.expired = true; showChange(true); return; }
     if (res.retry) { MK.wait = Date.now() + 2500 + Math.floor(Math.random() * 2500); mkTimer(); return; }   // busy saving someone else's: in a moment
     MK.offline = false;
-    var at = out.indexOf(job);
-    if (at < 0) return;   // an answer from before a new login: that list was already given back to the teacher
-    out.splice(at, 1);
+    out.splice(out.indexOf(job), 1);
     var mine = function (k) { return E[k] && E[k].job === job.id; };
+    var over = function (k, came) { var e = E[k]; if (!e || e.on !== job.id) return false; if (!came) e.before = e.b0; delete e.on; delete e.b0; return true; };   // Version 73: typed over while it was on its way: that mark stays, and goes next
     if (!res.ok) {   // not saved: a mark the system refuses (e.g. out of 100) or a try that stopped half-way. Typed marks come back to fix.
-      job.keys.forEach(function (k) { if (mine(k)) delete E[k].job; });
-      MK.msg = 'Not saved (' + job.label + '): ' + (res.error || 'something went wrong') + (res.stopped ? '' : ' Please fix it, then press Save again.');
-      if (res.stopped && MK.cur && MK.cur.gk === job.gk) mkReopen();
+      job.keys.forEach(function (k) { if (mine(k)) delete E[k].job; else over(k, false); });
+      if (here) MK.msg = 'Not saved (' + job.label + '): ' + (res.error || 'something went wrong') + (res.stopped ? '' : ' Please fix it, then press Save again.');
+      else MK.store.fail[job.gk] = { k: 'err', why: res.error || 'Something went wrong.', at: Date.now() };   // Version 73: the teacher is on another page: the note stays with this class and subject
+      if (res.stopped && here) mkReopen();
       mkKeep(); mkDrawAll(); mkPump(false); return;
     }
     var saved = {}, cx = {}, ref = {};
     (res.saved || []).forEach(function (s) { saved[s] = true; });
     (res.cx || []).forEach(function (x) { cx[x.sid + '|' + x.f] = x; });
     (res.refused || []).forEach(function (s) { ref[s] = true; });
-    var nRef = 0;
+    var nRef = 0, shut = !!res.marksOff || / is locked$/.test(res.refusedAll || ''), clash = 0, redo = false;   // shut (Version 73): closed by the Administrator: what was typed stays on this device, with "Try again"
+    if (shut) { job.keys.forEach(function (k) { if (mine(k)) delete E[k].job; else over(k, false); }); MK.store.fail[job.gk] = { k: res.marksOff ? 'off' : 'lock', why: res.refusedAll, at: Date.now() }; }
+    else delete MK.store.fail[job.gk];
     job.keys.forEach(function (k) {
-      if (!mine(k)) return;
+      if (shut) return;
+      if (!mine(k)) { if (E[k] && E[k].on === job.id) { over(k, !cx[k] && !ref[k.split('|')[0]]); if (ref[k.split('|')[0]]) { delete E[k]; nRef++; } else if (cx[k] && !cx[k].locked) { E[k].conflict = { now: cx[k].now }; clash++; } } return; }
       var sid = k.split('|')[0], x = cx[k];
       if (ref[sid]) { delete E[k]; nRef++; return; }
       if (x) {
         if (x.locked && k.split('|')[1] === 'move') { delete E[k]; MK.msg = 'Not saved: the Administrator has decided already who is promoted and who repeats.'; return; }   // Version 60
         if (x.locked) { delete E[k]; MK.msg = 'Not saved: the remark is the Administrator\'s (moves up): only the Administrator can change it.'; return; }
-        delete E[k].job; E[k].conflict = { now: x.now };
+        delete E[k].job;
+        if (E[k].b0 !== undefined && mkSame(E[k].b0, x.now, job.kind)) { E[k].before = E[k].b0; delete E[k].b0; delete E[k].on; redo = true; return; }   // Version 73: the mark before it had not arrived: nobody else changed anything
+        E[k].conflict = { now: x.now }; clash++;
         return;
       }
       delete E[k];   // saved, or the system already had it
     });
     var lockedNow = / is locked$/.test(res.refusedAll || '');   // Version 50
-    if (res.refusedAll || nRef) {
+    if (!shut && (res.refusedAll || nRef)) {
       var who = {}; job.changes.forEach(function (c) { if (ref[c.sid]) who[c.sid] = true; });
       MK.store.refused.push({ label: job.label, why: res.refusedAll || '', text: res.message || '', n: Object.keys(who).length, at: Date.now() });
     }
+    var gk1 = gridKey(job.kind, job.classId, job.subjectId); MK.doneAt[gk1] = MK.savedT = Date.now();   // Version 73
     if (res.grid || res.notes) gridKeep(res.grid || res.notes, res.notes ? 'notes' : 'marks'); else if (!FM.off) { var gk0 = gridKey(job.kind, job.classId, job.subjectId); delete FM.grid[gk0]; FM.gridAt[gk0] = Date.now(); }   // Version 71
     if (MK.cur && MK.cur.gk === job.gk) {
       if (!MK.cur.saved) MK.cur.saved = {};
       for (var s in saved) if (saved.hasOwnProperty(s)) MK.cur.saved[s] = true;
       var fresh = res.grid || res.notes;
-      if (fresh) { MK.cur.data = fresh; }
+      if (fresh) { MK.cur.data = fresh; for (var k9 in E) if (E.hasOwnProperty(k9) && !E[k9].job && !E[k9].on && !E[k9].conflict) { var p9 = mkPupil(k9.split('|')[0]); if (p9 && mkSameAsNow(E[k9], p9, k9.split('|')[1])) delete E[k9]; } }
       else if (res.repeat) mkReopen();   // the same save came back (its answer was lost): read the grid again
     }
     // Version 52 (his 12 Dec 2026): refused because the class is locked: the open page locks at once (grey boxes, the purple line, no
@@ -2171,13 +2572,105 @@
       MK.cur.data.lock = res.lock && res.lock.text ? res.lock : { text: 'Locked' };
       lockAt = true;
     }
+    if (redo) { mkSealDraft(job.gk); if (MK.view === 'grid') mkGridRefresh(); }
+    if (!shut && !clash && !nRef && !mkGoing(job.gk) && !mkCountOf(job.gk)) { MK.just[job.gk] = true; if (!here) mkSaid(mkName(job.gk, job.label) + ' saved', job.gk); }   // Version 73: every mark of this page is in the system
     mkKeep();
-    if (res.marksOff) { mkOff('Not saved: ' + res.refusedAll + '. What was typed is on the Administrator\'s list of refused saves.'); mkPump(false); return; }   // Version 54
-    if (MK.go && MK.cur && MK.cur.gk === job.gk) { if (!mkGoAfter()) { if (lockAt) mkLockDraw(); else mkDrawAll(); } }
-    else if (lockAt) mkLockDraw();
+    if (res.marksOff) { mkOff('Not saved: ' + res.refusedAll + '. What was typed is kept on this device.'); mkPump(false); return; }   // Version 54
+    if (lockAt) mkLockDraw();
     else mkDrawAll();
+    if (MK.view === 'list') mkListSoon();   // Version 73: the list counts again
     mkPump(false);
-    if (lockedNow) { mkCheckOpen(false); if (MK.view !== 'list') mkLoadList(); }   // Version 50: the lock shows now, without F5
+    if (lockedNow) { mkCheckOpen(false); if (MK.view !== 'list') mkLoadList(true); }   // Version 50: the lock shows now, without F5
+  }
+  /** Version 73: an answer that came after the log-out (or after a new login): what the system has now is no longer kept as "not saved" on this device. */
+  function mkLate(job, res, who) {
+    if (!who || !res || !res.ok || res.refusedAll) return;
+    var live = !!MK.store && MK.user === who, k = 'gmMarks:' + who, S = live ? MK.store : null, bad = {}, vals = {}, n = 0;
+    try { if (!S) S = JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return; }
+    var E = S && S.drafts && S.drafts[job.gk] ? S.drafts[job.gk].edits : null; if (!E) return;
+    (res.cx || []).forEach(function (x) { bad[x.sid + '|' + x.f] = true; }); (res.refused || []).forEach(function (s) { bad[s] = true; });
+    job.changes.forEach(function (c) { if (job.kind === 'notes') vals[c.sid + '|' + c.field] = c.v; else ['cs', 'ex'].forEach(function (f) { if (c[f]) vals[c.sid + '|' + f] = c[f]; }); });
+    for (var x in vals) if (vals.hasOwnProperty(x) && E[x] && !E[x].bad && !bad[x] && !bad[x.split('|')[0]] && mkSame(job.kind === 'notes' ? E[x].v : { v: E[x].v, abs: E[x].abs }, vals[x], job.kind)) { delete E[x]; n++; }
+    if (!n) return;
+    if (live) { if (!mkPending().n) MK.banner = false; mkKeep(); mkHomeBox(); if (MK.view === 'list') mkListDraw(); return; }
+    try { var any = S.out.length = 0; for (var g in S.drafts) for (var y in S.drafts[g].edits) { delete S.drafts[g].edits[y].job; any++; } if (any || (S.refused || []).length) localStorage.setItem(k, JSON.stringify(S)); else localStorage.removeItem(k); } catch (e2) {}
+  }
+
+  /* --- Version 73 (his 27 Dec 2026, Part A): the next page opens at once, the saving goes on behind it; small notes say how it goes --- */
+  /** "Basic 4 · English Language" → "English Language (Basic 4)" */
+  function mkName(gk, label) { var d = MK.store && MK.store.drafts[gk], t = String(label || (d && d.label) || ''), i = t.indexOf(' · '); return i < 0 ? t : t.slice(i + 3) + ' (' + t.slice(0, i) + ')'; }
+  /** What could not be saved, page by page: {gk, k: 'net' no internet | 'lock' | 'off' | 'err' | 'cx' someone else changed a mark, n, why}. */
+  function mkFails() {
+    var S = MK.store, L = [], gk, k, n, c, F; if (!S || MK.banner) return L;
+    for (gk in S.drafts) if (S.drafts.hasOwnProperty(gk)) {
+      n = mkCountOf(gk); F = S.fail[gk]; if (!n) { if (F) delete S.fail[gk]; continue; }
+      if (mkGoing(gk)) { if (MK.offline) L.push({ gk: gk, k: 'net', n: n }); continue; }
+      if (F) { L.push({ gk: gk, k: F.k, n: n, why: F.why }); continue; }
+      c = 0; for (k in S.drafts[gk].edits) if (S.drafts[gk].edits[k].conflict) c++;
+      if (c) L.push({ gk: gk, k: 'cx', n: c });
+    }
+    return L;
+  }
+  function mkFailCard(x) {
+    var d = MK.store.drafts[x.gk], w = mkCellWord(d.kind, x.n), can = mkTeacher(), t = x.k === 'net' ? 'No internet. ' + w + ' kept on this device; it is tried again by itself.'
+      : x.k === 'cx' ? 'Someone else changed ' + w + ' here meanwhile. Yours ' + (x.n === 1 ? 'is' : 'are') + ' kept on this device: open the page and choose which one stays.'
+      : x.k === 'err' ? String(x.why || '').replace(/\.?$/, '. ') + w + ' kept on this device.'
+      : String(x.why || '').replace(/\.?$/, '. ') + w + ' kept on this device. The Administrator sees ' + (x.n === 1 ? 'it' : 'them') + ' too (list of refused saves).';
+    return '<div class="mk-fail" role="alert"><b>' + (x.k === 'net' ? 'Not saved yet: ' : 'Not saved: ') + esc(mkName(x.gk)) + '.</b> ' + esc(t) + '<div class="mk-pb">' + (can ? '<button class="mbtn" type="button" data-fopen="' + esc(x.gk) + '">Open</button>' : '') +
+      '<button class="mbtn light" type="button" data-ftry="' + esc(x.gk) + '">Try again</button>' + (x.k === 'net' ? '' : '<button class="linkbtn" type="button" data-fdrop="' + esc(x.gk) + '">Throw away</button>') + '</div></div>';
+  }
+  function mkSaid(t, gk) { MK.said = MK.said.filter(function (x) { return x.t !== t; }); MK.said.push({ t: t, gk: gk, till: Date.now() + 4500 }); if (MK.said.length > 6) MK.said.shift(); mkSaySoon(); setTimeout(mkSaySoon, 4600); }
+  function mkSaySoon() { if (!MK.sayT) MK.sayT = setTimeout(function () { MK.sayT = 0; mkSayDraw(); }, 30); }
+  function mkSayHtml() {
+    if (!TOKEN || !MK.store) return '';
+    var now = Date.now(), h = '', L = [], open = MK.view === 'grid' && MK.cur ? MK.cur.gk : '', list = !$('v-marks').classList.contains('hidden'), home = !$('v-home').classList.contains('hidden'), F;
+    MK.said = MK.said.filter(function (x) { return x.till > now && !(x.gk && mkCountOf(x.gk)); });   // newer marks of the same page are not saved yet: "saved" goes
+    MK.said.slice(-2).forEach(function (x) { h += '<div class="mk-n ok"><span>✓ ' + esc(x.t) + '</span></div>'; });
+    if (!MK.offline) MK.store.out.forEach(function (j) { if (j.gk !== open && L.indexOf(j.gk) < 0) L.push(j.gk); });
+    if (L.length) h += '<div class="mk-n"><i></i><span>Saving ' + esc(mkName(L[0])) + '…' + (L.length > 1 ? ' and ' + (L.length - 1) + ' more' : '') + '</span></div>';
+    var reg = $('v-att').classList.contains('hidden') ? '' : AT.cls;   // attendance of a class that is not open
+    if (AT.store && !home) { AT.store.out.forEach(function (it) { if (it.cid !== reg && !it.code && (AT.busy || AT.again) && it === AT.store.out[0]) { var k = (CLASSES || []).filter(function (x) { return x.id === it.cid; })[0]; h += '<div class="mk-n"><i></i><span>Saving attendance' + (k ? ' ' + esc(k.name) : '') + '…</span></div>'; } });
+      atBad().forEach(function (k) { if (AT.store.bad[k].cid !== reg) h += '<div class="mk-n no"><span>Attendance ' + esc(AT.store.bad[k].name) + ' NOT saved</span><button type="button" data-abopen="' + esc(k) + '">Open</button><button type="button" data-abtry="' + esc(k) + '">Try again</button></div>'; }); }
+    F = list || home ? [] : mkFails().filter(function (x) { return x.gk !== open; });   // the list and Home have the whole note
+    if (F.length) h += '<div class="mk-n no"><span>' + esc(mkName(F[0].gk)) + (F.length > 1 ? ' and ' + (F.length - 1) + ' more' : '') + (F[0].k === 'net' ? ' not saved yet: no internet' : ' NOT saved') + '</span>' + (F.length > 1 ? '<button type="button" data-flist="1">Open</button>' : '<button type="button" data-fopen="' + esc(F[0].gk) + '">Open</button>') + '<button type="button" data-ftry="' + (F.length > 1 ? '*' : esc(F[0].gk)) + '">Try again</button></div>';
+    return h;
+  }
+  /** On a page of marks the notes stand on the bar at the bottom; on every other page at the bottom of the screen. Nothing on the page moves. */
+  function mkSayDraw() {
+    var b = $('mk-say'), o = document.querySelector('#m-bar .mk-over'), h = mkSayHtml(), on = MK.view === 'grid' && !$('v-mgrid').classList.contains('hidden') && !!o;
+    if (o && o.getAttribute('data-h') !== (on ? h : '')) { o.innerHTML = on ? h : ''; o.setAttribute('data-h', on ? h : ''); mkFailWire(o); }
+    if (b.getAttribute('data-h') !== (on ? '' : h)) { b.innerHTML = on ? '' : h; b.setAttribute('data-h', on ? '' : h); mkFailWire(b); }
+    b.classList.toggle('hidden', on || !h);
+  }
+  function mkFailWire(root) {
+    atBadWire(root);
+    [].forEach.call(root.querySelectorAll('[data-fopen]'), function (b) { b.onclick = function () { mkFOpen(b.getAttribute('data-fopen')); }; });
+    [].forEach.call(root.querySelectorAll('[data-ftry]'), function (b) { b.onclick = function () { var g = b.getAttribute('data-ftry'); if (g === '*') mkFails().forEach(function (x) { mkFTry(x.gk); }); else mkFTry(g); }; });
+    [].forEach.call(root.querySelectorAll('[data-fdrop]'), function (b) { b.onclick = function () { var g = b.getAttribute('data-fdrop'), n = mkCountOf(g); mkAsk('Throw away ' + mkPlural(n, 'mark') + '?', mkName(g) + ': typed on this device and not saved. They will NOT be saved.', 'Throw away', 'Keep them', function () { if (MK.store && MK.store.drafts[g] && !mkGoing(g)) { MK.store.drafts[g].edits = {}; delete MK.store.fail[g]; mkKeep(); mkDrawAll(); } }, true); }; });
+    [].forEach.call(root.querySelectorAll('[data-flist]'), function (b) { b.onclick = function () { if (mkLeave()) mkOpenList(true); }; });
+  }
+  function mkFOpen(gk) {
+    var d = MK.store && MK.store.drafts[gk]; if (!d || !mkLeave()) return;
+    var rows = MK.list && MK.list.term ? MK.list.rows || [] : [], i = -1; rows.forEach(function (r, j) { if (mkRowKey(r) === gk) i = j; });
+    MK.nav = i < 0 ? null : mkNavOf(rows, i); if (i >= 0) MK.y = MK.y || 0;
+    mkOpenGrid(i < 0 ? { kind: d.kind, classId: d.classId, subjectId: d.subjectId, label: d.label || d.classId } : MK.nav.items[i], true); window.scrollTo(0, 0);
+  }
+  function mkFTry(gk) {
+    var d = MK.store && MK.store.drafts[gk], k; if (!d) return;
+    if (!mkGoing(gk)) {
+      delete MK.store.fail[gk]; for (k in d.edits) if (d.edits.hasOwnProperty(k)) delete d.edits[k].conflict;
+      var n = MK.store.out.length; mkSealDraft(gk); MK.store.out.slice(n).forEach(function (j) { j.again = true; });
+      if (MK.store.out.length === n && mkCountOf(gk)) MK.store.fail[gk] = { k: 'err', why: 'A mark here must be corrected first: open the page', at: Date.now() };
+    }
+    mkKeep(); MK.offline = false; mkPump(true); mkDrawAll();
+  }
+  /** Leaving the open page of marks: a wrong box or a choice to make keeps the teacher here; everything else goes on its way behind the next page. → may he go? */
+  function mkLeave() {
+    var c = MK.cur; if (!c || !c.data || MK.view !== 'grid') return true;
+    var bad = mkBadCount(c), cx = mkCxCount(c);
+    if (bad || cx) { MK.goMsg = 'Not moved on: ' + (bad ? mkPlural(bad, 'box', 'boxes') + ' to fix first (red), or press Undo.' : mkPlural(cx, 'choice') + ' to make first (someone else saved meanwhile).'); mkBarDraw(); return false; }
+    if (!c.data.lock && mkQueueCur()) mkPump(true);
+    return true;
   }
   /** Version 50 (his 11 Dec 2026): notices a Publish (lock) or a Reopen without F5. The list on the screen is read again; an open page
    *  is read again quietly and drawn again only when its lock changed (what was typed on this device stays on top, as always).
@@ -2190,10 +2683,11 @@
     if (MK.view === 'list' && !$('v-marks').classList.contains('hidden')) { mkLoadList(); if (MK.list) mkListDraw(); return; }
     var c = MK.cur;
     if (MK.view !== 'grid' || !c || !c.data || $('v-mgrid').classList.contains('hidden')) return;
-    var my = MK.ckSeq = (MK.ckSeq || 0) + 1;
+    var my = MK.ckSeq = (MK.ckSeq || 0) + 1, t0 = Date.now(), key = gridKey(c.kind, c.classId, c.subjectId);
     var done = function (res) {
       if (my === MK.ckSeq && res && res.marksOff) { mkOff(res.error); return; }   // Version 54: switched off meanwhile
       if (my !== MK.ckSeq || MK.cur !== c || MK.view !== 'grid' || !res || !res.ok) return;
+      if ((MK.doneAt[key] || 0) > t0) { mkCheckOpen(false, all); return; }   // Version 73: a save came back meanwhile: asked again
       var g = res.grid || res.notes, was = c.data && c.data.lock ? c.data.lock.text : '', got = g && g.lock ? g.lock.text : '';
       if (g && all) { gridKeep(g, c.kind); if (was === got) { mkGridGot(g, true); return; } }
       if (!g || was === got) return;   // the same: the page stays as it is (the box being typed in keeps its place)
@@ -2209,7 +2703,7 @@
   function mkLockDraw() {
     var c = MK.cur;
     if (!c || !c.data) { mkDrawAll(); return; }
-    if (!MK.banner) mkSendGone(function (dr, k) { return k === c.gk; });
+    if (!MK.banner && !MK.store.fail[c.gk]) mkSendGone(function (dr, k) { return k === c.gk; });
     mkGridDraw(); mkHomeBox();
   }
   function mkDrawAll() { if (MK.view === 'grid') mkGridRefresh(); else if (MK.view === 'list') mkListDraw(); mkHomeBox(); }
@@ -2225,7 +2719,7 @@
       var sid = inp.getAttribute('data-msid'), f = inp.getAttribute('data-mf'), p = mkPupil(sid), e = E[sid + '|' + f];
       if (!p) return;
       if (inp !== act) inp.value = e ? e.raw : mkBoxText(p[f], p[f + 'Abs']);
-      inp.readOnly = !!(e && e.job) || !!c.data.lock;   // Version 49: a locked page stays read only
+      inp.readOnly = !!c.data.lock;   // Version 49: a locked page stays read only (Version 73: a mark on its way can be typed over)
       inp.className = 'mk-in' + (e && e.bad ? ' bad' : '') + (e && !e.bad ? ' chg' : '') + (e && e.conflict ? ' cx' : '') + ((e ? e.abs : p[f + 'Abs']) ? ' abs' : '') + (e && e.job ? ' going' : '') + (c.data.lock ? ' lockd' : '');
       mkAbSync(inp);
     });
@@ -2234,8 +2728,8 @@
       if (!p) return;
       var v = e ? e.v : (p[f] == null ? '' : p[f]);
       if (el !== act && String(el.value) !== String(v)) el.value = v;
-      if (el.tagName === 'INPUT') { el.readOnly = !!(e && e.job) || !!c.data.lock; el.className = 'mk-in mk-days' + (mkDaysBad(v, c.data.days) ? ' bad' : '') + (e ? ' chg' : '') + (e && e.conflict ? ' cx' : '') + (c.data.lock ? ' lockd' : ''); }
-      else { el.disabled = !!(e && e.job) || !!c.data.lock; el.className = 'mk-sel' + (f === 'remark' ? ' mk-rem' : '') + (e ? ' chg' : '') + (e && e.conflict ? ' cx' : '') + (c.data.lock ? ' lockd' : ''); }
+      if (el.tagName === 'INPUT') { el.readOnly = !!c.data.lock; el.className = 'mk-in mk-days' + (mkDaysBad(v, c.data.days) ? ' bad' : '') + (e ? ' chg' : '') + (e && e.conflict ? ' cx' : '') + (c.data.lock ? ' lockd' : ''); }
+      else { el.disabled = !!c.data.lock; el.className = 'mk-sel' + (f === 'remark' ? ' mk-rem' : '') + (e ? ' chg' : '') + (e && e.conflict ? ' cx' : '') + (c.data.lock ? ' lockd' : ''); }
     });
     [].forEach.call(box.querySelectorAll('[data-mvbox]'), function (b) { if (!b.contains(act)) mkMoveDraw(b.getAttribute('data-mvbox')); else { var i = act; i.className = i.className.replace(/ (chg|bad|cx)\b/g, ''); } });   // Version 60
     [].forEach.call(box.querySelectorAll('[data-mtot]'), function (td) { var p = mkPupil(td.getAttribute('data-mtot')); if (p) td.innerHTML = mkLiveHtml(p); });
@@ -2248,35 +2742,30 @@
   function mkTopHtml() { var c = MK.cur; return mkPendingBox('grid') + (c && c.err ? '<div class="msg err">' + esc(c.err) + '</div>' : ''); }
 
   /* --- the bar at the bottom of a grid: what is not saved, Undo and Save --- */
+  function mkK(c) { return [c.kind, c.classId, c.subjectId || ''].join('|'); }
   function mkBarDraw() {
     var bar = $('m-bar'), c = MK.cur;
     if (!bar || !c) return;
     var ch = c.data ? mkChanges(c).length : 0, bad = mkBadCount(c), cx = mkCxCount(c), sent = mkSentCount(c), waitS = Math.ceil(Math.max(MK.wait - Date.now(), 0) / 1000), txt, cls = '';
-    var allOut = MK.store ? MK.store.out.length : 0;
+    var F = c.gk && MK.store ? MK.store.fail[c.gk] : null;   // Version 73
     if (MK.expired) { txt = 'Logged out: what you typed is kept on this device. Log in again to save it.'; cls = ' stop'; }
     else if (sent && MK.offline) { txt = 'No connection: ' + mkCellWord(c.kind, sent) + ' kept on this device, not saved yet. Trying again' + (waitS ? ' in ' + waitS + ' s' : '') + '…'; cls = ' wait'; }
     else if (sent) { txt = 'Saving… ' + mkCellWord(c.kind, sent); cls = ' going'; }
     else if (MK.goMsg) { txt = MK.goMsg; cls = ' stop'; }
     else if (MK.msg) { txt = MK.msg; cls = ' stop'; }
+    else if (F && ch && !MK.banner) { txt = 'Not saved: ' + String(F.why || '').replace(/\.$/, '') + '. ' + mkCellWord(c.kind, mkCountOf(c.gk)) + ' kept on this device.'; cls = ' stop'; }   // Version 73
     else if (c.data && c.data.lock && !ch && !bad) { txt = c.data.lock.text + ': nothing can be changed'; cls = ' lockd'; }   // Version 49
     else if (bad) { txt = mkPlural(bad, 'box', 'boxes') + ' to fix (red)'; cls = ' on'; }
     else if (cx) { txt = mkPlural(cx, 'choice') + ' to make: someone else saved meanwhile (see the pupil)'; cls = ' on'; }
     else if (ch) { txt = mkPlural(ch, 'pupil') + ' changed, not saved yet (kept on this device)'; cls = ' on'; }
-    else if (allOut) { txt = 'Saving other pages… (' + allOut + ' left)'; cls = ' going'; }
-    else txt = c.data ? (c.old ? 'As last seen · checking for changes…' : 'All saved ✓') : '';
+    else txt = c.data ? (c.old ? 'As last seen · checking for changes…' : MK.did === mkK(c) ? 'All saved ✓' : '') : '';   // Version 75: only after something was typed here; the subject before it says for itself when it is saved
+    if (ch || bad || cx || sent) MK.did = mkK(c);
     bar.className = 'mk-bar' + cls;
-    var anyway = MK.anyway && MK.goMsg && MK.nav ? MK.nav.items[MK.nav.i + MK.anyway] : null;
-    bar.innerHTML = '<div class="mk-bt" role="status">' + esc(txt) + (sent && MK.offline ? ' <button class="linkbtn" id="m-now" type="button">Try now</button>' : '') +
-      (MK.anyway && MK.goMsg && MK.nav ? ' <button class="linkbtn" id="m-anyway" type="button">' + esc(anyway ? 'Go on to ' + anyway.label + ' anyway' : 'Back to the list anyway') + '</button>' : '') + '</div>' +
+    bar.innerHTML = '<div class="mk-over"></div><div class="mk-bt" role="status">' + esc(txt) + (sent && MK.offline ? ' <button class="linkbtn" id="m-now" type="button">Try now</button>' : '') + '</div>' +
       '<div class="mk-ba"><button class="mbtn light" id="m-undo" type="button"' + (ch || bad ? '' : ' disabled') + '>Undo</button>' +
-      '<button class="mbtn" id="m-save" type="button"' + (ch && !bad ? '' : ' disabled') + '>' + (c.kind === 'notes' ? 'Save' : 'Save marks') + '</button></div>';
-    var sv = $('m-save'); if (sv) sv.onclick = function () { mkSave(); };
-    var aw = $('m-anyway'); if (aw) aw.onclick = function () {   // no connection: on to the next page; what is typed stays on this device
-      var N = MK.nav, d = MK.anyway, t = N ? N.items[N.i + d] : null;
-      MK.anyway = 0; MK.goMsg = '';
-      if (!t) { mkBackToList(); return; }
-      N.i += d; mkOpenGrid(t, true); window.scrollTo(0, 0);
-    };
+      '<button class="mbtn" id="m-save" type="button"' + (ch && !bad ? '' : ' disabled') + '>' + (F && ch ? 'Try again' : c.kind === 'notes' ? 'Save' : 'Save marks') + '</button></div>';
+    var sv = $('m-save'); if (sv) sv.onclick = function () { if (F && ch) mkFTry(c.gk); else mkSave(); };
+    mkSayDraw();   // Version 73
     var nw = $('m-now'); if (nw) nw.onclick = function () { mkPump(true); };
     var un = $('m-undo'); if (un) un.onclick = function () {
       mkAsk('Undo your changes?', 'Everything not saved on this page goes back to what is saved. (Marks on their way stay.)', 'Undo', 'Keep them', function () {
@@ -2286,15 +2775,14 @@
     };
   }
 
-  /* --- Previous / Next (as on his pages): save first; move on only when everything is saved --- */
+  /* --- Previous / Next: Version 73 (his 27 Dec 2026): on at once, the saving goes on behind the next page --- */
   function mkNavHtml() {
     var N = MK.nav;
     if (!N || !N.items.length || MK.view !== 'grid') return '<div class="mk-nav"><button class="mbtn light mk-nb" id="m-back2" type="button">‹ Back to list</button></div>';
-    var prev = N.items[N.i - 1], next = N.items[N.i + 1], go = MK.go, dis = go ? ' disabled' : '';
-    var lab = function (t, dir) { return go && go.dir === dir ? 'Saving… then ' + t : t; };
-    return '<div class="mk-nav">' + (prev ? '<button class="mbtn light mk-nb" id="m-prev" type="button"' + dis + '><span class="mk-na">←</span><span class="mk-nl">' + esc(lab(prev.label, -1)) + '</span></button>' : '<span></span>') +
+    var prev = N.items[N.i - 1], next = N.items[N.i + 1];
+    return '<div class="mk-nav">' + (prev ? '<button class="mbtn light mk-nb" id="m-prev" type="button"><span class="mk-na">←</span><span class="mk-nl">' + esc(prev.label) + '</span></button>' : '<span></span>') +
       '<span class="mk-np">' + (N.i + 1) + ' of ' + N.items.length + '</span>' +
-      '<button class="mbtn mk-nb mk-next" id="m-next" type="button"' + dis + '><span class="mk-nl">' + esc(lab(next ? next.label : 'Back to list', 1)) + '</span>' + (next ? '<span class="mk-na">→</span>' : '') + '</button></div>';
+      '<button class="mbtn mk-nb mk-next" id="m-next" type="button"><span class="mk-nl">' + esc(next ? next.label : 'Back to list') + '</span>' + (next ? '<span class="mk-na">→</span>' : '') + '</button></div>';
   }
   function mkNavWire() {
     var p = $('m-prev'), q = $('m-next'), b = $('m-back2');
@@ -2302,42 +2790,17 @@
     if (q) q.onclick = function () { mkGo(1); };
     if (b) b.onclick = function () { mkBackToList(); };
   }
-  function mkGo(dir) {
-    var c = MK.cur;
-    if (!MK.nav || MK.go || !c) return;
-    MK.goMsg = ''; MK.anyway = 0;
-    var bad = mkBadCount(c), cx = mkCxCount(c);
-    if (bad) { MK.goMsg = 'Not moved on: ' + mkPlural(bad, 'box', 'boxes') + ' to fix first (red), or press Undo.'; mkBarDraw(); return; }
-    if (cx) { MK.goMsg = 'Not moved on: ' + mkPlural(cx, 'choice') + ' to make first (someone else saved meanwhile).'; mkBarDraw(); return; }
-    MK.go = { dir: dir };
-    if (mkChanges(c).length) mkSave();
-    if (!mkGoAfter()) mkGridDraw();
-  }
-  /** On only when nothing of this page is waiting; no connection: stop and say so (it is kept and sent by itself). */
-  function mkGoAfter() {
-    var c = MK.cur, g = MK.go;
-    if (!g || !c) return false;
-    if (mkSentCount(c)) {
-      if (MK.offline) { MK.go = null; MK.goMsg = 'Not moved on: no connection yet. What you typed is kept on this device and is sent by itself.'; MK.anyway = g.dir; return false; }
-      return false;   // still on its way: on when it is saved
-    }
-    if (mkBadCount(c) || mkCxCount(c) || mkChanges(c).length || MK.msg) { MK.go = null; MK.goMsg = 'Not moved on: some changes were not saved (see above).'; return false; }
-    MK.go = null; MK.goMsg = '';
-    var N = MK.nav, t = N.items[N.i + g.dir];
-    if (!t) { mkBackToList(); return true; }
-    N.i += g.dir;
+  function mkGo(dir) {   // Version 73: the next page opens at once; what was typed is saved behind it
+    if (!MK.nav || !MK.cur || !mkLeave()) return;
+    var N = MK.nav, t = N.items[N.i + dir];
+    if (!t) { mkBackToList(); return; }
+    N.i += dir;
     mkOpenGrid(t, true);
     window.scrollTo(0, 0);
-    return true;
   }
   function mkBackToList() {
-    var c = MK.cur;
-    if (c && c.data && MK.view === 'grid') {   // his 10 Dec 2026: leaving a page saves first, as Next does (nothing typed stays behind unseen)
-      var bad = mkBadCount(c), cx = mkCxCount(c);
-      if (bad || cx) { MK.goMsg = 'Not moved on: ' + (bad ? mkPlural(bad, 'box', 'boxes') + ' to fix first (red), or press Undo.' : mkPlural(cx, 'choice') + ' to make first (someone else saved meanwhile).'); mkBarDraw(); return; }
-      if (mkQueueCur()) mkPump(true);
-    }
-    MK.go = null; MK.goMsg = ''; MK.msg = '';
+    if (!mkLeave()) return;   // his 10 Dec 2026: leaving a page saves first, as Next does (nothing typed stays behind unseen)
+    MK.goMsg = ''; MK.msg = '';
     var N = MK.nav, y = MK.y;
     MK.cur = null;
     mkOpenList(true);
@@ -2358,6 +2821,7 @@
         '<button class="mbtn light" type="button" data-mref="' + i + '">OK, remove from this device</button></div>';
     });
     if (MK.noStore) h += '<div class="mk-warn">This browser does not let the page keep marks on this device (private browsing?). Save often, and keep the page open until it says "All saved".</div>';
+    if (where !== 'grid') { var FA = mkFails(), shown = {}; if (where === 'list' && MK.list && MK.list.term) (MK.list.rows || []).forEach(function (r) { shown[mkRowKey(r)] = true; }); FA.forEach(function (x) { if (!shown[x.gk]) h += mkFailCard(x); }); if (!MK.banner) P = mkLoose(FA); }   // Version 73
     if (P.n && (where === 'home' || where === 'list') && (MK.banner || where === 'home')) {
       h += '<div class="mk-pend"><b>' + mkPlural(P.n, 'mark') + ' on this device ' + (P.n === 1 ? 'is' : 'are') + ' not saved yet</b> (' + mkPlural(P.grids, 'page') + ').' +
         '<div class="mk-pb"><button class="mbtn" type="button" data-mpend="save">Save them now</button>' + (mkTeacher() ? '<button class="mbtn light" type="button" data-mpend="look">Look first</button>' : '') +
@@ -2365,6 +2829,8 @@
     }
     return h;
   }
+  /** Typed on this device, not on its way and without a note of its own (as mkPending). */
+  function mkLoose(FA) { var D = MK.store.drafts, n = 0, g = 0, skip = {}; FA.forEach(function (x) { skip[x.gk] = true; }); for (var gk in D) if (D.hasOwnProperty(gk) && !skip[gk] && !mkGoing(gk)) { var m = mkCountOf(gk); if (m) { n += m; g++; } } return { n: n, grids: g }; }
   function mkRole() { return !!(ME && ME.roles && ME.roles.indexOf('Teacher') >= 0); }
   /** A teacher who may type marks now. Version 54: and the Administrator has typing marks switched ON (me.marksOn). */
   function mkTeacher() { return mkRole() && ME.marksOn !== false; }
@@ -2387,7 +2853,7 @@
     if (ME) ME.marksOn = false;
     MK.offMsg = text || 'Typing marks on the staff page is switched off by the Administrator.';
     if (MK.view === 'list' || MK.view === 'grid' || !$('v-marks').classList.contains('hidden') || !$('v-mgrid').classList.contains('hidden')) {
-      MK.cur = null; MK.view = ''; MK.go = null; MK.goMsg = ''; MK.msg = '';
+      MK.cur = null; MK.view = ''; MK.goMsg = ''; MK.msg = '';
       view('home'); drawClasses();
     }
     mkHomeBox();
@@ -2397,7 +2863,7 @@
     if (what === 'drop') {
       var P = mkPending();
       mkAsk('Throw away ' + mkPlural(P.n, 'mark') + '?', 'They were typed on this device and are not saved. They will NOT be saved.', 'Throw away', 'Keep them', function () {
-        MK.store.drafts = {}; MK.store.out = []; MK.banner = false; mkKeep(); mkDrawAll();
+        MK.store.drafts = {}; MK.store.out = []; MK.store.fail = {}; MK.banner = false; mkKeep(); mkDrawAll();
       }, true);
       return;
     }
@@ -2405,7 +2871,7 @@
     if (what === 'look') { var first = mkFirstPending(); if (first) { MK.nav = null; mkOpenGrid(first, true); } return; }
     // save them now: every page's typed marks go into the outbox
     var D = MK.store.drafts;
-    for (var gk in D) if (D.hasOwnProperty(gk)) mkSealDraft(gk);
+    for (var gk in D) if (D.hasOwnProperty(gk)) { var f = !!MK.store.fail[gk], n0 = MK.store.out.length; delete MK.store.fail[gk]; mkSealDraft(gk); if (f) MK.store.out.slice(n0).forEach(function (j) { j.again = true; }); }
     mkKeep(); mkDrawAll(); mkPump(true);
   }
   function mkFirstPending() {
@@ -2439,7 +2905,8 @@
     if (!MK.list || !MK.store || MK.banner) return 0;
     var keys = {};
     if (MK.list.term) (MK.list.rows || []).forEach(function (r) { if (!r.locked) keys[mkRowKey(r)] = true; });   // Version 50: a locked page too
-    return mkSendGone(function (d, gk) { return !keys[gk]; });
+    var all = {}; if (MK.list.term) (MK.list.rows || []).forEach(function (r) { all[mkRowKey(r)] = true; });
+    return mkSendGone(function (d, gk) { return !keys[gk] && !(all[gk] && MK.store.fail[gk]) && !mkGoing(gk); });   // Version 73: a closed page whose marks are kept here is not sent again by itself
   }
 
   /* --- login, logout, keeping the login alive --- */
@@ -2452,7 +2919,7 @@
     for (var gk in D) if (D.hasOwnProperty(gk)) for (var k in D[gk].edits) if (D[gk].edits.hasOwnProperty(k)) delete D[gk].edits[k].job;
     MK.store.out = [];
     mkKeep();
-    MK.banner = mkPending().n > 0;
+    MK.banner = false; MK.banner = mkLoose(mkFails()).n > 0;   // Version 73: what could not be saved before has its own note
     mkHomeBox();
   }
   /** The login ended while saving or typing: everything typed stays on this device. */
@@ -2491,6 +2958,7 @@
     try { s = k ? JSON.parse(localStorage.getItem(k) || 'null') : null; } catch (e) { s = null; }
     if (!s || s.v !== 1 || !s.out || !s.out.push) s = { v: 1, out: [] };
     if (!s.draft || typeof s.draft !== 'object') s.draft = {};   // Version 52: taps not saved yet: {'C001|2027-01-05': {at, name, marks: {sid: 'P'}}}
+    if (!s.bad || typeof s.bad !== 'object') s.bad = {};   // Version 73: registers the system did not take, while the teacher was on another page: {'C001|2027-01-05': {cid, name, date, why, marks, at}}
     AT.store = s; AT.user = ME ? ME.username : '';
   }
   function atDrafts() { return AT.store ? Object.keys(AT.store.draft) : []; }
@@ -2506,7 +2974,16 @@
   }
   function atKeep() {
     var k = atKey(); if (!k || !AT.store) return;
-    try { if (AT.store.out.length || atDrafts().length) localStorage.setItem(k, JSON.stringify(AT.store)); else localStorage.removeItem(k); AT.noStore = false; } catch (e) { AT.noStore = true; }
+    try { if (AT.store.out.length || atDrafts().length || Object.keys(AT.store.bad || {}).length) localStorage.setItem(k, JSON.stringify(AT.store)); else localStorage.removeItem(k); AT.noStore = false; } catch (e) { AT.noStore = true; }
+  }
+  /** Version 73: "Attendance Basic 4: not saved", with Open and Try again. */
+  function atBad() { return AT.store && AT.store.bad ? Object.keys(AT.store.bad) : []; }
+  function atBadCard(k) { var b = AT.store.bad[k]; return '<div class="mk-fail" role="alert"><b>Attendance ' + esc(b.name) + ', ' + esc(ddmmyyyy(b.date)) + ':</b> ' + esc(b.why) + ' What was tapped is kept on this device.<div class="mk-pb"><button class="mbtn" type="button" data-abopen="' + esc(k) + '">Open</button><button class="mbtn light" type="button" data-abtry="' + esc(k) + '">Try again</button><button class="linkbtn" type="button" data-abdrop="' + esc(k) + '">Throw away</button></div></div>'; }
+  function atBadTry(k) { var b = AT.store && AT.store.bad[k]; if (!b) return; delete AT.store.bad[k]; AT.store.out.push({ cid: b.cid, date: b.date, marks: b.marks, deviceAt: b.at, ticket: mkTicket() }); AT.err = ''; atKeep(); atHomeShow(); atDrawIf(); AT.wait = 0; atPump(); mkSaySoon(); }
+  function atBadWire(root) {
+    [].forEach.call(root.querySelectorAll('[data-abopen]'), function (b) { b.onclick = function () { if (mkLeave()) atOpen(b.getAttribute('data-abopen').split('|')[0], true); }; });
+    [].forEach.call(root.querySelectorAll('[data-abtry]'), function (b) { b.onclick = function () { atBadTry(b.getAttribute('data-abtry')); }; });
+    [].forEach.call(root.querySelectorAll('[data-abdrop]'), function (b) { b.onclick = function () { var k = b.getAttribute('data-abdrop'); mkAsk('Throw away this attendance?', 'It was marked on this device and is not saved. It will NOT be saved.', 'Throw away', 'Keep it', function () { delete AT.store.bad[k]; atKeep(); atHomeShow(); atDrawIf(); }, true); }; });
   }
   function atMine() { return (CLASSES || []).filter(function (k) { return k.how && k.how.indexOf('Class teacher') >= 0; }); }
   /** Home: "Take attendance" for each class the person is class teacher of (when the Administrator has it on), and what is kept. */
@@ -2514,8 +2991,8 @@
     var box = $('h-attmenu'); if (!box || !ME) return;
     if (!AT.store || AT.user !== ME.username) atLoadStore();
     var mine = atMine(), on = ME.attOn === true, n = AT.store.out.length, dr = atDrafts();
-    box.classList.toggle('hidden', !((on && mine.length) || n || AT.err || dr.length));
-    $('h-att').innerHTML = dr.map(function (k) {   // Version 52: taps never saved
+    box.classList.toggle('hidden', !((on && mine.length) || n || AT.err || dr.length || atBad().length));
+    $('h-att').innerHTML = atBad().map(atBadCard).join('') + dr.map(function (k) {   // Version 52: taps never saved
       var d = AT.store.draft[k], day = k.split('|')[1], today = day === (AT.today || atYmd());
       return '<div class="mk-pend"><b>Attendance NOT saved yet: ' + esc(d.name || 'your class') + ', ' + esc(ddmmyyyy(day)) + '</b> (' + mkPlural(Object.keys(d.marks).length, 'pupil') + ', kept on this device).<div class="mk-pb"><button class="mbtn" type="button" data-atd="' + esc(k) + '">' + (today ? 'Open and save it' : 'Send it to the system') + '</button><button class="mbtn light" type="button" data-atx="' + esc(k) + '">Throw away</button></div></div>';
     }).join('') + (n ? '<div class="msg info">' + mkPlural(n, 'attendance save') + ' on the way: ' + (AT.busy || AT.again ? 'saving…' : 'NOT saved yet. Kept on this device; it is sent by itself when the network is back.') + '</div>' : '') +
@@ -2523,6 +3000,7 @@
     $('h-attcls').innerHTML = on ? mine.map(function (k) {
       return '<button class="mk-open" type="button" data-atc="' + esc(k.id) + '"><div><div class="n">Take attendance · ' + esc(k.name) + '</div><div class="m">' + mkPlural(k.pupils, 'pupil') + ' · open ' + esc(ME.attOpen || '08:00') + ' to ' + esc(ME.attClose || '09:00') + '</div></div><div class="cnt">›</div></button>';
     }).join('') : '';
+    atBadWire($('h-att'));
     Array.prototype.forEach.call($('h-attcls').querySelectorAll('[data-atc]'), function (b) { b.onclick = function () { atOpen(b.getAttribute('data-atc'), true); }; });
     Array.prototype.forEach.call($('h-att').querySelectorAll('[data-atd]'), function (b) { b.onclick = function () { var k = b.getAttribute('data-atd'); if (k.split('|')[1] === (AT.today || atYmd())) atOpen(k.split('|')[0], true); else atDraftSend(k); }; });
     Array.prototype.forEach.call($('h-att').querySelectorAll('[data-atx]'), function (b) { b.onclick = function () { var k = b.getAttribute('data-atx'); mkAsk('Throw away this attendance?', 'It was marked on this device and is not saved. It will NOT be saved.', 'Throw away', 'Keep it', function () { delete AT.store.draft[k]; atKeep(); atHomeShow(); }, true); }; });
@@ -2616,10 +3094,12 @@
     R.reg.pupils.forEach(function (p) { if (M[p.sid] && M[p.sid] !== (R.base[p.sid] || '')) { ch[p.sid] = M[p.sid]; n++; } });
     return { ch: ch, n: n };
   }
+  /** 'School closed: Christmas closing.' → 'No register today. The school is closed: Christmas closing.' */
+  function atNoReg(w) { w = String(w || '').replace(/\.$/, ''); return 'No register today.' + (w ? ' ' + w.replace(/^School closed/, 'The school is closed').replace(/^Weekend$/, 'It is the weekend') + '.' : ''); }
   function atDraw() {
     var R = AT.data[AT.cls], box = $('a-body');
     if (!R) { box.innerHTML = (AT.err ? '<div class="msg err">' + esc(AT.err) + '</div>' : '') + '<button class="mbtn light" id="a-reload" type="button">Reload</button>'; atWire(); return; }
-    if (!R.school) { $('a-sub').textContent = R.long || ''; box.innerHTML = '<div class="soon">No register today: ' + esc(String(R.why || '').replace(/\.$/, '').toLowerCase()) + '.</div>'; return; }
+    if (!R.school) { $('a-sub').textContent = R.long || ''; box.innerHTML = '<div class="soon">' + esc(atNoReg(R.why)) + '</div>'; return; }
     var G = R.reg, ph = G.phase, M = AT.marks[AT.cls] || {}, c = atChanges();
     $('a-sub').textContent = G.long + ' · ' + (ph === 'open' ? 'open until ' + G.close : ph === 'before' ? 'opens at ' + G.open : 'closed at ' + G.close);
     var h = '';
@@ -2628,6 +3108,7 @@
     var say = kept || AT.hold === AT.cls ? ['info', (AT.err ? esc(AT.err) + ' ' : '') + (going ? '<b>Saving…</b> ' + (AT.again ? 'The system is busy; this phone tries again by itself.' : 'Kept on this device too. You can keep working.') : '<b>NOT saved yet.</b> Kept on this device; sent by itself when the network is back.')]   // Version 62: "Saving", never "Saved" before it is true
       : AT.err ? ['err', esc(AT.err)] : AT.note ? ['ok', esc(AT.note)] : R.memory ? ['', 'Checking what is already marked… You can start.'] : ['', 'Checked: this is what is marked now.'];
     h += '<div class="msg at-st ' + say[0] + '" role="status"><span>' + say[1] + '</span></div>';
+    if (AT.store.bad[AT.cls + '|' + G.date]) h += atBadCard(AT.cls + '|' + G.date);   // Version 73
     var late = AT.store.draft[AT.cls + '|' + G.date];   // Version 52: tapped while the register was open, "Save" not pressed before it closed
     if (late && ph !== 'open') h += '<div class="mk-pend"><b>NOT saved yet:</b> you marked ' + mkPlural(Object.keys(late.marks).length, 'pupil') + ' here at ' + esc(atHm(late.at)) + ' but did not press Save.<div class="mk-pb"><button class="mbtn" id="a-late" type="button">Save them now</button><button class="mbtn light" id="a-latex" type="button">Throw away</button></div></div>';
     if (AT.noStore) h += '<div class="mk-warn">This browser does not let the page keep marks on this device (private browsing?). Press Save often, and keep the page open until it says "Saved".</div>';
@@ -2662,7 +3143,7 @@
     for (i = 0; i < L.length; i++) if (L[i].getAttribute('data-at') === sid) { var d = L[i].getBoundingClientRect().top - y; if (Math.abs(d) > 1) window.scrollBy(0, d); return; }
   }
   function atWire() {
-    var R = AT.data[AT.cls], el;
+    var R = AT.data[AT.cls], el; atBadWire($('a-body'));
     if ((el = $('a-reload'))) el.onclick = function () { AT.err = ''; atLoad(AT.cls); };
     if ((el = $('a-late'))) el.onclick = function () { atDraftSend(AT.cls + '|' + R.reg.date); };
     if ((el = $('a-latex'))) el.onclick = function () { delete AT.store.draft[AT.cls + '|' + R.reg.date]; atKeep(); atDraw(); };
@@ -2698,7 +3179,7 @@
   function atPump() {
     if (AT.busy || !AT.store || !AT.store.out.length || !TOKEN) return;
     var it = AT.store.out[0], my = ++AT.sendSeq;
-    AT.busy = true; AT.busyAt = Date.now();
+    AT.busy = true; AT.busyAt = Date.now(); mkSaySoon();
     if (!$('v-att').classList.contains('hidden')) atDraw();
     mkCall('staffSaveAttendance', [JSON.stringify({ classId: it.cid, date: it.date, marks: it.marks, deviceAt: it.deviceAt, ticket: it.ticket, code: it.code })], function (res) {
       if (my !== AT.sendSeq) return;
@@ -2707,17 +3188,21 @@
       if (it.code && !res.retry) cdSaved(it, res);   // Version 67
       if (res.retry) { AT.tries++; AT.again = true; atLater(1200 + Math.floor(Math.random() * 2300)); atDrawIf(); atHomeShow(); return; }   // Version 62: the system is busy with other registers: again by itself in 1 to 4 seconds
       AT.store.out.shift(); atKeep(); AT.tries = 0; AT.wait = 0; AT.again = false;
+      var far = !it.code && (AT.cls !== it.cid || $('v-att').classList.contains('hidden')), nm = ((CLASSES || []).filter(function (x) { return x.id === it.cid; })[0] || {}).name || 'your class';   // Version 73: the teacher is on another page
       if (res.ok) {
         AT.err = '';
-        AT.note = res.repeat ? 'Saved.' : (res.message || 'Saved.');
+        if (far) mkSaid('Attendance ' + nm + ' saved');
+        if (AT.cls === it.cid) AT.note = res.repeat ? 'Saved.' : (res.message || 'Saved.');
         if (res.reg && AT.data[it.cid] && res.reg.date === AT.data[it.cid].reg.date) { AT.data[it.cid].reg = res.reg; atSetMarks(it.cid); } else if (AT.cls === it.cid && !it.code) atLoad(it.cid);
       } else {
         if (res.off && ME) ME.attOn = false;
-        AT.note = '';
-        AT.err = 'Not saved: ' + (res.error || 'the system refused it.') + ' If this is wrong, please tell the Administrator.';
-        if (AT.data[it.cid]) atLoad(it.cid);
+        if (AT.cls === it.cid) AT.note = '';
+        var no = 'Not saved: ' + (res.error || 'the system refused it.') + ' If this is wrong, please tell the Administrator.';
+        if (far && !res.off) { AT.store.bad[it.cid + '|' + it.date] = { cid: it.cid, name: nm, date: it.date, why: no, marks: it.marks, at: it.deviceAt }; atKeep(); mkSaySoon(); }   // Version 73: the note stays with that class
+        else AT.err = no;
+        if (AT.cls === it.cid && AT.data[it.cid]) atLoad(it.cid); else delete AT.data[it.cid];
       }
-      atDrawIf(); atHomeShow(); atPump();
+      atDrawIf(); atHomeShow(); atPump(); mkSaySoon();
     }, function () {
       if (my !== AT.sendSeq) return;
       AT.busy = false; AT.tries++; AT.again = false; if (it.code) cdSaved(it, null);
@@ -2812,7 +3297,7 @@
     if (R.who === 'acc') { box.innerHTML = h + '<div class="soon">Fees and payments stand in the school office pages. They are not switched on for your login. Please ask the Administrator.</div><div class="msg" id="cd-msg" role="alert"></div>'; return; }
     if (R.who === 'class' && a) {
       var words = { P: 'Present', A: 'Absent', L: 'Late' + (a.late ? ', arrived ' + a.late : ''), W: 'With permission' + (a.perm ? ' (' + a.perm.text + ') until ' + a.perm.until : '') }, code = w || a.code, can = c.ok && !c.brk && a.on && a.school && a.in, btn = function (k, t, one) { return '<button type="button" data-cdm="' + k + '" class="' + k.toLowerCase() + (code === k ? ' on' : '') + (one ? ' one' : '') + '">' + t + '</button>'; };
-      h += '<div class="cd-day"><h3>Today, ' + esc(a.long) + '</h3>' + (!a.school ? '<p>No register today: ' + esc(String(a.why || '').replace(/\.$/, '').toLowerCase()) + '.</p>' : '<p class="cd-now">' + (code && code === CD.was ? 'Already marked: ' : '') + esc(code ? words[code] : 'Not marked yet') + '</p>');
+      h += '<div class="cd-day"><h3>Today, ' + esc(a.long) + '</h3>' + (!a.school ? '<p>' + esc(atNoReg(a.why)) + '</p>' : '<p class="cd-now">' + (code && code === CD.was ? 'Already marked: ' : '') + esc(code ? words[code] : 'Not marked yet') + '</p>');
       if (can && a.phase === 'open') h += '<div class="cd-b">' + btn('P', 'Present') + btn('L', 'Late') + '</div>';
       else if (can && a.phase === 'after' && code === 'A') h += '<div class="cd-b">' + btn('L', 'Arrived late', true) + '</div>';
       else if (a.school && !a.on) h += '<p>Taking attendance is switched off by the Administrator.</p>';
