@@ -1296,7 +1296,7 @@ EXD.mine = function (cv, o) {
     if (me.office && !me.teacher) { officeOpen(); return; }   // Version 56: nothing of their own on this page
     $('h-office').classList.toggle('hidden', !me.office);
     $('h-slips').classList.toggle('hidden', !me.payOn);   // Version 57
-    $('h-scan').classList.toggle('hidden', !me.idc || scPhone()); if (me.idc && !scPhone()) cdScanBox('h-scan');   // Version 67; the box for the USB scanner only on a computer
+    $('h-scan').classList.toggle('hidden', !me.idc || !SCBOX); if (me.idc && SCBOX) cdScanBox('h-scan');   // Version 84 (his order of 30 Dec 2026): not on Home; only after "Scan a card" found no camera on this computer
     $('h-scango').classList.toggle('hidden', !me.idc); scHow();
     if (me.idleMinutes > 0) IDLE_MS = me.idleMinutes * 60000;   // Version 52
     userLine();
@@ -3319,7 +3319,7 @@ EXD.mine = function (cv, o) {
     var my = ++CD.seq, same = CD.code === text && CD.res && !CD.res.quick;
     if (!same) { CD.code = text; CD.res = scQuick(text); CD.photo = ''; CD.say = ''; CD.bad = false; CD.was = ''; } CD.err = ''; CD.slow = false;
     if (push) (SCR.on ? histR : hist)({ v: 'card' });
-    view('card'); if (scPhone()) $('cd-next').classList.add('hidden'); else cdScanBox('cd-next'); $('cd-go').classList.toggle('hidden', !scPhone() && scWay() !== 'live'); cdDraw();
+    view('card'); var bx = !scPhone() && (SCBOX || scWay() !== 'live'); $('cd-next').classList.toggle('hidden', !bx); if (bx) cdScanBox('cd-next'); $('cd-go').classList.toggle('hidden', !scPhone() && scWay() !== 'live'); cdDraw();
     if (cdFine()) { var i = $('cd-next').querySelector('input'); if (i) i.focus({ preventScroll: true }); }
     cdAsk(text, my);
   }
@@ -3440,14 +3440,21 @@ EXD.mine = function (cv, o) {
   function scPhone() { return !!window.GMScan && GMScan.phone(); }
   function scWay() { return window.GMScan ? GMScan.way() : ''; }
   function scOpenNow() { return !!window.GMScan && GMScan.isOpen(); }
-  function scDrop() { if (window.GMScan) { GMScan.close(); GMScan.clear(); } SCR = { on: false, marked: {}, map: null, at: 0, asking: false }; msg('h-scanmsg', ''); $('cd-runsay').textContent = ''; }
+  /** The box for a USB scanner: only for a computer without a camera, after the yellow button was pressed (Version 84). */
+  var SCBOX = false;
+  function scBox() {
+    if (!ME || !ME.idc || scPhone() || $('v-home').classList.contains('hidden')) return; SCBOX = true; cdScanBox('h-scan'); $('h-scan').classList.remove('hidden');
+    var i = $('h-scan').querySelector('input'); i.scrollIntoView({ block: 'center' }); i.focus(); msg('h-scanmsg', 'This computer has no camera for this page: scan with the USB scanner now.', 'info');
+  }
+  function scNoCam() { if (scPhone()) return; if (scWay() !== 'live') { scBox(); return; } try { navigator.mediaDevices.enumerateDevices().then(function (L) { if (!L.some(function (d) { return d.kind === 'videoinput'; })) scBox(); }, function () {}); } catch (e) {} }
+  function scDrop() { SCBOX = false; if (window.GMScan) { GMScan.close(); GMScan.clear(); } SCR = { on: false, marked: {}, map: null, at: 0, asking: false }; msg('h-scanmsg', ''); $('cd-runsay').textContent = ''; }
   /** The big button. */
   function scGo() {
     if (!ME || !ME.idc) return; msg('h-scanmsg', '');
-    var way = scWay(), i;
+    var way = scWay();
     if (way === 'live') { SCR.on = true; scLive(); }
     else if (way === 'photo') { SCR.on = true; scPhoto(); }
-    else { i = $($('v-card').classList.contains('hidden') ? 'h-scan' : 'cd-next').querySelector('input'); if (i) { i.scrollIntoView({ block: 'center' }); i.focus(); } msg('h-scanmsg', 'This computer has no camera for this page: scan with the USB scanner now.', 'info'); }
+    else scBox();
   }
   function histScan() { try { if (window.history.state && window.history.state.v === 'scan') return; } catch (e) {} hist({ v: 'scan' }); }   // one step for the camera, however often it opens
   /** The live camera could work here, but it was refused: a line that shows how to allow it. */
@@ -3465,6 +3472,7 @@ EXD.mine = function (cv, o) {
   function scStop(why) {
     SCR.on = false; cdHome(); scHow();
     msg('h-scanmsg', why === 'time' ? 'The camera closed by itself after 60 seconds without a card. Press "Scan a card" to go on.' : why === 'away' ? 'The camera closed because you left the page. Press "Scan a card" to go on.' : '', 'info');
+    if (why === 'stop') scNoCam();
   }
   /** One photo of the code with the phone's own camera: where the live camera is not possible or not allowed. A finger is down: the phone's camera opens only then. */
   function scPhoto() {
